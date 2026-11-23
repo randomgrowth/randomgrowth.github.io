@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#161a26">
-<meta name="description" content="Random Growth Agency — Content, Reels, design and account management in Egypt & the Gulf. Stop Random. Start Growth.">
+<meta name="description" content="Random Growth Agency — Content, Reels, design, Meta ads and page management in Egypt. Stop Random. Start Growth.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Random Growth Agency">
 <meta property="og:description" content="مش وكالة. فريق التسويق بتاعك. · Stop Random. Start Growth.">
@@ -263,6 +263,28 @@ html[dir="rtl"] .price { text-align: right; }
 .pkg-body { background: var(--panel); border-start-end-radius: 27px; border-end-end-radius: 27px; padding: 30px 28px; display: grid; gap: 18px; }
 .pkg-body h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--muted); }
 .pkg .ok-list, .pkg .x-list { margin: 0; }
+.plans { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.plan { position: relative; overflow: hidden; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; transition: border-color .3s, box-shadow .35s var(--ease); }
+.plan:hover { border-color: rgba(139,83,254,.7); box-shadow: 0 24px 50px -24px rgba(139,83,254,.55); }
+.plan.hot { border: 1.5px solid var(--purple); background: linear-gradient(160deg, var(--purple), var(--purple-deep)); }
+.plan.hot::after { content: ""; position: absolute; width: 240px; height: 240px; border-radius: 50%; inset: auto -80px -100px auto; background: radial-gradient(circle, rgba(141,254,0,.3), transparent 65%); animation: drift1 9s ease-in-out infinite alternate; pointer-events: none; }
+.plan > * { position: relative; z-index: 1; }
+.plan-name { margin: 0; font-weight: 800; font-size: 18px; color: var(--lime); }
+.plan .price { font-size: clamp(44px, 5vw, 58px); }
+.plan .per { margin: 0; font-size: 15px; color: var(--muted); }
+.plan.hot .per { color: rgba(255,255,255,.88); }
+.plan .ok-list { margin: 6px 0 4px; flex: 1; align-content: start; }
+.plan .ok-list li { font-size: 15px; }
+.plan-cta { margin-top: 6px; justify-content: center; }
+.plan-fee { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.plan-fee b { font: 800 22px/1 var(--font-en); color: var(--text, #fff); margin-inline-end: 4px; }
+.plan.hot .plan-fee { color: rgba(255,255,255,.88); }
+.plan.hot .plan-fee b { color: var(--lime); }
+.plan:not(.hot) .plan-cta { border-color: var(--line); }
+.plans-foot { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+.plans-foot h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--muted); }
+.plans-foot .ok-list, .plans-foot .x-list { margin: 8px 0 0; }
+.work-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
 /* steps */
 .steps { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
@@ -291,7 +313,7 @@ html[dir="rtl"] .steps li::after { transform-origin: right; }
 html[data-lang="en"] .tabs button { font-family: var(--font-en); }
 .tabs button[aria-pressed="true"] { background: var(--lime); color: var(--on-lime); border-color: var(--lime); }
 .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-.work { position: relative; border-radius: 18px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); aspect-ratio: 4/5; max-width: 100%; animation: tileIn .5s var(--ease) both; }
+.work { position: relative; border-radius: 18px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); aspect-ratio: 4/3; max-width: 100%; animation: tileIn .5s var(--ease) both; }
 .work img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transition: transform .6s var(--ease); }
 .work:hover img { transform: scale(1.06); }
 .work::after { content: 'RANDOM'; position: absolute; inset: auto 10px 10px auto; font: 800 11px/1 var(--font-en); letter-spacing: .2em; color: rgba(255,255,255,.55); }
@@ -324,12 +346,14 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .svc, .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
+  .plans-foot { max-width: 520px; margin-inline: auto; }
   .cursor-glow { display: none; }
 }
 @media (max-width: 640px) {
   section { padding-block: 52px; }
   .hero { padding-block: 44px 56px; }
-  .grid2, .audit, .pkg, .steps, .svc { grid-template-columns: minmax(0, 1fr); }
+  .grid2, .audit, .pkg, .steps, .svc, .plans-foot { grid-template-columns: minmax(0, 1fr); }
   .pkg-price { border-radius: 27px 27px 0 0; }
   .pkg-body { border-radius: 0 0 27px 27px; }
   .top .btn-wa-text { display: none; }
@@ -389,9 +413,9 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
         </p>
         <div class="hero-cta hero-fade d2">
           <a class="btn btn-lime" href="#audit"><span data-l="ar">اطلب تحليل مجاني لصفحتك</span><span data-l="en">Get a free page audit</span></a>
-          <a class="btn btn-ghost" href="#package"><span data-l="ar">شوف الباقة</span><span data-l="en">See the package</span></a>
+          <a class="btn btn-ghost" href="#package"><span data-l="ar">شوف الباقات</span><span data-l="en">See the packages</span></a>
         </div>
-        <div class="chips hero-fade d3"><span class="chip">Egypt</span><span class="chip">Kuwait</span><span class="chip">UAE</span><span class="chip">KSA</span></div>
+        <div class="chips hero-fade d3"><span class="chip">Egypt</span><span class="chip">Meta Ads</span><span class="chip">Reels</span></div>
       </div>
 
       <div class="stage with-algo hero-fade d4">
@@ -491,35 +515,60 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
 
   <section class="band" id="package">
     <div class="wrap">
-      <p class="kicker rv"><span data-l="ar">الباقة الشهرية</span><span data-l="en">Monthly package</span></p>
-      <h2 class="h-display h2 rv"><span data-l="ar">كل اللي صفحتك محتاجاه، <span class="lime">في باقة واحدة.</span></span><span data-l="en">Everything your page needs, <span class="lime">in one package.</span></span></h2>
-      <div class="pkg rv">
-        <div class="pkg-price">
-          <div class="price"><span data-count="12">12</span> <span class="plus">+</span> <span data-count="6">6</span></div>
-          <div class="per"><span data-l="ar">بوست وريلز كل شهر، باشتراك شهري</span><span data-l="en">posts and Reels every month, on a monthly plan</span></div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px">
-            <a class="btn btn-lime" href="https://wa.me/201041972524" target="_blank" rel="noopener"><span data-l="ar">اسأل عن السعر</span><span data-l="en">Ask for pricing</span></a>
-            <a class="btn btn-ghost" href="#audit" style="border-color:rgba(255,255,255,.5)"><span data-l="ar">تحليل مجاني</span><span data-l="en">Free audit</span></a>
-          </div>
+      <p class="kicker rv"><span data-l="ar">الباقات الشهرية</span><span data-l="en">Monthly packages</span></p>
+      <h2 class="h-display h2 rv"><span data-l="ar">3 باقات، <span class="lime">وكلها فيها إعلانات وإدارة صفحات.</span></span><span data-l="en">Three packages. <span class="lime">Ads and page management in every one.</span></span></h2>
+      <div class="plans stagger">
+        <article class="plan rv tilt">
+          <p class="plan-name"><span data-l="ar">البداية</span><span data-l="en">Starter</span></p>
+          <p class="plan-fee"><b>10,000</b> <span data-l="ar">جنيه في الشهر</span><span data-l="en">EGP / month</span></p>
+          <div class="price"><span data-count="8">8</span> <span class="plus">+</span> <span data-count="4">4</span></div>
+          <p class="per"><span data-l="ar">بوست وريلز كل شهر</span><span data-l="en">posts and Reels a month</span></p>
+          <ul class="ok-list">
+            <li><span class="mark ok">✓</span><span><span data-l="ar">إدارة فيسبوك وإنستجرام والرد على الكومنتات</span><span data-l="en">Facebook and Instagram management, comment replies</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar"><b>حملة إعلانية</b> واحدة في الشهر</span><span data-l="en"><b>1 ad campaign</b> a month</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar">تقرير شهري</span><span data-l="en">Monthly report</span></span></li>
+          </ul>
+          <a class="btn btn-ghost plan-cta" href="https://wa.me/201041972524?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9" target="_blank" rel="noopener"><span data-l="ar">اطلب الباقة</span><span data-l="en">Get this package</span></a>
+        </article>
+        <article class="plan hot rv tilt">
+          <p class="plan-name"><span data-l="ar">النمو</span><span data-l="en">Growth</span></p>
+          <p class="plan-fee"><b>15,000</b> <span data-l="ar">جنيه في الشهر</span><span data-l="en">EGP / month</span></p>
+          <div class="price"><span data-count="12">12</span> <span class="plus">+</span> <span data-count="8">8</span></div>
+          <p class="per"><span data-l="ar">بوست وريلز كل شهر</span><span data-l="en">posts and Reels a month</span></p>
+          <ul class="ok-list">
+            <li><span class="mark ok">✓</span><span><span data-l="ar">إدارة 3 منصات والرد على الكومنتات والرسايل</span><span data-l="en">3 platforms managed, comments and DMs answered</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar"><b>لحد 3 حملات</b> إعلانية مع اختبار A/B</span><span data-l="en"><b>Up to 3 campaigns</b> with A/B tests</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar">تقرير كل أسبوعين</span><span data-l="en">Report every two weeks</span></span></li>
+          </ul>
+          <a class="btn btn-lime plan-cta" href="https://wa.me/201041972524?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%86%D9%85%D9%88" target="_blank" rel="noopener"><span data-l="ar">اطلب الباقة</span><span data-l="en">Get this package</span></a>
+        </article>
+        <article class="plan rv tilt">
+          <p class="plan-name"><span data-l="ar">الكاملة</span><span data-l="en">Full</span></p>
+          <p class="plan-fee"><b>22,000</b> <span data-l="ar">جنيه في الشهر</span><span data-l="en">EGP / month</span></p>
+          <div class="price"><span data-count="16">16</span> <span class="plus">+</span> <span data-count="12">12</span></div>
+          <p class="per"><span data-l="ar">بوست وريلز، وستوريز 3 مرات في الأسبوع</span><span data-l="en">posts and Reels, plus Stories 3 times a week</span></p>
+          <ul class="ok-list">
+            <li><span class="mark ok">✓</span><span><span data-l="ar">إدارة 4 منصات ورد يومي</span><span data-l="en">4 platforms managed, daily replies</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar"><b>لحد 5 حملات</b> مع ريتارجيت وبيكسل</span><span data-l="en"><b>Up to 5 campaigns</b> with retargeting and pixel</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar">تقرير أسبوعي ومكالمة شهرية</span><span data-l="en">Weekly report and a monthly call</span></span></li>
+          </ul>
+          <a class="btn btn-ghost plan-cta" href="https://wa.me/201041972524?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener"><span data-l="ar">اطلب الباقة</span><span data-l="en">Get this package</span></a>
+        </article>
+      </div>
+      <div class="plans-foot rv">
+        <div>
+          <h3><span data-l="ar">في كل الباقات</span><span data-l="en">In every package</span></h3>
+          <ul class="ok-list">
+            <li><span class="mark ok">✓</span><span><span data-l="ar">تصميم على هوية البراند، وجولة تعديل لكل تصميم</span><span data-l="en">Designs in your brand style, one revision round each</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar">خطة الشهر بتوافق عليها قبل التنفيذ</span><span data-l="en">A monthly plan you approve before we start</span></span></li>
+          </ul>
         </div>
-        <div class="pkg-body">
-          <div>
-            <h3><span data-l="ar">الباقة فيها</span><span data-l="en">Included</span></h3>
-            <ul class="ok-list">
-              <li><span class="mark ok">✓</span><span><span data-l="ar"><b>12 بوست</b> مصمم على هوية البراند</span><span data-l="en"><b>12 posts</b> designed in your brand style</span></span></li>
-              <li><span class="mark ok">✓</span><span><span data-l="ar"><b>6 ريلز</b> مونتاج من فيديوهاتك</span><span data-l="en"><b>6 Reels</b> edited from your footage</span></span></li>
-              <li><span class="mark ok">✓</span><span><span data-l="ar">نشر على الصفحة بجدول ثابت</span><span data-l="en">Publishing on a fixed calendar</span></span></li>
-              <li><span class="mark ok">✓</span><span><span data-l="ar">تظبيط البايو والهايلايتس</span><span data-l="en">Bio and highlights setup</span></span></li>
-            </ul>
-          </div>
-          <div>
-            <h3><span data-l="ar">مش ضمن الباقة</span><span data-l="en">Not included</span></h3>
-            <ul class="x-list">
-              <li><span class="mark x">✕</span><span><span data-l="ar">الرد على الرسايل والكومنتات</span><span data-l="en">Replying to messages and comments</span></span></li>
-              <li><span class="mark x">✕</span><span><span data-l="ar">إدارة الإعلانات الممولة</span><span data-l="en">Paid ads management</span></span></li>
-              <li><span class="mark x">✕</span><span><span data-l="ar">التصوير في المكان</span><span data-l="en">On-site photo or video shoots</span></span></li>
-            </ul>
-          </div>
+        <div>
+          <h3><span data-l="ar">بره الباقات</span><span data-l="en">Outside the packages</span></h3>
+          <ul class="x-list">
+            <li><span class="mark x">✕</span><span><span data-l="ar">ميزانية الإعلانات، بتدفعها لميتا مباشرة</span><span data-l="en">Ad budget, paid by you directly to Meta</span></span></li>
+            <li><span class="mark x">✕</span><span><span data-l="ar">التصوير في المكان: نص يوم من 4,000 جنيه، ويوم كامل من 7,000 جنيه</span><span data-l="en">On-site shoots: half day from EGP 4,000, full day from EGP 7,000</span></span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -553,17 +602,20 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     </div>
   </section>
 
-  <section id="work" hidden>
+  <section id="work">
     <div class="wrap">
       <p class="kicker rv"><span data-l="ar">شغلنا</span><span data-l="en">Our work</span></p>
       <h2 class="h-display h2 rv"><span data-l="ar">من شغل الفريق</span><span data-l="en">Selected work</span></h2>
       <div class="tabs rv" role="group" aria-label="Filter">
         <button type="button" id="f-all" data-filter="all" aria-pressed="true"><span data-l="ar">الكل</span><span data-l="en">All</span></button>
         <button type="button" id="f-social" data-filter="social" aria-pressed="false"><span data-l="ar">سوشيال</span><span data-l="en">Social</span></button>
-        <button type="button" id="f-video" data-filter="video" aria-pressed="false"><span data-l="ar">فيديو</span><span data-l="en">Video</span></button>
         <button type="button" id="f-brand" data-filter="brand" aria-pressed="false"><span data-l="ar">هوية</span><span data-l="en">Branding</span></button>
       </div>
       <div class="works" id="works"></div>
+      <div class="work-cta rv">
+        <a class="btn btn-lime" href="random-portfolio.pdf" target="_blank" rel="noopener"><span data-l="ar">شوف البورتفوليو كامل (PDF)</span><span data-l="en">Full portfolio (PDF)</span></a>
+        <a class="btn btn-ghost" href="https://www.behance.net/abdullrrashwan" target="_blank" rel="noopener">Behance</a>
+      </div>
       <div class="empty rv" id="works-empty" hidden>
         <p><span data-l="ar">بنحدّث معرض الأعمال دلوقتي. اطلب نماذج من شغلنا في نفس مجالك على الواتساب، ونبعتها لك على طول.</span><span data-l="en">We're updating the gallery. Ask on WhatsApp for samples from your industry and we'll send them right away.</span></p>
         <a class="btn btn-lime" href="https://wa.me/201041972524" target="_blank" rel="noopener"><span data-l="ar">اطلب نماذج</span><span data-l="en">Request samples</span></a>
@@ -586,14 +638,6 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
       <form id="audit-form" class="rv" novalidate>
         <label for="f-name"><span data-l="ar">الاسم</span><span data-l="en">Name</span><input id="f-name" name="name" autocomplete="name" required></label>
         <label for="f-ig"><span data-l="ar">حساب الإنستجرام</span><span data-l="en">Instagram account</span><input id="f-ig" name="ig" placeholder="@yourpage" dir="ltr" required></label>
-        <label for="f-country"><span data-l="ar">الدولة</span><span data-l="en">Country</span>
-          <select id="f-country" name="country">
-            <option value="Kuwait">Kuwait · الكويت</option>
-            <option value="UAE">UAE · الإمارات</option>
-            <option value="KSA">KSA · السعودية</option>
-            <option value="Egypt">Egypt · مصر</option>
-          </select>
-        </label>
         <button class="btn btn-lime" type="submit"><span data-l="ar">جهّز الرسالة</span><span data-l="en">Prepare my message</span></button>
         <div class="out" id="out" aria-live="polite">
           <span id="out-msg" style="font-size:14px;color:var(--muted)"></span>
@@ -622,8 +666,18 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
 
 <script>
 (function () {
-  // Portfolio items go here once the team's designs are ready: { src: 'work/x.jpg', type: 'social' | 'video' | 'brand' }
-  const WORK = [];
+  // Portfolio items: { src: 'work/x.webp', type: 'social' | 'brand', pos: object-position }
+  const WORK = [
+    { src: 'work/gaia.webp', type: 'social', alt: 'GAIA Aesthetic Clinic' },
+    { src: 'work/sushi-bar.webp', type: 'brand', alt: 'Sushi Bar' },
+    { src: 'work/abo-saad.webp', type: 'social', alt: 'Abo Saad Coffee', pos: 'center 62%' },
+    { src: 'work/summer-land.webp', type: 'social', alt: 'Summer Land Medical Center' },
+    { src: 'work/beit-elshamasy.webp', type: 'brand', alt: 'Beit El Shamasy' },
+    { src: 'work/kidora.webp', type: 'social', alt: 'Kidora', pos: 'center 62%' },
+    { src: 'work/wiwu.webp', type: 'brand', alt: 'WiWU' },
+    { src: 'work/alpha-park.webp', type: 'social', alt: 'Alpha Park', pos: 'center 62%' },
+    { src: 'work/masaya.webp', type: 'brand', alt: 'Masaya' }
+  ];
 
   const root = document.documentElement;
   root.classList.add('js');
@@ -666,7 +720,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
 
   // marquee tapes
   const WORDS_A = ['Social Media', 'Reels', 'Content', 'Branding', 'Paid Ads', 'Strategy', 'Websites'];
-  const WORDS_B = ['Stop Random', 'Start Growth', 'Egypt', 'Kuwait', 'UAE', 'KSA'];
+  const WORDS_B = ['Stop Random', 'Start Growth', 'Made in Egypt'];
   function fillTrack(id, words) {
     const t = document.getElementById(id);
     for (let r = 0; r < 4; r++) words.forEach(w => { const s = document.createElement('span'); s.textContent = w; t.appendChild(s); const i = document.createElement('i'); i.textContent = '✦'; t.appendChild(i); });
@@ -751,7 +805,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
   function renderWork(f) {
     const items = WORK.filter(w => f === 'all' || w.type === f);
     works.innerHTML = '';
-    items.forEach((w, n) => { const d = document.createElement('div'); d.className = 'work'; d.style.animationDelay = (n * 0.06) + 's'; const i = document.createElement('img'); i.src = w.src; i.alt = ''; i.loading = 'lazy'; d.appendChild(i); works.appendChild(d); });
+    items.forEach((w, n) => { const d = document.createElement('div'); d.className = 'work'; d.style.animationDelay = (n * 0.06) + 's'; const i = document.createElement('img'); i.src = w.src; i.alt = w.alt || ''; if (w.pos) i.style.objectPosition = w.pos; i.loading = 'lazy'; d.appendChild(i); works.appendChild(d); });
     works.hidden = items.length === 0;
     empty.hidden = items.length !== 0;
     document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
@@ -764,11 +818,10 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     e.preventDefault();
     const name = document.getElementById('f-name').value.trim();
     const ig = document.getElementById('f-ig').value.trim();
-    const country = document.getElementById('f-country').value;
     const ar = root.getAttribute('data-lang') === 'ar';
     const msgEl = document.getElementById('out-msg');
     if (!name || !ig) { msgEl.textContent = ar ? 'اكتب الاسم وحساب الإنستجرام الأول.' : 'Please add your name and Instagram account first.'; document.getElementById('out').classList.add('show'); document.getElementById('out-link').hidden = true; return; }
-    const text = ar ? `السلام عليكم، أنا ${name} من ${country}. حابب تحليل مجاني لصفحتي ${ig} 🙌` : `Hi, I'm ${name} from ${country}. I'd like a free audit of my page ${ig} 🙌`;
+    const text = ar ? `السلام عليكم، أنا ${name}. حابب تحليل مجاني لصفحتي ${ig} 🙌` : `Hi, I'm ${name}. I'd like a free audit of my page ${ig} 🙌`;
     document.getElementById('out-link').href = 'https://wa.me/201041972524?text=' + encodeURIComponent(text);
     document.getElementById('out-link').hidden = false;
     msgEl.textContent = (ar ? 'رسالتك جاهزة: ' : 'Your message is ready: ') + text;
