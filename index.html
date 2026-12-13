@@ -165,38 +165,46 @@ html[data-lang="en"] .toast { font-family: var(--font-en); font-size: 11.5px; }
 .badge span { width: 38px; height: 38px; border-radius: 50%; background: var(--lime); color: var(--on-lime); display: grid; place-items: center; font: 900 18px/1 var(--font-en); transition: transform .3s var(--ease); }
 .badge:hover span { transform: rotate(-45deg) scale(1.1); }
 
-/* Algo, the brand hero (low-poly cut-outs, cropped at the hips, so always bottom-anchored with a fade) */
-.algo-img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); mask-image: linear-gradient(#000 80%, transparent 99%); pointer-events: none; user-select: none; }
-.stage.with-algo { max-width: 500px; padding-top: 30px; padding-bottom: 0; }
-.stage.with-algo .phone { width: 220px; margin-inline-start: 0; margin-inline-end: auto; margin-bottom: 90px; z-index: 0; }
-.algo-hero { position: absolute; z-index: 2; bottom: -72px; inset-inline-end: -40px; width: 76%; }
-.algo-hero::before { content: ""; position: absolute; inset: 20% 5% 10%; border-radius: 50%; background: radial-gradient(circle, rgba(141,254,0,.28), transparent 65%); filter: blur(20px); }
-.algo-hero img { position: relative; }
-.stage.with-algo .badge { bottom: auto; top: 0; }
-.stage.with-algo .toast { z-index: 3; }
-.stage.with-algo .toast.t2 { top: 14%; }
-.meet { background: radial-gradient(120% 90% at 85% 0%, #9d6bff 0%, var(--purple) 35%, var(--purple-deep) 100%); overflow: hidden; padding-bottom: 0; }
-.meet::after { content: 'ALGO'; position: absolute; inset: auto auto -40px -10px; font: 900 clamp(120px, 26vw, 300px)/1 var(--font-en); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.12); pointer-events: none; }
-.meet .kicker, .meet .lime { color: var(--lime); }
-.meet .lead { color: rgba(255,255,255,.9); }
-.meet-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: end; }
-.meet-text { padding-bottom: 72px; }
-.meet .h2 .lime { text-shadow: 0 5px 0 #1D2331; }
-.idcard { margin-top: 26px; display: grid; background: rgba(29,35,49,.55); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.18); border-radius: 22px; padding: 6px 22px; max-width: 520px; }
-.idcard div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
-.idcard div:last-child { border-bottom: 0; }
+/* FAQ */
+.faq { display: grid; gap: 10px; margin-top: 26px; max-width: 860px; }
+.faq-item { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; transition: border-color .25s; }
+.faq-item[open] { border-color: rgba(141,254,0,.45); }
+.faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; font-weight: 800; font-size: 17px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; border-radius: 18px; }
+.pm { position: relative; flex: none; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.08); }
+.pm::before, .pm::after { content: ""; position: absolute; inset: 50% 7px auto; height: 2px; margin-top: -1px; background: var(--lime); border-radius: 2px; transition: transform .3s var(--ease); }
+.pm::after { transform: rotate(90deg); }
+.faq-item[open] .pm::after { transform: rotate(0); }
+.faq-item p { margin: 0; padding: 0 20px 18px; color: var(--muted); line-height: 1.8; max-width: 70ch; }
+.faq-more { margin: 22px 0 0; color: var(--muted); font-weight: 700; }
+.faq-more a { color: var(--lime); }
+/* Characters: Algo (hero) vs Doctor Random (villain). One section only, the rest of the site stays brand-led */
+.chars { background: radial-gradient(120% 90% at 85% 0%, #9d6bff 0%, var(--purple) 35%, var(--purple-deep) 100%); overflow: hidden; }
+.chars .kicker, .chars .lime { color: var(--lime); }
+.chars .h2 .lime { text-shadow: 0 5px 0 #1D2331; }
+.chars .lead { color: rgba(255,255,255,.9); max-width: 640px; }
+.char-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 30px; }
+.char { position: relative; color: inherit; text-decoration: none; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: rgba(29,35,49,.55); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); }
+.char-pic { position: relative; height: 300px; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
+.char.hero-c .char-pic { background: radial-gradient(60% 70% at 50% 75%, rgba(141,254,0,.32), transparent 70%); }
+.char.villain .char-pic { background: radial-gradient(60% 70% at 50% 75%, rgba(10,12,24,.85), transparent 72%); }
+.char-pic img { display: block; height: 100%; width: auto; -webkit-mask-image: linear-gradient(#000 80%, transparent 100%); mask-image: linear-gradient(#000 80%, transparent 100%); pointer-events: none; user-select: none; }
+.char-tag { position: absolute; z-index: 1; top: 14px; inset-inline-start: 14px; background: var(--lime); color: var(--on-lime); font-weight: 800; font-size: 13px; line-height: 1; padding: 8px 13px 6px; border-radius: 999px; }
+.char.villain .char-tag { background: #fff; color: #1D2331; }
+.char-body { padding: 18px 22px 20px; }
+.char-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; background: var(--lime); color: var(--on-lime); font-weight: 800; font-size: 15px; padding: 10px 16px 8px; border-radius: 999px; box-shadow: 3px 3px 0 #1D2331; transition: transform .3s var(--ease); }
+html[dir="ltr"] .char-more .arr { transform: scaleX(-1); display: inline-block; }
+.char:hover .char-more, .char:focus-visible .char-more { transform: translateY(-2px); }
+.char:hover { border-color: rgba(141,254,0,.55); }
+.char-body h3 { font-size: 34px; }
+.char-body h3 .lime { color: var(--lime); }
+.char-body > p { margin: 6px 0 0; color: rgba(255,255,255,.88); font-weight: 600; }
+.char .idcard { margin-top: 14px; background: none; backdrop-filter: none; border: 0; border-top: 1px solid rgba(255,255,255,.14); border-radius: 0; padding: 0; max-width: none; }
+.idcard div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.idcard div:last-child { border-bottom: 0; padding-bottom: 0; }
 .idcard dt { color: var(--lime); font-weight: 800; font-size: 14px; }
-.idcard dd { margin: 0; font-weight: 700; font-size: 17px; }
-.meet-pic { position: relative; container-type: inline-size; justify-self: center; width: 100%; max-width: 400px; }
-.meet-pic .algo-img { -webkit-mask-image: none; mask-image: none; }
-.clip-name { position: absolute; left: 61.5%; top: 41%; width: 26%; transform: rotate(6deg); display: grid; justify-items: center; gap: 1.6cqw; color: #1D2331; }
-.clip-name b { font: 400 9.5cqw/1.1 var(--font-display-ar); }
-.clip-name i { display: block; height: 1.4cqw; border-radius: 9px; background: var(--purple); width: 100%; }
-.clip-name i + i { width: 70%; background: var(--lime); }
-.algo-audit { display: flex; align-items: flex-end; gap: 14px; margin-top: 22px; }
-.algo-audit .algo-img { width: 210px; flex: none; }
-.algo-audit .say { position: relative; max-width: 220px; margin-bottom: 70px; background: #fff; color: #1D2331; font-weight: 800; font-size: 16px; padding: 12px 16px 10px; border-radius: 18px; border-end-start-radius: 4px; box-shadow: 4px 4px 0 var(--purple); }
-html[data-lang="en"] .algo-audit .say { font-family: var(--font-en); font-size: 14px; }
+.idcard dd { margin: 0; font-weight: 700; font-size: 16px; }
 
 /* marquee tapes */
 .tapes { position: relative; z-index: 2; display: grid; padding-block: 34px; overflow: hidden; background: linear-gradient(var(--bg), var(--band)); }
@@ -360,15 +368,9 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
   .phone { width: 230px; }
   .badge { width: 92px; height: 92px; }
   .badge text { font-size: 11px; }
-  .stage.with-algo .phone { width: 190px; margin-bottom: 70px; }
-  .algo-hero { width: 62%; inset-inline-end: -12px; bottom: -56px; }
-  .meet-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .meet-text { padding-bottom: 0; }
-  .meet-pic { max-width: 300px; }
-  .idcard div { grid-template-columns: 78px minmax(0, 1fr); }
-  .idcard dd { font-size: 16px; }
-  .algo-audit .algo-img { width: 150px; }
-  .algo-audit .say { margin-bottom: 50px; font-size: 15px; }
+  .char-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .char-pic { height: 250px; }
+  .char-body h3 { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -377,6 +379,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
   .cursor-glow { display: none; }
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"فيه عقد طويل؟","acceptedAnswer":{"@type":"Answer","text":"لأ. الاشتراك شهري، وتقدر توقف في أي وقت برسالة قبل بداية الشهر الجاي بـ 14 يوم."}},{"@type":"Question","name":"ميزانية الإعلانات جوه سعر الباقة؟","acceptedAnswer":{"@type":"Answer","text":"لأ. ميزانية الإعلانات بتدفعها لميتا مباشرة من حسابك، وإنت اللي بتحدد قيمتها. إحنا بنعمل الحملات وبنديرها ونقيس نتيجتها."}},{"@type":"Question","name":"بتضمنوا مبيعات أو عدد متابعين؟","acceptedAnswer":{"@type":"Answer","text":"لأ، ومحدش يقدر يضمن ده بصراحة. اللي بنلتزم بيه: الشغل المتفق عليه في مواعيده، وتقرير بالأرقام فيه عدد الرسايل والطلبات وتكلفة كل واحدة."}},{"@type":"Question","name":"بنبدأ إزاي؟","acceptedAnswer":{"@type":"Answer","text":"تبعت حساب صفحتك ويوصلك تحليل مجاني فيه 3 تعديلات خلال 48 ساعة. لو عجبك، تختار الباقة وتدفع الشهر، وخطة الشهر توصلك خلال 3 أيام وتوافق عليها قبل أي تنفيذ."}},{"@type":"Question","name":"الدفع إزاي؟","acceptedAnswer":{"@type":"Answer","text":"الدفع مقدم قبل بداية كل شهر. ولو الدفعة اتأخرت أكتر من 5 أيام، الشغل بيقف لحد ما توصل."}},{"@type":"Question","name":"مين بيعمل التصوير؟","acceptedAnswer":{"@type":"Answer","text":"لو عندك صور وفيديوهات، بنشتغل بيها. ولو محتاج تصوير في المكان: نص يوم من 4,000 جنيه، ويوم كامل من 7,000 جنيه، والسفر برا القاهرة والجيزة بيتحسب لوحده."}},{"@type":"Question","name":"التعديلات عاملة إزاي؟","acceptedAnswer":{"@type":"Answer","text":"كل تصميم ليه جولة تعديل. وبنحتاج ردك خلال 48 ساعة عشان النشر يفضل في ميعاده."}},{"@type":"Question","name":"التصميمات بتبقى ملك مين؟","acceptedAnswer":{"@type":"Answer","text":"ملكك بعد دفع الشهر بتاعها. وصلاحيات صفحتك بتتلغي أول ما الشغل يخلص."}},{"@type":"Question","name":"بتشتغلوا مع حد برا القاهرة؟","acceptedAnswer":{"@type":"Answer","text":"أيوه. إدارة الصفحات والإعلانات أونلاين لأي مكان في مصر، والتصوير بس هو اللي عليه مصاريف سفر."}},{"@type":"Question","name":"بتردوا إمتى؟","acceptedAnswer":{"@type":"Answer","text":"من الأحد للخميس، من 10 الصبح لـ 6 المسا."}}]}</script>
 </head>
 <body>
 
@@ -418,8 +421,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
         <div class="chips hero-fade d3"><span class="chip">Egypt</span><span class="chip">Meta Ads</span><span class="chip">Reels</span></div>
       </div>
 
-      <div class="stage with-algo hero-fade d4">
-        <div class="algo-hero"><img class="algo-img" src="algo-hero.webp" width="760" height="1103" alt="ألجو، بطل Random" fetchpriority="high"></div>
+      <div class="stage hero-fade d4">
         <a class="badge" href="#audit" aria-label="Free audit">
           <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#circ" textLength="290">STOP RANDOM ✦ START GROWTH ✦ FREE AUDIT ✦</textPath></text></svg>
           <span aria-hidden="true">↓</span>
@@ -473,22 +475,36 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     </div>
   </section>
 
-  <section class="meet" id="algo">
-    <div class="wrap meet-grid">
-      <div class="meet-text">
-        <p class="kicker rv"><span data-l="ar">البطل بتاعنا</span><span data-l="en">Our hero</span></p>
-        <h2 class="h-display h2 rv"><span data-l="ar">قابلوا <span class="lime">ألجو</span></span><span data-l="en">Meet <span class="lime">Algo</span></span></h2>
-        <p class="lead rv"><span data-l="ar"><b>ألجو = ألجوريذم + الجو.</b> واحد فاهم الألجوريذم، وعامل الجو 😎</span><span data-l="en"><b>Algo = Algorithm + vibe.</b> He gets the algorithm, and he brings the vibe 😎</span></p>
-        <dl class="idcard rv">
-          <div><dt><span data-l="ar">الوظيفة</span><span data-l="en">Job</span></dt><dd><span data-l="ar">فاهم الألجوريذم أكتر من نفسه</span><span data-l="en">Knows the algorithm better than it knows itself</span></dd></div>
-          <div><dt><span data-l="ar">علامته</span><span data-l="en">Look</span></dt><dd><span data-l="ar">جاكيت ليموني ونضارة بينك</span><span data-l="en">Lime jacket, pink glasses</span></dd></div>
-          <div><dt><span data-l="ar">بيكره</span><span data-l="en">Hates</span></dt><dd><span data-l="ar">البوست اللي من غير خطة</span><span data-l="en">Posts with no plan</span></dd></div>
-          <div><dt><span data-l="ar">عدوه</span><span data-l="en">Nemesis</span></dt><dd><span data-l="ar">دكتور راندوم 😈</span><span data-l="en">Doctor Random 😈</span></dd></div>
-        </dl>
-      </div>
-      <div class="meet-pic rv">
-        <img class="algo-img" src="algo-clipboard.webp" width="640" height="983" alt="ألجو ماسك بطاقة باسمه" loading="lazy">
-        <div class="clip-name" aria-hidden="true"><b><span data-l="ar">ألجو</span><span data-l="en">ALGO</span></b><i></i><i></i></div>
+  <section class="chars" id="algo">
+    <div class="wrap">
+      <p class="kicker rv"><span data-l="ar">شخصيات Random</span><span data-l="en">The Random characters</span></p>
+      <h2 class="h-display h2 rv"><span data-l="ar">ألجو ضد <span class="lime">دكتور راندوم</span></span><span data-l="en">Algo vs <span class="lime">Doctor Random</span></span></h2>
+      <p class="lead rv"><span data-l="ar">في بوستاتنا فيه بطل وشرير: ألجو بيشتغل بخطة، ودكتور راندوم بيشتغل على البركة.</span><span data-l="en">Our posts have a hero and a villain: Algo works with a plan, Doctor Random just wings it.</span></p>
+      <div class="char-grid">
+        <a class="char hero-c rv tilt" href="algo/">
+          <div class="char-pic"><span class="char-tag"><span data-l="ar">البطل</span><span data-l="en">The hero</span></span><img src="algo-hero.webp" width="760" height="1103" alt="ألجو، بطل Random" loading="lazy"></div>
+          <div class="char-body">
+            <h3 class="h-display"><span data-l="ar">ألجو</span><span data-l="en">Algo</span></h3>
+            <p><span data-l="ar">ألجو = ألجوريذم + الجو 😎</span><span data-l="en">Algo = Algorithm + vibe 😎</span></p>
+            <dl class="idcard">
+              <div><dt><span data-l="ar">الوظيفة</span><span data-l="en">Job</span></dt><dd><span data-l="ar">فاهم الألجوريذم أكتر من نفسه</span><span data-l="en">Knows the algorithm better than it knows itself</span></dd></div>
+              <div><dt><span data-l="ar">بيكره</span><span data-l="en">Hates</span></dt><dd><span data-l="ar">البوست اللي من غير خطة</span><span data-l="en">Posts with no plan</span></dd></div>
+            </dl>
+            <span class="char-more"><span data-l="ar">اعرف أكتر</span><span data-l="en">Learn more</span> <span class="arr" aria-hidden="true">←</span></span>
+          </div>
+        </a>
+        <a class="char villain rv tilt" href="dr-random/#quiz">
+          <div class="char-pic"><span class="char-tag"><span data-l="ar">الشرير 😈</span><span data-l="en">The villain 😈</span></span><img src="dr-random.svg" width="600" height="700" alt="دكتور راندوم، الشرير" loading="lazy"></div>
+          <div class="char-body">
+            <h3 class="h-display"><span data-l="ar">دكتور راندوم</span><span data-l="en">Doctor Random</span></h3>
+            <p><span data-l="ar">ساكن في صفحات بيزنس كتير، ومحدش واخد باله.</span><span data-l="en">He lives in a lot of business pages, and nobody notices.</span></p>
+            <dl class="idcard">
+              <div><dt><span data-l="ar">خطته</span><span data-l="en">His plan</span></dt><dd><span data-l="ar">بوست كل ما يفتكر، وبيعمل Boost لأي حاجة</span><span data-l="en">Post whenever, Boost everything</span></dd></div>
+              <div><dt><span data-l="ar">عدوه</span><span data-l="en">Nemesis</span></dt><dd><span data-l="ar">ألجو</span><span data-l="en">Algo</span></dd></div>
+            </dl>
+            <span class="char-more"><span data-l="ar">اختبر صفحتك 😈</span><span data-l="en">Test your page 😈</span> <span class="arr" aria-hidden="true">←</span></span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -630,10 +646,6 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
         <p class="kicker"><span data-l="ar">تحليل مجاني</span><span data-l="en">Free audit</span></p>
         <h2 class="h-display h2"><span data-l="ar">3 تعديلات. 48 ساعة. <span class="glow-text">ببلاش.</span></span><span data-l="en">3 fixes. 48 hours. <span class="glow-text">Free.</span></span></h2>
         <p class="lead"><span data-l="ar">اكتب اسمك وحساب صفحتك، ونجهز لك رسالة واتساب جاهزة تبعتها لنا بضغطة.</span><span data-l="en">Add your name and page, and we'll prepare a WhatsApp message you can send us in one tap.</span></p>
-        <div class="algo-audit">
-          <img class="algo-img" src="algo-phone.webp" width="640" height="913" alt="ألجو ماسك موبايل وبيراجع صفحة" loading="lazy">
-          <p class="say"><span data-l="ar">ابعتلي صفحتك، وأنا أبص عليها بنفسي 👀</span><span data-l="en">Send me your page, I'll check it myself 👀</span></p>
-        </div>
       </div>
       <form id="audit-form" class="rv" novalidate>
         <label for="f-name"><span data-l="ar">الاسم</span><span data-l="en">Name</span><input id="f-name" name="name" autocomplete="name" required></label>
@@ -644,6 +656,26 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
           <a class="btn btn-lime" id="out-link" href="https://wa.me/201041972524" target="_blank" rel="noopener"><span data-l="ar">افتح واتساب وابعت</span><span data-l="en">Open WhatsApp and send</span></a>
         </div>
       </form>
+    </div>
+  </section>
+
+  <section class="faq-sec" id="faq">
+    <div class="wrap">
+      <p class="kicker rv"><span data-l="ar">أسئلة شائعة</span><span data-l="en">FAQ</span></p>
+      <h2 class="h-display h2 rv"><span data-l="ar">قبل ما <span class="lime">تسأل</span></span><span data-l="en">Before you <span class="lime">ask</span></span></h2>
+      <div class="faq">
+        <details class="faq-item rv" open><summary><span data-l="ar">فيه عقد طويل؟</span><span data-l="en">Is there a long contract?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لأ. الاشتراك شهري، وتقدر توقف في أي وقت برسالة قبل بداية الشهر الجاي بـ 14 يوم.</span><span data-l="en">No. It’s monthly, and you can stop any time with a message 14 days before the next month starts.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">ميزانية الإعلانات جوه سعر الباقة؟</span><span data-l="en">Is the ad budget included in the package?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لأ. ميزانية الإعلانات بتدفعها لميتا مباشرة من حسابك، وإنت اللي بتحدد قيمتها. إحنا بنعمل الحملات وبنديرها ونقيس نتيجتها.</span><span data-l="en">No. You pay the ad budget to Meta directly from your own account, and you decide how much. We build, run and measure the campaigns.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">بتضمنوا مبيعات أو عدد متابعين؟</span><span data-l="en">Do you guarantee sales or followers?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لأ، ومحدش يقدر يضمن ده بصراحة. اللي بنلتزم بيه: الشغل المتفق عليه في مواعيده، وتقرير بالأرقام فيه عدد الرسايل والطلبات وتكلفة كل واحدة.</span><span data-l="en">No, and honestly nobody can. What we commit to: the agreed work on time, and a report with real numbers: messages, orders and the cost of each.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">بنبدأ إزاي؟</span><span data-l="en">How do we start?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">تبعت حساب صفحتك ويوصلك تحليل مجاني فيه 3 تعديلات خلال 48 ساعة. لو عجبك، تختار الباقة وتدفع الشهر، وخطة الشهر توصلك خلال 3 أيام وتوافق عليها قبل أي تنفيذ.</span><span data-l="en">Send your page and get a free audit with 3 fixes within 48 hours. If you like it, pick a package and pay the month. The monthly plan reaches you within 3 days, and you approve it before anything goes live.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">الدفع إزاي؟</span><span data-l="en">How does payment work?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">الدفع مقدم قبل بداية كل شهر. ولو الدفعة اتأخرت أكتر من 5 أيام، الشغل بيقف لحد ما توصل.</span><span data-l="en">You pay before each month starts. If a payment is more than 5 days late, work pauses until it arrives.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">مين بيعمل التصوير؟</span><span data-l="en">Who handles photos and videos?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لو عندك صور وفيديوهات، بنشتغل بيها. ولو محتاج تصوير في المكان: نص يوم من 4,000 جنيه، ويوم كامل من 7,000 جنيه، والسفر برا القاهرة والجيزة بيتحسب لوحده.</span><span data-l="en">If you have photos and videos, we work with them. For an on-site shoot: half day from EGP 4,000, full day from EGP 7,000. Travel outside Cairo and Giza is extra.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">التعديلات عاملة إزاي؟</span><span data-l="en">How do revisions work?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">كل تصميم ليه جولة تعديل. وبنحتاج ردك خلال 48 ساعة عشان النشر يفضل في ميعاده.</span><span data-l="en">Every design gets one revision round. We need your reply within 48 hours so posts stay on schedule.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">التصميمات بتبقى ملك مين؟</span><span data-l="en">Who owns the designs?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">ملكك بعد دفع الشهر بتاعها. وصلاحيات صفحتك بتتلغي أول ما الشغل يخلص.</span><span data-l="en">You do, once that month is paid. Our access to your page is removed when we stop working together.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">بتشتغلوا مع حد برا القاهرة؟</span><span data-l="en">Do you work outside Cairo?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">أيوه. إدارة الصفحات والإعلانات أونلاين لأي مكان في مصر، والتصوير بس هو اللي عليه مصاريف سفر.</span><span data-l="en">Yes. Page management and ads run online anywhere in Egypt; only shoots carry travel costs.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">بتردوا إمتى؟</span><span data-l="en">When do you reply?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">من الأحد للخميس، من 10 الصبح لـ 6 المسا.</span><span data-l="en">Sunday to Thursday, 10 am to 6 pm.</span></p></details>
+      </div>
+      <p class="faq-more rv"><span data-l="ar">لسه عندك سؤال؟</span><span data-l="en">Still have a question?</span> <a href="https://wa.me/201041972524" target="_blank" rel="noopener"><span data-l="ar">كلمنا على واتساب ↗</span><span data-l="en">Message us on WhatsApp ↗</span></a></p>
     </div>
   </section>
 </main>
