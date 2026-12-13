@@ -315,6 +315,19 @@ html[dir="rtl"] .steps li::after { transform-origin: right; }
 .svc .card h3 { font-size: 16px; }
 .svc .card p { font-size: 14.5px; }
 
+/* clients logo strip */
+.clients { padding-block: 56px 60px; overflow: hidden; }
+.clients h2 { margin-bottom: 0; }
+.logos { display: flex; margin-top: 30px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.logo-track { display: flex; flex: none; align-items: center; gap: 64px; padding-right: 64px; animation: logos 70s linear infinite; }
+.logos:hover .logo-track { animation-play-state: paused; }
+.logo-track img { height: 48px; width: auto; max-width: 180px; object-fit: contain; opacity: .62; transition: opacity .25s, transform .25s; }
+.logo-track img.sq { height: 66px; }
+.logo-track img:hover { opacity: 1; transform: scale(1.06); }
+@keyframes logos { to { transform: translateX(-100%); } }
+@media (max-width: 720px) { .logo-track { gap: 40px; padding-right: 40px; animation-duration: 50s; } .logo-track img { height: 34px; max-width: 120px; } .logo-track img.sq { height: 48px; } .clients { padding-block: 40px 44px; } }
+@media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } .logos { overflow-x: auto; } }
+
 /* portfolio */
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .tabs button { border: 1.5px solid var(--line); background: transparent; color: var(--muted); font: 700 14px/1 var(--font-body-ar); padding: 10px 16px 9px; border-radius: 999px; cursor: pointer; transition: all .2s; }
@@ -464,6 +477,14 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     <div class="tape b"><div class="track" id="trackB"></div></div>
     <div class="tape a"><div class="track" id="trackA"></div></div>
   </div>
+
+  <section class="clients" id="clients" aria-label="Clients">
+    <div class="wrap">
+      <p class="kicker rv"><span data-l="ar">عملاؤنا</span><span data-l="en">Our clients</span></p>
+      <h2 class="rv"><span data-l="ar">براندات اشتغلنا معاها</span><span data-l="en">Brands we've worked with</span></h2>
+    </div>
+    <div class="logos" dir="ltr"><div class="logo-track"><img src="clients/gaia.webp" alt="GAIA Clinic" loading="lazy"><img class="sq" src="clients/abo-saad.webp" alt="Abo Saad Coffee" loading="lazy"><img src="clients/padel-square.webp" alt="Padel Square" loading="lazy"><img src="clients/w5-vogue.webp" alt="W5 Vogue" loading="lazy"><img src="clients/innova.webp" alt="Innova" loading="lazy"><img class="sq" src="clients/eds.webp" alt="EDS" loading="lazy"><img class="sq" src="clients/takete.webp" alt="Takete Sushi" loading="lazy"><img src="clients/summerland.webp" alt="Summer Land Medical Center" loading="lazy"><img src="clients/looka.webp" alt="LOOKA Sweets" loading="lazy"><img class="sq" src="clients/oudvibe.webp" alt="OudVibe" loading="lazy"><img src="clients/fit-matrix.webp" alt="The Fit Matrix" loading="lazy"><img src="clients/le-marche.webp" alt="Le Marché" loading="lazy"><img src="clients/bariq.webp" alt="Bariq" loading="lazy"><img src="clients/kidora.webp" alt="Kidora" loading="lazy"><img class="sq" src="clients/moh-sami.webp" alt="Moh Sami Real Estate" loading="lazy"><img src="clients/castana.webp" alt="Castana" loading="lazy"><img class="sq" src="clients/style-assaf.webp" alt="Style Assaf" loading="lazy"><img src="clients/sky-mark.webp" alt="SKY Padel" loading="lazy"><img src="clients/alunox.webp" alt="ALUNOX" loading="lazy"><img class="sq" src="clients/oud-drops.webp" alt="Oud Drops" loading="lazy"><img src="clients/naz.webp" alt="NAZ Management" loading="lazy"><img class="sq" src="clients/mobi-home.webp" alt="Mobi Home" loading="lazy"><img src="clients/sari-safi.webp" alt="Sari Safi" loading="lazy"><img src="clients/cartel.webp" alt="Cartel Interiors" loading="lazy"></div><div class="logo-track" aria-hidden="true"><img src="clients/gaia.webp" alt="" loading="lazy"><img class="sq" src="clients/abo-saad.webp" alt="" loading="lazy"><img src="clients/padel-square.webp" alt="" loading="lazy"><img src="clients/w5-vogue.webp" alt="" loading="lazy"><img src="clients/innova.webp" alt="" loading="lazy"><img class="sq" src="clients/eds.webp" alt="" loading="lazy"><img class="sq" src="clients/takete.webp" alt="" loading="lazy"><img src="clients/summerland.webp" alt="" loading="lazy"><img src="clients/looka.webp" alt="" loading="lazy"><img class="sq" src="clients/oudvibe.webp" alt="" loading="lazy"><img src="clients/fit-matrix.webp" alt="" loading="lazy"><img src="clients/le-marche.webp" alt="" loading="lazy"><img src="clients/bariq.webp" alt="" loading="lazy"><img src="clients/kidora.webp" alt="" loading="lazy"><img class="sq" src="clients/moh-sami.webp" alt="" loading="lazy"><img src="clients/castana.webp" alt="" loading="lazy"><img class="sq" src="clients/style-assaf.webp" alt="" loading="lazy"><img src="clients/sky-mark.webp" alt="" loading="lazy"><img src="clients/alunox.webp" alt="" loading="lazy"><img class="sq" src="clients/oud-drops.webp" alt="" loading="lazy"><img src="clients/naz.webp" alt="" loading="lazy"><img class="sq" src="clients/mobi-home.webp" alt="" loading="lazy"><img src="clients/sari-safi.webp" alt="" loading="lazy"><img src="clients/cartel.webp" alt="" loading="lazy"></div></div>
+  </section>
 
   <section class="band">
     <div class="wrap">
