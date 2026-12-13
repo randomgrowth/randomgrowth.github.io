@@ -320,11 +320,25 @@ html[dir="rtl"] .steps li::after { transform-origin: right; }
 .tabs button { border: 1.5px solid var(--line); background: transparent; color: var(--muted); font: 700 14px/1 var(--font-body-ar); padding: 10px 16px 9px; border-radius: 999px; cursor: pointer; transition: all .2s; }
 html[data-lang="en"] .tabs button { font-family: var(--font-en); }
 .tabs button[aria-pressed="true"] { background: var(--lime); color: var(--on-lime); border-color: var(--lime); }
-.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-.work { position: relative; border-radius: 18px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); aspect-ratio: 4/3; max-width: 100%; animation: tileIn .5s var(--ease) both; }
+.works { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.work { position: relative; border-radius: 18px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); aspect-ratio: 4/5; max-width: 100%; padding: 0; cursor: zoom-in; animation: tileIn .5s var(--ease) both; }
+.work:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.work-b { position: absolute; inset: auto 0 0 0; padding: 26px 12px 10px; font: 700 12.5px/1.2 var(--font-en); color: #fff; text-align: start; background: linear-gradient(transparent, rgba(0,0,0,.75)); opacity: 0; transition: opacity .25s; }
+.work:hover .work-b, .work:focus-visible .work-b { opacity: 1; }
+.brands-line { margin: 14px 0 0; color: var(--muted); font: 600 13.5px/1.6 var(--font-en); direction: ltr; text-align: start; }
+html[dir="rtl"] .brands-line { text-align: right; }
+.more-btn { margin-top: 14px; }
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,10,16,.92); display: flex; align-items: center; justify-content: center; padding: 50px 60px; }
+.lb[hidden] { display: none; }
+.lb img { max-width: 100%; max-height: 82vh; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.lb-cap { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #fff; font: 600 14px var(--font-en); opacity: .8; margin: 0; }
+.lb-x, .lb-nav { position: absolute; background: rgba(255,255,255,.1); color: #fff; border: 0; border-radius: 50%; width: 46px; height: 46px; font-size: 24px; cursor: pointer; }
+.lb-x { top: 16px; right: 16px; }
+.lb-nav { top: 50%; translate: 0 -50%; font-size: 32px; }
+.lb-prev { left: 12px; } .lb-next { right: 12px; }
+.lb-x:hover, .lb-nav:hover { background: var(--lime); color: var(--on-lime); }
 .work img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transition: transform .6s var(--ease); }
 .work:hover img { transform: scale(1.06); }
-.work::after { content: 'RANDOM'; position: absolute; inset: auto 10px 10px auto; font: 800 11px/1 var(--font-en); letter-spacing: .2em; color: rgba(255,255,255,.55); }
 .empty { position: relative; overflow: hidden; margin-top: 18px; border-radius: 24px; padding: 30px 26px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; background: var(--panel); border: 1px solid var(--line); }
 .empty::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(139,83,254,.07) 0 14px, transparent 14px 28px); background-size: 200% 200%; animation: stripes 12s linear infinite; pointer-events: none; }
 @keyframes stripes { to { background-position: 100% 100%; } }
@@ -354,6 +368,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .svc, .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lb { padding: 50px 10px; } .lb-nav { top: auto; bottom: 8px; translate: none; }
   .plans { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
   .plans-foot { max-width: 520px; margin-inline: auto; }
   .cursor-glow { display: none; }
@@ -622,15 +637,15 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     <div class="wrap">
       <p class="kicker rv"><span data-l="ar">شغلنا</span><span data-l="en">Our work</span></p>
       <h2 class="h-display h2 rv"><span data-l="ar">من شغل الفريق</span><span data-l="en">Selected work</span></h2>
-      <div class="tabs rv" role="group" aria-label="Filter">
-        <button type="button" id="f-all" data-filter="all" aria-pressed="true"><span data-l="ar">الكل</span><span data-l="en">All</span></button>
-        <button type="button" id="f-social" data-filter="social" aria-pressed="false"><span data-l="ar">سوشيال</span><span data-l="en">Social</span></button>
-        <button type="button" id="f-brand" data-filter="brand" aria-pressed="false"><span data-l="ar">هوية</span><span data-l="en">Branding</span></button>
-      </div>
+      <p class="lead rv"><span data-l="ar">شغل حقيقي عملناه لأكتر من 25 براند في 8 قطاعات. اختار مجالك.</span><span data-l="en">Real work for 25+ brands across 8 industries. Pick yours.</span></p>
+      <div class="tabs rv" role="group" aria-label="Industry"><button type="button" data-sec="clinics" aria-pressed="true"><span data-l="ar">عيادات</span><span data-l="en">Clinics</span></button><button type="button" data-sec="food" aria-pressed="false"><span data-l="ar">مطاعم وكافيهات</span><span data-l="en">Food</span></button><button type="button" data-sec="realestate" aria-pressed="false"><span data-l="ar">عقارات</span><span data-l="en">Real estate</span></button><button type="button" data-sec="fashion" aria-pressed="false"><span data-l="ar">عطور وأزياء</span><span data-l="en">Fashion</span></button><button type="button" data-sec="sports" aria-pressed="false"><span data-l="ar">رياضة</span><span data-l="en">Sports</span></button><button type="button" data-sec="interiors" aria-pressed="false"><span data-l="ar">أثاث وديكور</span><span data-l="en">Interiors</span></button><button type="button" data-sec="products" aria-pressed="false"><span data-l="ar">منتجات</span><span data-l="en">Products</span></button><button type="button" data-sec="companies" aria-pressed="false"><span data-l="ar">شركات</span><span data-l="en">Companies</span></button><button type="button" data-sec="branding" aria-pressed="false"><span data-l="ar">هوية بصرية</span><span data-l="en">Branding</span></button></div>
+      <p class="brands-line" id="brands-line"></p>
       <div class="works" id="works"></div>
+      <button type="button" class="btn btn-ghost more-btn" id="more-btn" hidden><span data-l="ar">اعرض كل الشغل</span><span data-l="en">Show all</span></button>
       <div class="work-cta rv">
-        <a class="btn btn-lime" href="random-portfolio.pdf" target="_blank" rel="noopener"><span data-l="ar">شوف البورتفوليو كامل (PDF)</span><span data-l="en">Full portfolio (PDF)</span></a>
-        <a class="btn btn-ghost" href="https://www.behance.net/abdullrrashwan" target="_blank" rel="noopener">Behance</a>
+        <a class="btn btn-lime" id="sec-pdf" href="portfolio/random-clinics.pdf" target="_blank" rel="noopener"><span data-l="ar">حمّل نماذج المجال ده (PDF)</span><span data-l="en">Download these samples (PDF)</span></a>
+        <a class="btn btn-ghost" href="random-portfolio.pdf" target="_blank" rel="noopener"><span data-l="ar">البورتفوليو كامل (PDF)</span><span data-l="en">Full portfolio (PDF)</span></a>
+        <a class="btn btn-ghost" id="behance-link" href="https://www.behance.net/abdullrrashwan" target="_blank" rel="noopener">Behance</a>
       </div>
       <div class="empty rv" id="works-empty" hidden>
         <p><span data-l="ar">بنحدّث معرض الأعمال دلوقتي. اطلب نماذج من شغلنا في نفس مجالك على الواتساب، ونبعتها لك على طول.</span><span data-l="en">We're updating the gallery. Ask on WhatsApp for samples from your industry and we'll send them right away.</span></p>
@@ -679,6 +694,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     </div>
   </section>
 </main>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Work preview"><button type="button" class="lb-x" id="lb-x" aria-label="Close">✕</button><button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button><img id="lb-img" alt=""><button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button><p class="lb-cap" id="lb-cap"></p></div>
 
 <footer>
   <div class="wrap">
@@ -699,17 +715,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
 <script>
 (function () {
   // Portfolio items: { src: 'work/x.webp', type: 'social' | 'brand', pos: object-position }
-  const WORK = [
-    { src: 'work/gaia.webp', type: 'social', alt: 'GAIA Aesthetic Clinic' },
-    { src: 'work/sushi-bar.webp', type: 'brand', alt: 'Sushi Bar' },
-    { src: 'work/abo-saad.webp', type: 'social', alt: 'Abo Saad Coffee', pos: 'center 62%' },
-    { src: 'work/summer-land.webp', type: 'social', alt: 'Summer Land Medical Center' },
-    { src: 'work/beit-elshamasy.webp', type: 'brand', alt: 'Beit El Shamasy' },
-    { src: 'work/kidora.webp', type: 'social', alt: 'Kidora', pos: 'center 62%' },
-    { src: 'work/wiwu.webp', type: 'brand', alt: 'WiWU' },
-    { src: 'work/alpha-park.webp', type: 'social', alt: 'Alpha Park', pos: 'center 62%' },
-    { src: 'work/masaya.webp', type: 'brand', alt: 'Masaya' }
-  ];
+  const WORK = [{"k": "clinics", "ar": "عيادات وتجميل", "en": "Clinics & Beauty", "pdf": "portfolio/random-clinics.pdf", "brands": ["GAIA Aesthetic Clinic", "Summer Land Medical Center"], "imgs": [{"src": "work/clinics/gaia-aesthetic-clinic-01.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/gaia-aesthetic-clinic-02.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/gaia-aesthetic-clinic-03.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/gaia-aesthetic-clinic-04.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/gaia-aesthetic-clinic-05.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/gaia-aesthetic-clinic-06.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/gaia-aesthetic-clinic-07.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/gaia-aesthetic-clinic-08.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/gaia-aesthetic-clinic-09.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/gaia-aesthetic-clinic-10.webp", "b": "GAIA Aesthetic Clinic"}, {"src": "work/clinics/summer-land-medical-center-01.webp", "b": "Summer Land Medical Center"}, {"src": "work/clinics/summer-land-medical-center-02.webp", "b": "Summer Land Medical Center"}, {"src": "work/clinics/summer-land-medical-center-03.webp", "b": "Summer Land Medical Center"}, {"src": "work/clinics/summer-land-medical-center-04.webp", "b": "Summer Land Medical Center"}, {"src": "work/clinics/summer-land-medical-center-05.webp", "b": "Summer Land Medical Center"}, {"src": "work/clinics/summer-land-medical-center-06.webp", "b": "Summer Land Medical Center"}, {"src": "work/clinics/summer-land-medical-center-07.webp", "b": "Summer Land Medical Center"}, {"src": "work/clinics/summer-land-medical-center-08.webp", "b": "Summer Land Medical Center"}, {"src": "work/clinics/summer-land-medical-center-09.webp", "b": "Summer Land Medical Center"}, {"src": "work/clinics/summer-land-medical-center-10.webp", "b": "Summer Land Medical Center"}]}, {"k": "food", "ar": "مطاعم وكافيهات", "en": "Food & Beverage", "pdf": "portfolio/random-food.pdf", "brands": ["Abo Saad Coffee", "Takete Sushi", "Castana Cafe & Restaurant", "LOOKA Sweets"], "imgs": [{"src": "work/food/abo-saad-coffee-01.webp", "b": "Abo Saad Coffee"}, {"src": "work/food/abo-saad-coffee-02.webp", "b": "Abo Saad Coffee"}, {"src": "work/food/abo-saad-coffee-03.webp", "b": "Abo Saad Coffee"}, {"src": "work/food/abo-saad-coffee-04.webp", "b": "Abo Saad Coffee"}, {"src": "work/food/abo-saad-coffee-05.webp", "b": "Abo Saad Coffee"}, {"src": "work/food/abo-saad-coffee-06.webp", "b": "Abo Saad Coffee"}, {"src": "work/food/abo-saad-coffee-07.webp", "b": "Abo Saad Coffee"}, {"src": "work/food/abo-saad-coffee-08.webp", "b": "Abo Saad Coffee"}, {"src": "work/food/takete-sushi-01.webp", "b": "Takete Sushi"}, {"src": "work/food/takete-sushi-02.webp", "b": "Takete Sushi"}, {"src": "work/food/takete-sushi-03.webp", "b": "Takete Sushi"}, {"src": "work/food/takete-sushi-04.webp", "b": "Takete Sushi"}, {"src": "work/food/takete-sushi-05.webp", "b": "Takete Sushi"}, {"src": "work/food/castana-cafe--restaurant-01.webp", "b": "Castana Cafe & Restaurant"}, {"src": "work/food/castana-cafe--restaurant-02.webp", "b": "Castana Cafe & Restaurant"}, {"src": "work/food/castana-cafe--restaurant-03.webp", "b": "Castana Cafe & Restaurant"}, {"src": "work/food/looka-sweets-01.webp", "b": "LOOKA Sweets"}, {"src": "work/food/looka-sweets-02.webp", "b": "LOOKA Sweets"}]}, {"k": "realestate", "ar": "عقارات", "en": "Real Estate", "pdf": "portfolio/random-realestate.pdf", "brands": ["Dubai Real Estate", "Property Investment"], "imgs": [{"src": "work/realestate/dubai-real-estate-01.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/dubai-real-estate-02.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/dubai-real-estate-03.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/dubai-real-estate-04.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/dubai-real-estate-05.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/dubai-real-estate-06.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/dubai-real-estate-07.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/dubai-real-estate-08.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/dubai-real-estate-09.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/dubai-real-estate-10.webp", "b": "Dubai Real Estate"}, {"src": "work/realestate/property-investment-01.webp", "b": "Property Investment"}, {"src": "work/realestate/property-investment-02.webp", "b": "Property Investment"}, {"src": "work/realestate/property-investment-03.webp", "b": "Property Investment"}, {"src": "work/realestate/property-investment-04.webp", "b": "Property Investment"}]}, {"k": "fashion", "ar": "عطور وأزياء", "en": "Perfumes & Fashion", "pdf": "portfolio/random-fashion.pdf", "brands": ["Oud Drops", "W5 Vogue", "OudVibe", "Style Assaf", "TAG Perfumes"], "imgs": [{"src": "work/fashion/oud-drops-01.webp", "b": "Oud Drops"}, {"src": "work/fashion/oud-drops-02.webp", "b": "Oud Drops"}, {"src": "work/fashion/oud-drops-03.webp", "b": "Oud Drops"}, {"src": "work/fashion/oud-drops-04.webp", "b": "Oud Drops"}, {"src": "work/fashion/oud-drops-05.webp", "b": "Oud Drops"}, {"src": "work/fashion/w5-vogue-01.webp", "b": "W5 Vogue"}, {"src": "work/fashion/w5-vogue-02.webp", "b": "W5 Vogue"}, {"src": "work/fashion/w5-vogue-03.webp", "b": "W5 Vogue"}, {"src": "work/fashion/w5-vogue-04.webp", "b": "W5 Vogue"}, {"src": "work/fashion/w5-vogue-05.webp", "b": "W5 Vogue"}, {"src": "work/fashion/w5-vogue-06.webp", "b": "W5 Vogue"}, {"src": "work/fashion/oudvibe-01.webp", "b": "OudVibe"}, {"src": "work/fashion/oudvibe-02.webp", "b": "OudVibe"}, {"src": "work/fashion/oudvibe-03.webp", "b": "OudVibe"}, {"src": "work/fashion/oudvibe-04.webp", "b": "OudVibe"}, {"src": "work/fashion/oudvibe-05.webp", "b": "OudVibe"}, {"src": "work/fashion/style-assaf-01.webp", "b": "Style Assaf"}, {"src": "work/fashion/style-assaf-02.webp", "b": "Style Assaf"}, {"src": "work/fashion/style-assaf-03.webp", "b": "Style Assaf"}, {"src": "work/fashion/style-assaf-04.webp", "b": "Style Assaf"}, {"src": "work/fashion/tag-perfumes-01.webp", "b": "TAG Perfumes"}, {"src": "work/fashion/tag-perfumes-02.webp", "b": "TAG Perfumes"}, {"src": "work/fashion/tag-perfumes-03.webp", "b": "TAG Perfumes"}, {"src": "work/fashion/tag-perfumes-04.webp", "b": "TAG Perfumes"}]}, {"k": "sports", "ar": "رياضة ولياقة", "en": "Sports & Fitness", "pdf": "portfolio/random-sports.pdf", "brands": ["Padel Square", "SKY Padel", "The Fit Matrix"], "imgs": [{"src": "work/sports/padel-square-01.webp", "b": "Padel Square"}, {"src": "work/sports/padel-square-02.webp", "b": "Padel Square"}, {"src": "work/sports/padel-square-03.webp", "b": "Padel Square"}, {"src": "work/sports/padel-square-04.webp", "b": "Padel Square"}, {"src": "work/sports/padel-square-05.webp", "b": "Padel Square"}, {"src": "work/sports/padel-square-06.webp", "b": "Padel Square"}, {"src": "work/sports/padel-square-07.webp", "b": "Padel Square"}, {"src": "work/sports/padel-square-08.webp", "b": "Padel Square"}, {"src": "work/sports/sky-padel-01.webp", "b": "SKY Padel"}, {"src": "work/sports/sky-padel-02.webp", "b": "SKY Padel"}, {"src": "work/sports/sky-padel-03.webp", "b": "SKY Padel"}, {"src": "work/sports/sky-padel-04.webp", "b": "SKY Padel"}, {"src": "work/sports/sky-padel-05.webp", "b": "SKY Padel"}, {"src": "work/sports/the-fit-matrix-01.webp", "b": "The Fit Matrix"}, {"src": "work/sports/the-fit-matrix-02.webp", "b": "The Fit Matrix"}, {"src": "work/sports/the-fit-matrix-03.webp", "b": "The Fit Matrix"}, {"src": "work/sports/the-fit-matrix-04.webp", "b": "The Fit Matrix"}]}, {"k": "interiors", "ar": "أثاث وديكور", "en": "Furniture & Interiors", "pdf": "portfolio/random-interiors.pdf", "brands": ["Carter Interiors", "Innova × Le Marché", "EDGE Studio", "ALUNOX"], "imgs": [{"src": "work/interiors/carter-interiors-01.webp", "b": "Carter Interiors"}, {"src": "work/interiors/carter-interiors-02.webp", "b": "Carter Interiors"}, {"src": "work/interiors/carter-interiors-03.webp", "b": "Carter Interiors"}, {"src": "work/interiors/carter-interiors-04.webp", "b": "Carter Interiors"}, {"src": "work/interiors/carter-interiors-05.webp", "b": "Carter Interiors"}, {"src": "work/interiors/innova--le-march-01.webp", "b": "Innova × Le Marché"}, {"src": "work/interiors/innova--le-march-02.webp", "b": "Innova × Le Marché"}, {"src": "work/interiors/innova--le-march-03.webp", "b": "Innova × Le Marché"}, {"src": "work/interiors/innova--le-march-04.webp", "b": "Innova × Le Marché"}, {"src": "work/interiors/innova--le-march-05.webp", "b": "Innova × Le Marché"}, {"src": "work/interiors/edge-studio-01.webp", "b": "EDGE Studio"}, {"src": "work/interiors/edge-studio-02.webp", "b": "EDGE Studio"}, {"src": "work/interiors/alunox-01.webp", "b": "ALUNOX"}, {"src": "work/interiors/alunox-02.webp", "b": "ALUNOX"}, {"src": "work/interiors/alunox-03.webp", "b": "ALUNOX"}]}, {"k": "products", "ar": "منتجات وتجارة", "en": "Products & Retail", "pdf": "portfolio/random-products.pdf", "brands": ["WiWU", "Kidora", "Alpha Park"], "imgs": [{"src": "work/products/wiwu-01.webp", "b": "WiWU"}, {"src": "work/products/wiwu-02.webp", "b": "WiWU"}, {"src": "work/products/wiwu-03.webp", "b": "WiWU"}, {"src": "work/products/wiwu-04.webp", "b": "WiWU"}, {"src": "work/products/wiwu-05.webp", "b": "WiWU"}, {"src": "work/products/wiwu-06.webp", "b": "WiWU"}, {"src": "work/products/wiwu-07.webp", "b": "WiWU"}, {"src": "work/products/wiwu-08.webp", "b": "WiWU"}, {"src": "work/products/kidora-01.webp", "b": "Kidora"}, {"src": "work/products/kidora-02.webp", "b": "Kidora"}, {"src": "work/products/kidora-03.webp", "b": "Kidora"}, {"src": "work/products/kidora-04.webp", "b": "Kidora"}, {"src": "work/products/kidora-05.webp", "b": "Kidora"}, {"src": "work/products/kidora-06.webp", "b": "Kidora"}, {"src": "work/products/kidora-07.webp", "b": "Kidora"}, {"src": "work/products/alpha-park-01.webp", "b": "Alpha Park"}, {"src": "work/products/alpha-park-02.webp", "b": "Alpha Park"}, {"src": "work/products/alpha-park-03.webp", "b": "Alpha Park"}, {"src": "work/products/alpha-park-04.webp", "b": "Alpha Park"}]}, {"k": "companies", "ar": "شركات وحملات", "en": "Companies & Campaigns", "pdf": "portfolio/random-companies.pdf", "brands": ["EDS", "NAZ Management", "Bariq", "QS Advertising Agency", "C2A"], "imgs": [{"src": "work/companies/eds-01.webp", "b": "EDS"}, {"src": "work/companies/eds-02.webp", "b": "EDS"}, {"src": "work/companies/eds-03.webp", "b": "EDS"}, {"src": "work/companies/eds-04.webp", "b": "EDS"}, {"src": "work/companies/eds-05.webp", "b": "EDS"}, {"src": "work/companies/eds-06.webp", "b": "EDS"}, {"src": "work/companies/eds-07.webp", "b": "EDS"}, {"src": "work/companies/eds-08.webp", "b": "EDS"}, {"src": "work/companies/naz-management-01.webp", "b": "NAZ Management"}, {"src": "work/companies/naz-management-02.webp", "b": "NAZ Management"}, {"src": "work/companies/naz-management-03.webp", "b": "NAZ Management"}, {"src": "work/companies/naz-management-04.webp", "b": "NAZ Management"}, {"src": "work/companies/naz-management-05.webp", "b": "NAZ Management"}, {"src": "work/companies/naz-management-06.webp", "b": "NAZ Management"}, {"src": "work/companies/bariq-01.webp", "b": "Bariq"}, {"src": "work/companies/bariq-02.webp", "b": "Bariq"}, {"src": "work/companies/bariq-03.webp", "b": "Bariq"}, {"src": "work/companies/bariq-04.webp", "b": "Bariq"}, {"src": "work/companies/bariq-05.webp", "b": "Bariq"}, {"src": "work/companies/bariq-06.webp", "b": "Bariq"}, {"src": "work/companies/qs-advertising-agency-01.webp", "b": "QS Advertising Agency"}, {"src": "work/companies/qs-advertising-agency-02.webp", "b": "QS Advertising Agency"}, {"src": "work/companies/qs-advertising-agency-03.webp", "b": "QS Advertising Agency"}, {"src": "work/companies/qs-advertising-agency-04.webp", "b": "QS Advertising Agency"}, {"src": "work/companies/c2a-01.webp", "b": "C2A"}, {"src": "work/companies/c2a-02.webp", "b": "C2A"}, {"src": "work/companies/c2a-03.webp", "b": "C2A"}, {"src": "work/companies/c2a-04.webp", "b": "C2A"}, {"src": "work/companies/c2a-05.webp", "b": "C2A"}, {"src": "work/companies/c2a-06.webp", "b": "C2A"}]}, {"k": "branding", "ar": "هوية بصرية", "en": "Branding", "pdf": "", "brands": ["Sushi Bar", "Masaya", "WiWU"], "imgs": [{"src": "work/sushi-bar.webp", "b": "Sushi Bar"}, {"src": "work/masaya.webp", "b": "Masaya"}, {"src": "work/wiwu.webp", "b": "WiWU"}]}];
 
   const root = document.documentElement;
   root.classList.add('js');
@@ -831,19 +837,35 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     hero.addEventListener('pointerleave', () => { phone.style.translate = ''; phone.style.rotate = ''; });
   }
 
-  // portfolio
+  // portfolio: industry tabs + lightbox
   const works = document.getElementById('works');
-  const empty = document.getElementById('works-empty');
-  function renderWork(f) {
-    const items = WORK.filter(w => f === 'all' || w.type === f);
+  const moreBtn = document.getElementById('more-btn');
+  const secPdf = document.getElementById('sec-pdf');
+  const brandsLine = document.getElementById('brands-line');
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  let cur = [], idx = 0;
+  function openLb(n) { idx = (n + cur.length) % cur.length; lbImg.src = cur[idx].src; lbImg.alt = cur[idx].b; lbCap.textContent = cur[idx].b + '  ·  ' + (idx + 1) + ' / ' + cur.length; lb.hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
+  function renderWork(k, all) {
+    const s = WORK.find(w => w.k === k) || WORK[0];
+    cur = s.imgs;
+    const show = all ? cur : cur.slice(0, 8);
     works.innerHTML = '';
-    items.forEach((w, n) => { const d = document.createElement('div'); d.className = 'work'; d.style.animationDelay = (n * 0.06) + 's'; const i = document.createElement('img'); i.src = w.src; i.alt = w.alt || ''; if (w.pos) i.style.objectPosition = w.pos; i.loading = 'lazy'; d.appendChild(i); works.appendChild(d); });
-    works.hidden = items.length === 0;
-    empty.hidden = items.length !== 0;
-    document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+    show.forEach((w, n) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'work'; d.style.animationDelay = (n * 0.05) + 's'; d.setAttribute('aria-label', w.b); const i = document.createElement('img'); i.src = w.src; i.alt = w.b; i.loading = 'lazy'; const c = document.createElement('span'); c.className = 'work-b'; c.textContent = w.b; d.append(i, c); d.addEventListener('click', () => openLb(n)); works.appendChild(d); });
+    moreBtn.hidden = all || cur.length <= 8;
+    brandsLine.textContent = s.brands.join('  ·  ');
+    secPdf.hidden = !s.pdf; if (s.pdf) secPdf.href = s.pdf;
+    document.querySelectorAll('[data-sec]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sec === s.k)));
+    works.dataset.sec = s.k;
   }
-  renderWork('all');
-  document.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => renderWork(b.dataset.filter)));
+  renderWork('clinics');
+  document.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => renderWork(b.dataset.sec)));
+  moreBtn.addEventListener('click', () => renderWork(works.dataset.sec, true));
+  document.getElementById('lb-x').addEventListener('click', closeLb);
+  document.getElementById('lb-prev').addEventListener('click', () => openLb(idx - 1));
+  document.getElementById('lb-next').addEventListener('click', () => openLb(idx + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') openLb(idx + 1); if (e.key === 'ArrowRight') openLb(idx - 1); });
   works.addEventListener('contextmenu', e => e.preventDefault());
 
   document.getElementById('audit-form').addEventListener('submit', e => {
