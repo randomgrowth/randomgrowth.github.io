@@ -856,11 +856,11 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     brandsLine.textContent = s.brands.join('  ·  ');
     secPdf.hidden = !s.pdf; if (s.pdf) secPdf.href = s.pdf;
     document.querySelectorAll('[data-sec]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sec === s.k)));
-    works.dataset.sec = s.k;
+    works.dataset.cur = s.k;
   }
   renderWork('clinics');
   document.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => renderWork(b.dataset.sec)));
-  moreBtn.addEventListener('click', () => renderWork(works.dataset.sec, true));
+  moreBtn.addEventListener('click', () => renderWork(works.dataset.cur, true));
   document.getElementById('lb-x').addEventListener('click', closeLb);
   document.getElementById('lb-prev').addEventListener('click', () => openLb(idx - 1));
   document.getElementById('lb-next').addEventListener('click', () => openLb(idx + 1));
