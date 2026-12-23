@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>راندوم فلو</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&display=swap">
+<link rel="stylesheet" href="style.css?v=16">
+<script>try{const t=localStorage.getItem('flow-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div id="login" hidden>
+  <div class="lform" id="lform"></div>
+  <div id="stage"><div id="scene" aria-hidden="true"></div><div class="pitch"><img src="logo.webp" alt="Random" width="520" height="344"><h2>كل براند، وكل ميعاد، في مكان واحد</h2><p>من الفكرة لحد النشر، وكل واحد عارف اللي عليه.</p></div></div>
+</div>
+<div id="sky" aria-hidden="true"></div>
+
+<div id="app" hidden>
+  <aside id="side"></aside>
+  <div>
+    <div id="top"><div class="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M16 16l4 4"/></svg><input class="in" id="q" type="search" placeholder="دور على أي حاجة" aria-label="بحث" autocomplete="off"><div id="hits" hidden></div></div><span class="tag" id="demoTag" hidden>نسخة تجربة</span><div class="bw"><button class="b g sq" id="bell" aria-label="الإشعارات" aria-expanded="false" aria-controls="notes"></button><div id="notes" class="box" hidden></div></div></div>
+    <main id="page"></main>
+  </div>
+  <nav id="bot" aria-label="القايمة"></nav>
+</div>
+
+<dialog id="drawer" aria-labelledby="title">
+  <header><div class="lrow"><span class="per" id="dBrand"></span><button class="b g sq" data-close aria-label="اقفل" id="dX"></button></div>
+    <input class="in" id="title" maxlength="80" aria-label="اسم الكارت">
+    <div class="stp" id="dSteps"></div><div class="lrow"><span id="dStage"></span><div class="acts" id="dActs"></div></div></header>
+  <div class="body">
+    <p class="note" id="dRO" hidden>الكارت ده عدّى المراجعة، والمدير بس يعدّله. تقدر تكتب كومنت تحت.</p>
+    <fieldset id="dF1"><h3>المسؤول والمواعيد</h3><div class="g2"><label class="l w">المسؤول<select class="in" id="who"></select></label><label class="l">ميعاد التسليم<input class="in" id="due" type="date"></label><label class="l">ميعاد النشر<input class="in" id="pub" type="date"></label></div></fieldset>
+    <fieldset id="dF2"><h3>المحتوى</h3><label class="l">المنتج أو الخدمة<input class="in" id="product" maxlength="80"></label><label class="l">النص على التصميم أو سكريبت الريل<textarea class="in" id="text" maxlength="5000"></textarea></label><label class="l">الكابشن<textarea class="in" id="caption" maxlength="5000"></textarea></label><button type="button" class="b" id="dCap">انسخ الكابشن</button></fieldset>
+    <fieldset id="dF3"><h3>الملفات<span class="acts" id="dLinks"></span></h3><div id="dView"></div><label class="l">لينك الملف (درايف)<input class="in" id="file" type="url" placeholder="https://"></label><label class="l">لينك البوست بعد النشر<input class="in" id="post" type="url" placeholder="https://"></label></fieldset>
+    <fieldset id="dF4"><details id="dMore"><summary>تفاصيل أكتر</summary><div class="g2"><label class="l">النوع<select class="in" id="type"></select></label><label class="l">الدفعة<select class="in" id="batch"><option value="1">الأولى</option><option value="2">التانية</option></select></label><label class="l">المرحلة<select class="in" id="stage"></select></label><label class="l">تعديلات العميل<input class="in" id="rev" type="number" min="0" max="20" inputmode="numeric"></label><label class="l w">اتبعت للعميل<input class="in" id="sent" type="datetime-local"></label><label class="l w">ملاحظات<textarea class="in" id="notes" maxlength="5000"></textarea></label></div></details></fieldset>
+    <section id="dTalk"><h3>الكومنتات والنشاط</h3><form class="cform" id="cForm" style="margin-block:8px 16px"><textarea class="in" id="cText" maxlength="1500" aria-label="اكتب كومنت" placeholder="اكتب كومنت للتيم"></textarea><button class="b p sq" aria-label="ابعت الكومنت" id="cSend"></button></form><div class="log" id="dLog"></div></section>
+  </div>
+  <footer><button class="b p" id="dSave">حفظ</button><button class="b g" data-close>اقفل</button><button class="b g" id="dDup">كرّره</button><button class="b g d" id="dDel" style="margin-inline-start:auto">امسح</button></footer>
+</dialog>
+
+<dialog id="dlg" class="dlg"><form id="dlgForm"></form></dialog>
+<div id="toast" role="status" popover="manual"><span></span><button hidden>تراجع</button></div>
+<script src="config.js?v=16"></script><script src="lib.js?v=16"></script><script src="store.js?v=16"></script><script src="scene.js?v=16"></script><script src="app.js?v=16"></script>
+</body>
+</html>
