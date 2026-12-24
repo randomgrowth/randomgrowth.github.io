@@ -1,5 +1,6 @@
 /* أدوات مشتركة: التواريخ، المراحل، والأيقونات */
 const $ = i => document.getElementById(i);
+const txt = s => esc(tr(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad = n => String(n).padStart(2, '0');
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -8,23 +9,41 @@ const stamp = () => { const d = new Date(); return iso(d) + `T${pad(d.getHours()
 const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const plus = (s, n) => { const d = day(s); d.setDate(d.getDate() + n); return iso(d); };
 const okDate = s => /^\d{4}-\d\d-\d\d$/.test(s || '');
-const fmt = (s, o = { day: 'numeric', month: 'long' }) => okDate(s) ? day(s).toLocaleDateString('ar-EG-u-nu-latn', o) : '';
+const fmt = (s, o = { day: 'numeric', month: EN ? 'short' : 'long' }, loc = LOC) => okDate(s) ? day(s).toLocaleDateString(loc, o) : '';
 const near = s => { if (!okDate(s)) return 'من غير ميعاد'; const n = Math.round((day(s) - day(today())) / 864e5); return n === 0 ? 'النهارده' : n === 1 ? 'بكرة' : n === -1 ? 'امبارح' : fmt(s); };
 const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 6e4)); return m < 1 ? 'دلوقتي' : m < 60 ? `من ${m} د` : m < 1440 ? `من ${Math.floor(m / 60)} س` : fmt(iso(new Date(ms))); };
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const count = (n, [one, two, few]) => n === 1 ? one : n === 2 ? two : `${n} ${n > 2 && n < 11 ? few : one}`;
-const CARDS = ['كارت', 'كارتين', 'كروت'];
+const count = (n, [one, two, few]) => EN && n !== 1 && n !== 2 ? `${n} ${few}` : n === 1 ? one : n === 2 ? two : `${n} ${n > 2 && n < 11 ? few : one}`;
+const CARDS = EN ? ['1 card', '2 cards', 'cards'] : ['كارت', 'كارتين', 'كروت'];
 
 const ST = [
-  { n: 'الفكرة والنص', by: 'الكونتنت', go: 'النص خلص' },
-  { n: 'التنفيذ', by: 'المصمم أو المونتير', go: 'الملف اتسلّم' },
-  { n: 'المراجعة', by: 'اعتماد المدير', go: 'اعتمد وابعت للعميل', back: 'رجّعه للتنفيذ' },
-  { n: 'موافقة العميل', by: '48 ساعة للرد', go: 'العميل وافق', back: 'العميل طلب تعديل' },
-  { n: 'جاهز للنشر', by: 'بموافقة المدير', go: 'اتنشر' },
-  { n: 'اتنشر', by: 'خلص' }];
+  { a: ar('الفكرة والنص'), by: 'الكونتنت', go: 'النص خلص' },
+  { a: ar('التنفيذ'), by: 'المصمم أو المونتير', go: 'الملف اتسلّم' },
+  { a: ar('المراجعة'), by: 'اعتماد المدير', go: 'اعتمد وابعت للعميل', back: 'رجّعه للتنفيذ' },
+  { a: ar('موافقة العميل'), by: '48 ساعة للرد', go: 'العميل وافق', back: 'العميل طلب تعديل' },
+  { a: ar('جاهز للنشر'), by: 'بموافقة المدير', go: 'اتنشر' },
+  { a: ar('اتنشر'), by: 'خلص' }].map(s => ({ ...s, n: tr(s.a) }));
 const F = ['title', 'type', 'product', 'who', 'stage', 'batch', 'due', 'pub', 'text', 'caption', 'file', 'post', 'rev', 'sent', 'notes'];
 const NUM = ['stage', 'batch', 'rev'];
-const TYPES = ['بوست', 'ريل', 'كاروسيل', 'ستوري'];
+const TYPES = ar(['بوست', 'ريل', 'كاروسيل', 'ستوري']);
+
+/* التاسكات: do = اللي بينفّذ لما المدير يطلب، to = بيروح لمين لما يخلص */
+const TASKN = EN ? ['1 task', '2 tasks', 'tasks'] : ['تاسك', 'تاسكين', 'تاسكات'];
+const ROLES = [['account', 'الأكونت مانجر'], ['content', 'الكونتنت'], ['design', 'التصميم'], ['video', 'المونتاج'], ['media', 'الميديا باير']];
+const KIND = [
+  { k: 'strategy', a: ar('الاستراتيجي'), do: 'content', to: ['account', 'admin'], ask: 'review' },
+  { k: 'plan', a: ar('خطة الشهر'), do: 'content', to: ['account', 'admin'], ask: 'review' },
+  { k: 'copy', a: ar('نصوص المحتوى'), do: 'content', to: ['design', 'video'], ask: 'do' },
+  { k: 'design', a: ar('تصميم'), do: 'design', to: ['account', 'admin'], ask: 'review' },
+  { k: 'video', a: ar('فيديو'), do: 'video', to: ['account', 'admin'], ask: 'review' },
+  { k: 'ad', a: ar('طلب إعلان'), do: 'media', to: ['media'], ask: 'do' },
+  { k: 'report', a: ar('تقرير'), do: 'media', to: ['account', 'admin'], ask: 'review' },
+  { k: 'other', a: ar('حاجة تانية'), do: '', to: [], ask: 'do' }].map(k => ({ ...k, n: tr(k.a) }));
+const ASK = { do: ['مطلوب تنفيذه', 1], review: ['مراجعة وموافقة', 2], edit: ['مطلوب تعديله', 'bad'], info: ['للعلم', 0] };
+
+/* الإعلانات: التشغيل نفسه من مدير الإعلانات، وهنا الاعتماد والمتابعة */
+const AD = [{ n: 'تجهيز', c: 0 }, { n: 'مستنية الاعتماد', c: 2 }, { n: 'معتمدة', c: 4 }, { n: 'شغالة', c: 1 }, { n: 'واقفة', c: 3 }, { n: 'خلصت', c: 5 }];
+const ADP = ar(['فيسبوك وإنستجرام', 'تيك توك', 'جوجل', 'سناب شات', 'منصة تانية']), ADG = ar(['رسايل', 'مبيعات', 'عملاء محتملين', 'زيارات', 'مشاهدات', 'تفاعل']), CUR = ar(['جنيه', 'درهم', 'دينار', 'ريال', 'دولار']);
 
 /* شهر كامل من تاريخ البداية: دفعتين، وكل كارت بميعاده */
 function makeMonth(start, posts, reels, people = {}) {
@@ -33,11 +52,11 @@ function makeMonth(start, posts, reels, people = {}) {
     const half = x => b === 1 ? Math.ceil(x / 2) : Math.floor(x / 2), r = half(reels), t = half(posts) + r, kind = Array(t).fill('p');
     for (let k = 0; k < r; k++) kind[Math.floor((k + .5) * t / r)] = 'r';
     kind.forEach((k, i) => {
-      n[k]++; const type = k === 'p' ? 'بوست' : 'ريل';
+      n[k]++; const type = ar(k === 'p' ? 'بوست' : 'ريل');
       ops.cards[`${id}-${k}${n[k]}`] = { title: `${type} ${n[k]}`, type, product: '', who: people.content || '', stage: 0, batch: b, due: plus(start, b === 1 ? 8 : 16), pub: plus(start, (b === 1 ? 12 : 21) + (t > 1 ? Math.round(i * 8 / (t - 1)) : 0)), text: '', caption: '', file: '', post: '', rev: 0, sent: '', notes: '', month: start };
     });
   });
-  [[1, 3, 'إجابات العميل والصلاحيات، وخطة الشهر من الكونتنت'], [3, 5, 'العميل يوافق على الخطة'], [5, 9, 'تنفيذ الدفعة الأولى ومراجعتها'], [9, 11, 'العميل يوافق على الدفعة الأولى'], [12, 20, 'نشر الدفعة الأولى، والتانية تروح للعميل'], [21, 29, 'نشر الدفعة التانية، والحملة لو الميزانية اتحددت'], [30, 30, 'تقرير الشهر']]
+  ar([[1, 3, 'إجابات العميل والصلاحيات، وخطة الشهر من الكونتنت'], [3, 5, 'العميل يوافق على الخطة'], [5, 9, 'تنفيذ الدفعة الأولى ومراجعتها'], [9, 11, 'العميل يوافق على الدفعة الأولى'], [12, 20, 'نشر الدفعة الأولى، والتانية تروح للعميل'], [21, 29, 'نشر الدفعة التانية، والحملة لو الميزانية اتحددت'], [30, 30, 'تقرير الشهر']])
     .forEach(([a, z, title], i) => ops.steps[`${id}-s${i + 1}`] = { start: plus(start, a), end: plus(start, z), title, done: false, month: start });
   return ops;
 }
@@ -51,6 +70,6 @@ const PATHS = {
   plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6 6 18', out: 'M10 5H5v14h5M14 8l-4 4 4 4M10 12h10', copy: 'M9 9h10v11H9zM15 9V4H5v11h4',
   link: 'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1', send: 'M20 4 3 11l7 3 3 7z',
   board: 'M4 5h4.500v14H4zM10 5h4.500v9H10zM16 5h4v11h-4z', table: 'M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14', info: 'M5 4h14v16H5zM8.500 9h7M8.500 13h7M8.500 16.500h4',
-  down: 'M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14', next: 'M14 6l-6 6 6 6', prev: 'M10 6l6 6-6 6', eye: 'M3 12s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6M12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5'
+  ads: 'M4 10v4h3l7 4V6l-7 4zM17 9.500a3.500 3.500 0 0 1 0 5M7 14v5', down: 'M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14', next: 'M14 6l-6 6 6 6', prev: 'M10 6l6 6-6 6', eye: 'M3 12s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6M12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5'
 };
-const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[n]}"/></svg>`;
+const icon = n => `<svg class="i i-${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[n]}"/></svg>`;
