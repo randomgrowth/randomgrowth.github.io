@@ -45,6 +45,8 @@ const ASK = { do: ['To do', 1], review: ['Review and approve', 2], edit: ['Needs
 
 
 const AD = [{ n: 'Draft', c: 0 }, { n: 'Awaiting approval', c: 2 }, { n: 'Approved', c: 4 }, { n: 'Live', c: 1 }, { n: 'Paused', c: 3 }, { n: 'Ended', c: 5 }];
+
+const REP = ar([['fol', 'المتابعين'], ['reach', 'الوصول'], ['vis', 'زيارات الصفحة'], ['eng', 'التفاعل'], ['msg', 'رسايل العملاء']]);
 const ADP = ar(['فيسبوك وإنستجرام', 'تيك توك', 'جوجل', 'سناب شات', 'منصة تانية']), ADG = ar(['رسايل', 'مبيعات', 'عملاء محتملين', 'زيارات', 'مشاهدات', 'تفاعل']), CUR = ar(['جنيه', 'درهم', 'دينار', 'ريال', 'دولار']);
 
 
@@ -72,6 +74,7 @@ const PATHS = {
   plus: 'M12 5v14M5 12h14', x: 'M6 6l12 12M18 6 6 18', out: 'M10 5H5v14h5M14 8l-4 4 4 4M10 12h10', copy: 'M9 9h10v11H9zM15 9V4H5v11h4',
   link: 'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1', send: 'M20 4 3 11l7 3 3 7z',
   board: 'M4 5h4.500v14H4zM10 5h4.500v9H10zM16 5h4v11h-4z', table: 'M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14', info: 'M5 4h14v16H5zM8.500 9h7M8.500 13h7M8.500 16.500h4',
+  money: 'M4 7h16v11H4zM4 11h16M8 15h3', doc: 'M6 4h8l4 4v12H6zM14 4v4h4M9 12h6M9 15.500h6',
   ads: 'M4 10v4h3l7 4V6l-7 4zM17 9.500a3.500 3.500 0 0 1 0 5M7 14v5', down: 'M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14', next: 'M14 6l-6 6 6 6', prev: 'M10 6l6 6-6 6', eye: 'M3 12s3.200-6 9-6 9 6 9 6-3.200 6-9 6-9-6-9-6M12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5'
 };
 const icon = n => `<svg class="i i-${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[n]}"/></svg>`;
@@ -151,9 +154,10 @@ function demoStore() {
   
   const allow = (p, v) => {
     const id = me(), u = all['members/' + id]; if (u?.role === 'admin' || (u && p === 'faces/' + id)) return;
-    const [, b, k] = p.match(/^brands\/([^/]+)\/(cards|log|tasks|ads)\//) || [], was = all[p], on = b && u?.brands.includes(b), only = l => [...new Set([...Object.keys(was), ...Object.keys(v)])].every(x => was[x] === v[x] || l.includes(x));
+    const [, b, k] = p.match(/^brands\/([^/]+)\/(cards|log|tasks|ads|reports)\//) || [], was = all[p], on = b && u?.brands.includes(b), only = l => [...new Set([...Object.keys(was), ...Object.keys(v)])].every(x => was[x] === v[x] || l.includes(x));
     const ok = on && { cards: () => v && v.stage <= 2 && !(was?.stage > 2), log: () => v && !was,
       tasks: () => !was ? v.by === id && !v.done : !v ? was.by === id && !was.done : (was.to === id && only(['done', 'doneAt', 'res'])) || (was.by === id && !was.done && only(['due'])),
+      reports: () => v && all['brands/' + b].team?.account === id,
       ads: () => all['brands/' + b].team?.media === id && (!v ? was.st < 2 : v.st < 2 || (was?.st > 1 && v.budget === was.budget && v.cur === was.cur)) }[k]();
     if (!ok) throw Error('permission-denied');
   };
@@ -204,6 +208,10 @@ function demoData() {
   T('demo3', 6, 'طلب إعلان', 'ad', 'do', 'account', 'media', 1); T('demo1', 7, 'تقرير', 'report', 'review', 'media', 'account', 0); T('demo3', 8, 'صور المنتجات', 'other', 'do', 'content', 'design', -3, { x: done(20) }); T('demo1', 9, 'خطة الشهر', 'plan', 'review', 'content', 'manager', -9, { x: done(60, 'ok') });
   const A = (b, i, name, st, budget, spent, results, from, to, upd, goal = 'رسايل') => all[`brands/${b}/ads/a${i}`] = { name, platform: ADP[i % 2], goal, budget, cur: 'جنيه', start: plus(today(), from), end: plus(today(), to), audience: '', link: '', spent, results, notes: '', st, by: 'media@demo', at: Date.now() - i * 9e6, upd: plus(today(), upd) };
   A('demo1', 1, 'حملة تجريبية 1', 3, 3000, 1250, 48, -6, 4, -4); A('demo1', 2, 'حملة تجريبية 2', 1, 2000, 0, 0, 2, 12, 0, 'زيارات'); A('demo3', 3, 'حملة تجريبية 3', 5, 1500, 1480, 37, -20, -8, -8); A('demo3', 4, 'حملة تجريبية 4', 2, 2500, 0, 0, 1, 11, 0, 'مبيعات'); A('demo2', 5, 'حملة تجريبية 5', 0, 1000, 0, 0, 5, 15, 0, 'تفاعل');
+  
+  const M = (b, total, pays, due) => { const month = all['brands/' + b].months[0]; all[`money/${b}_${month}`] = { brand: b, month, total, cur: 'جنيه', due: plus(today(), due), pays: pays.map(([n, d]) => ({ n, d: plus(today(), d) })), note: '' }; };
+  M('demo1', 1000, [[1000, -13]], -13); M('demo2', 2000, [[1000, -6]], 9);
+  all[`brands/demo3/reports/${all['brands/demo3'].months[0]}`] = { sum: 'ده ملخص تجريبي للشهر.\nبيتكتب فيه اللي حصل واللي اتعلمناه.', next: 'ده نص تجريبي لخطة الشهر الجاي.', nums: { fol: [1200, 1100], reach: [8000, 9000] }, by: 'account@demo', at: Date.now() };
   return all;
 }
 
@@ -314,7 +322,7 @@ const Scene = (() => {
 
 {
 const PAL = ['#0b6b68', '#b4551d', '#1f5fd0', '#a3336b', '#17683a', '#6d3be0', '#9a5b00', '#566074'], C = i => PAL[(i | 0) % 8];
-let phones = {}, lastRoute = '', aim = [0, 0];
+let phones = {}, money = [], lastRoute = '', aim = [0, 0];
 let db, user = null, me = null, members = [], brands = {}, data = {}, subs = {}, cur = null, timer, tried = false;
 let flt = { month: '', batch: '', type: '', who: '' }, lastBrand = '', lane = -1, month = today().slice(0, 7), sort = ['pub', 1], picked = new Set(), taskOf = '';
 const admin = () => me?.role === 'admin', can = c => admin() || c.stage <= 2;
@@ -343,13 +351,15 @@ function subscribe() {
   const w = { me: watchMe, members: () => db.col('members', l => { members = l; draw(); }, fail), faces: () => db.col('faces', l => { setFaces(l); facesIn = true; draw(); }, fail) };
   if (admin()) w.brands = () => db.col('brands', l => { brands = Object.fromEntries(l.map(b => [b.id, b])); subscribe(); draw(); }, fail);
   if (admin()) w.phones = () => db.col('phones', l => { phones = Object.fromEntries(l.map(x => [x.id, x.n])); }, fail);
+  if (admin()) w.money = () => db.col('money', l => { money = l; draw(); }, fail);
   const ids = admin() ? Object.keys(brands) : me.brands || [];
   if (!admin()) Object.keys(brands).forEach(b => ids.includes(b) || delete brands[b]);
   ids.forEach(b => {
-    if (!admin()) w['b:' + b] = () => db.doc('brands/' + b, x => { x ? brands[b] = x : delete brands[b]; draw(); }, fail);
+    if (!admin()) w['b:' + b] = () => db.doc('brands/' + b, x => { x ? brands[b] = x : delete brands[b]; subscribe(); draw(); }, fail);
     if (brands[b]?.archived) return;
     const put = (k, f) => w[k + ':' + b] = () => db.col(`brands/${b}/${k}`, l => { (data[b] ??= {})[k] = f(l); draw(); }, fail, k === 'log' ? { latest: 25 } : {});
     put('cards', l => l.map(c => ({ ...c, brand: b, title: String(c.title || ''), stage: Math.min(5, Math.max(0, c.stage | 0)) }))); put('steps', l => l); put('log', l => l.map(x => ({ ...x, brand: b })));
+    if (canRep(b)) put('reports', l => l);
     const sub = (k, col, o) => w[k + ':' + b] = () => db.col(`brands/${b}/${col}`, l => { (data[b] ??= {})[k] = l.map(x => ({ ...x, brand: b, title: String(x.title || ''), st: Math.min(5, Math.max(0, x.st | 0)) })); draw(); }, fail, o);
     sub('open', 'tasks', { where: ['done', false] }); sub('closed', 'tasks', { latest: 60, by: 'doneAt' }); sub('ads', 'ads', {});
   });
@@ -361,7 +371,7 @@ const watchMe = () => db.doc('members/' + user.email, async m => {
       try { await db.run([{ set: 'members/' + user.email, data: { name: user.name || ar('المدير'), role: 'admin', job: ar('مدير'), brands: [] } }]); return; } catch { } }
     me = null; sync({ me: watchMe }); return login('denied');
   }
-  const was = me?.role; me = m; if (was && was !== m.role) { brands = {}; data = {}; } subscribe(); draw();
+  const was = me?.role; me = m; if (was && was !== m.role) { brands = {}; data = {}; money = []; phones = {}; } subscribe(); draw();
 }, e => { console.error(e); login('error'); });
 
 
@@ -472,7 +482,8 @@ const adsIn = b => data[b]?.ads || [], everyAd = () => list().flatMap(b => adsIn
 const pick2 = (k, f) => { const i = k.indexOf('/'); return f(k.slice(0, i)).find(x => x.id === k.slice(i + 1)); }, findT = k => pick2(k, tasksIn), findA = k => pick2(k, adsIn);
 const canAd = b => admin() || (!!b && brands[b]?.team?.media === me.id), seesAds = () => admin() || list().some(b => b.team?.media === me.id || b.team?.account === me.id), lead = () => admin() || list().some(b => b.team?.account === me.id);
 const askTag = k => { const [n, c] = ASK[k] || ASK.do; return `<span class="tag" style="--c:var(--${c === 'bad' ? c : 's' + c})">${n}</span>`; };
-const link2 = x => x.t ? `data-task="${at(x.t)}"` : x.a ? `data-ad="${at(x.a)}"` : `data-open="${at(x.c)}"`;
+const canRep = b => admin() || (!!b && brands[b]?.team?.account === me.id);
+const link2 = x => x.m ? 'data-go2="money"' : x.t ? `data-task="${at(x.t)}"` : x.a ? `data-ad="${at(x.a)}"` : `data-open="${at(x.c)}"`;
 const asRow = x => ({ t: x, b: x.brand, n: x.title, w: ASK[x.ask]?.[0] || '', d: x.due, tick: x.to === me.id });
 function adNeed(a, who, boss) {
   const t = today(); if (boss && a.st === 1) return ['Ad waiting for your approval', a.start]; if (brands[a.brand].team?.media !== who) return null;
@@ -485,13 +496,13 @@ function tasks(who) {
     if (!w && c.who === who && c.stage < 2) { w = c.stage ? 'Deliver the file' : 'Write the idea and copy'; tick = who === me.id; }
     return w && { c, b: c.brand, n: c.title, w, d: c.stage < 2 ? c.due : c.pub, tick };
   }).filter(Boolean), ads = everyAd().map(a => { const r = adNeed(a, who, boss); return r && { a, b: a.brand, n: a.name, w: r[0], d: r[1] }; }).filter(Boolean);
-  return [...cs, ...everyTask().filter(x => !x.done && x.to === who).map(asRow), ...ads].sort((a, b) => (a.d || '9').localeCompare(b.d || '9'));
+  return [...cs, ...(boss && admin() ? moneyNeed() : []), ...everyTask().filter(x => !x.done && x.to === who).map(asRow), ...ads].sort((a, b) => (a.d || '9').localeCompare(b.d || '9'));
 }
 const taskRow = x => `<button class="r" ${link2(x)}>${dot(brands[x.b].color)}<span class="m"><b>${txt(x.n)}</b><small>${esc(brands[x.b].name)}, ${esc(x.w)}${x.t && x.t.by !== me.id ? `, from ${esc(nameOf(x.t.by))}` : ''}</small></span><span class="e ${x.d && x.d < today() ? 'bad' : 'mut'}">${near(x.d)}</span></button>`;
 
 
 const RES = { ok: ['Approved', 5], edit: ['Sent back for edits', 2], '': ['Done', 5] };
-const stateTag = x => x.t?.done ? `<span class="tag" style="--c:var(--s${RES[x.t.res || ''][1]})">${RES[x.t.res || ''][0]}</span>` : x.t ? askTag(x.t.ask) : `<span class="tag" style="--c:var(--s${x.c ? x.c.stage : AD[x.a.st].c})">${esc(x.w)}</span>`;
+const stateTag = x => x.t?.done ? `<span class="tag" style="--c:var(--s${RES[x.t.res || ''][1]})">${RES[x.t.res || ''][0]}</span>` : x.m ? `<span class="tag" style="--c:var(--s2)">${esc(x.w)}</span>` : x.t ? askTag(x.t.ask) : `<span class="tag" style="--c:var(--s${x.c ? x.c.stage : AD[x.a.st].c})">${esc(x.w)}</span>`;
 function taskTr(x, person, one) {
   const p = x.t ? x.t[person] : person === 'to' ? x.c?.who || '' : '', done = x.t?.done, k = x.t ? 't:' + at(x.t) : x.c ? 'c:' + at(x.c) : '', who = p ? `${person === 'by' ? 'from' : 'with'} ${esc(nameOf(p))}` : '';
   return `<tr class="${done ? 'dn' : ''}"><td>${x.tick ? `<input type="checkbox" data-tick="${k}" ${done ? 'checked' : ''} aria-label="${done ? 'Reopen' : 'Finished'} ${txt(x.n)}">` : dot(brands[x.b].color)}</td><td><button class="o" ${link2(x)}>${txt(x.n)}</button><small class="mb">${[one ? '' : esc(brands[x.b].name), who].filter(Boolean).join(', ')}</small></td><td>${stateTag(x)}</td>${one ? '' : `<td class="hm"><span class="per">${dot(brands[x.b].color)}${esc(brands[x.b].name)}</span></td>`}<td class="hm">${p ? `<span class="per">${av(p, 's')}${esc(nameOf(p))}</span>` : '<span class="mut">From stages</span>'}</td><td class="${!done && x.d && x.d < today() ? 'bad' : 'mut'}">${done ? 'Done ' + near(iso(new Date(x.t.doneAt))) : near(x.d)}</td></tr>`;
@@ -602,16 +613,73 @@ function editAd(a) {
 }
 
 
-const route = () => { const [p, b, v] = location.hash.slice(1).split('/'); if (p === 'b' && brands[b] && !brands[b].archived) return { p: 'brand', b, v: ['board', 'table', 'tasks', 'cal', 'ads', 'info'].includes(v) ? v : 'board' }; if (p === 'tasks') return { p, v: ['out', 'done', 'team'].includes(b) ? b : '' }; return { p: (p === 'team' && !admin()) || (p === 'ads' && !seesAds()) ? 'home' : { ads: 1, brands: 1, cal: 1, team: 1, settings: 1 }[p] ? p : 'home' }; };
+const paid = x => (x?.pays || []).reduce((a, p) => a + (+p.n || 0), 0), owed = x => Math.max(0, Math.round(((+x?.total || 0) - paid(x)) * 100) / 100);
+const renew = b => okDate(lastMonth(b)) ? plus(lastMonth(b), 30) : '', bill = (b, m) => money.find(x => x.brand === b && x.month === m);
+
+const moneyNeed = () => [...list().filter(b => renew(b) && renew(b) <= plus(today(), 5)).map(b => ({ m: 1, b: b.id, n: 'Month renewal', w: 'Talk to the client', d: renew(b) })), ...money.filter(x => brands[x.brand] && owed(x) > 0 && okDate(x.due) && x.due <= plus(today(), 3)).map(x => ({ m: 1, b: x.brand, n: 'Client payment', w: 'Follow up on payment', d: x.due }))];
+function moneyPage() {
+  const t = today(), cash = money.flatMap(x => (x.pays || []).filter(p => String(p.d).slice(0, 7) === t.slice(0, 7)).map(p => ({ cur: x.cur, n: p.n }))), open = money.filter(x => brands[x.brand] && owed(x) > 0).map(x => ({ ...x, left: owed(x) })), late = open.filter(x => okDate(x.due) && x.due < t), soon = list().filter(b => renew(b) && renew(b) <= plus(t, 7));
+  const row = (b, m, x, now) => `<tr><td>${dot(b.color)}</td><td><b>${esc(b.name)}</b><small>Month of ${fmt(m)}${b.archived ? ', archived' : ''}</small></td><td data-l="Amount">${x ? `${num(x.total)} ${txt(x.cur)}` : '<span class="mut">Not set yet</span>'}</td><td data-l="Paid">${x ? num(paid(x)) : '0'}</td><td data-l="Left">${!x ? '<span class="mut">?</span>' : owed(x) ? `<b class="${okDate(x.due) && x.due < t ? 'bad' : ''}">${num(owed(x))}</b>${okDate(x.due) ? ` <span class="mut">${near(x.due)}</span>` : ''}` : '<span class="ok">Paid in full</span>'}</td><td data-l="Renewal">${now ? `<span class="${renew(b) < t ? 'bad' : renew(b) <= plus(t, 7) ? '' : 'mut'}">${near(renew(b))}</span>` : '<span class="mut">Past</span>'}</td><td class="act"><span class="acts"><button class="b ${x ? '' : 'p'}" data-pay="${esc(b.id)}|${esc(m)}">${x ? 'Add payment' : 'Set amount'}</button>${now ? `<button class="b sq" data-renew="${esc(b.id)}" title="Copy the renewal message" aria-label="Copy the renewal message for ${esc(b.name)}">${icon('copy')}</button>` : ''}</span></td></tr>`;
+  const table = r => `<div class="tt ad mon"><table><thead><tr><th></th><th>Brand</th><th>Amount</th><th>Paid</th><th>Left</th><th>Renewal</th><th></th></tr></thead><tbody>${r}</tbody></table></div>`;
+  const cur = list().filter(b => lastMonth(b)).sort((a, b) => renew(a).localeCompare(renew(b))), past = Object.values(brands).flatMap(b => [...(b.months || [])].filter(m => b.archived || m !== lastMonth(b)).map(m => ({ b, m, x: bill(b.id, m) }))).filter(o => o.x).sort((a, b) => (owed(b.x) > 0) - (owed(a.x) > 0) || b.m.localeCompare(a.m)).slice(0, 40);
+  return head('Money', 'Only managers see this page') + `<div class="box kpi"><div><b>${total(cash, 'n')}</b><span>Collected this month</span></div><div><b>${total(open, 'left')}</b><span>Still owed by clients</span></div><div class="${late.length ? 'bad' : ''}"><b>${late.length}</b><span>Late payments</span></div><div><b>${soon.length}</b><span>Renewals within a week</span></div></div><div class="stack"><section class="box"><div class="bh"><h2>Current month for each brand</h2></div>${cur.length ? table(cur.map(b => row(b, lastMonth(b), bill(b.id, lastMonth(b)), 1)).join('')) : '<p class="empty">Your first brand will show up here.</p>'}</section>${past.length ? `<section class="box"><div class="bh"><h2>Past months</h2></div>${table(past.map(o => row(o.b, o.m, o.x)).join(''))}</section>` : ''}</div>`;
+}
+function payForm(b, m) {
+  if (!b || !admin()) return; const x = bill(b.id, m) || { total: '', cur: CUR[0], due: m, pays: [], note: '' }; const pays = [...(x.pays || [])];
+  ask('Payments for ' + b.name, `<p class="mut sm" style="margin:-10px 0 14px">Month of ${fmt(m)}</p><div class="g2">${lf('Agreed amount', 'pTotal', `type="number" min="0" step="any" inputmode="decimal" required value="${esc(x.total)}"`)}<label class="l">Currency<select class="in" id="pCur">${opt(CUR.map(c => [c, tr(c)]), x.cur)}</select></label>${lf('Balance due on', 'pDue', `type="date" value="${esc(x.due)}"`, 'w')}<div class="w" id="pList"></div>${lf('New payment', 'pNew', 'type="number" min="0" step="any" inputmode="decimal" placeholder="Amount"')}${lf('Received on', 'pDay', `type="date" value="${today()}"`)}<label class="l w">Note<textarea class="in" id="pNote" maxlength="500">${esc(x.note)}</textarea></label></div><p class="note" style="margin-top:14px">Record amounts and dates only. Don’t write account or wallet numbers.</p>`, 'Save', () => {
+    const n = +$('pNew').value || 0, d = $('pDay').value, tot = Math.max(0, +$('pTotal').value || 0); if (n > 0 && !okDate(d)) return toast('What day did the payment arrive?'), false; const all = [...pays, ...(n > 0 ? [{ n, d }] : [])].sort((p, q) => p.d.localeCompare(q.d));
+    if (all.reduce((a, p) => a + p.n, 0) > tot) return toast('Payments are higher than the agreed amount. Check the numbers.'), false;
+    return save([{ set: `money/${b.id}_${m}`, data: { brand: b.id, month: m, total: tot, cur: $('pCur').value, due: $('pDue').value, pays: all, note: $('pNote').value.trim() } }], 'Payments saved');
+  });
+  const show = () => { $('pList').innerHTML = pays.length ? `<b class="sm">Payments</b>${pays.map((p, i) => `<div class="lrow pay"><span>${num(p.n)} <span class="mut">${fmt(p.d)}</span></span><button type="button" class="b g d sq" data-i="${i}" aria-label="Remove payment ${num(p.n)}">${icon('x')}</button></div>`).join('')}` : '<p class="mut sm">No payments yet.</p>'; $('pList').querySelectorAll('[data-i]').forEach(k => k.onclick = e => { e.stopPropagation(); pays.splice(+k.dataset.i, 1); show(); }); }; show();
+}
+
+const renewMsg = b => { const x = bill(b.id, lastMonth(b)), d = s => fmt(s, { day: 'numeric', month: 'long' }, 'ar-EG-u-nu-latn'); return ar(`أهلًا بيكم، شهر ${b.name} بيكمل يوم ${d(renew(b))}.\nتحبوا نجهز خطة الشهر الجاي من دلوقتي، عشان النشر يكمل من غير توقف؟${owed(x) ? `\n\nوللتذكير، باقي من حساب الشهر الحالي ${num(owed(x))} ${x.cur}${okDate(x.due) ? `، وميعادها ${d(x.due)}` : ''}.` : ''}`); };
+
+
+const repOf = (b, m) => (data[b]?.reports || []).find(x => x.id === m) || {};
+const repAds = b => { const a = flt.month, z = plus(a, 29); return adsIn(b.id).filter(x => x.st > 2 && okDate(x.start) && x.start <= z && (x.end || '9') >= a).sort((p, q) => p.start.localeCompare(q.start)); };
+function reportV(b, cs) {
+  if (!flt.month) return '<p class="empty">Reports start after the first month.</p>'; const months = [...(b.months || [])].sort(), done = cs.filter(c => c.stage === 5), miss = done.filter(c => !isUrl(c.post)).length, r = repOf(b.id, flt.month), tips = [cs.length > done.length ? `${count(cs.length - done.length, CARDS)} not published yet, so not in the report.` : '', miss ? `${count(miss, CARDS)} missing the post link.` : '', !r.sum ? 'The month summary is missing.' : '', !Object.keys(r.nums || {}).length ? 'The page numbers are missing.' : ''].filter(Boolean);
+  return `<div class="flt">${months.length > 1 ? `<select class="in" id="f_month" aria-label="Month">${opt(months.map(m => [m, 'Month of ' + fmt(m)]), flt.month)}</select>` : ''}<button class="b" data-act="editRep">Write summary and numbers</button><button class="b p" data-act="print">${icon('down')}Download PDF</button></div>${isIOS && inApp() ? '<p class="mut sm" style="margin-bottom:12px">If the print screen doesn’t open here, open Flow in Safari and download it there.</p>' : ''}${tips.length ? `<div class="note" style="margin-bottom:16px"><b>Before you send it to the client:</b><ul class="tips">${tips.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}${sheet(b, done, r)}`;
+}
+function sheet(b, done, r) {
+  const L = 'ar-EG-u-nu-latn', d = (s, y) => fmt(s, { day: 'numeric', month: 'long', ...(y ? { year: 'numeric' } : {}) }, L), ads = repAds(b), types = ar([['بوست', 'بوستات'], ['ريل', 'ريلز'], ['كاروسيل', 'كاروسيل'], ['ستوري', 'ستوريز']]).map(([t, n]) => [n, done.filter(c => c.type === t).length]).filter(x => x[1]), nums = REP.filter(([k]) => r.nums?.[k]), p = s => esc(s).replace(/\n/g, '<br>');
+  const diff = ([now, was]) => was == null ? '' : now === was ? '0' : `<span dir="ltr">${now > was ? '+' : '−'}${num(Math.abs(now - was))}</span>`;
+  return ar(`<article class="sheet" lang="ar" dir="rtl"><header><img src="logo.webp" alt="Random Agency" width="520" height="344"><div><p>تقرير الشهر</p><h2>${esc(b.name)}</h2><p>من ${d(flt.month, 1)} إلى ${d(plus(flt.month, 29), 1)}</p></div></header>
+  <div class="sk">${types.map(([t, n]) => `<div><b>${n}</b><span>${t}</span></div>`).join('') || '<div><b>0</b><span>منشورات</span></div>'}${ads.length ? `<div><b>${ads.length}</b><span>${ads.length === 1 ? 'حملة إعلانية' : 'حملات إعلانية'}</span></div>` : ''}</div>
+  ${r.sum ? `<section><h3>ملخص الشهر</h3><p>${p(r.sum)}</p></section>` : ''}
+  ${nums.length ? `<section><h3>أرقام الصفحات</h3><table><thead><tr><th>الرقم</th><th>الشهر ده</th><th>الشهر اللي قبله</th><th>الفرق</th></tr></thead><tbody>${nums.map(([k, n]) => `<tr><td>${n}</td><td><b>${num(r.nums[k][0])}</b></td><td>${r.nums[k][1] == null ? 'غير مسجّل' : num(r.nums[k][1])}</td><td>${diff(r.nums[k])}</td></tr>`).join('')}</tbody></table></section>` : ''}
+  ${done.length ? `<section><h3>المحتوى اللي اتنشر</h3><table><thead><tr><th>المحتوى</th><th>النوع</th><th>التاريخ</th><th>اللينك</th></tr></thead><tbody>${[...done].sort((x, y) => (x.pub || '').localeCompare(y.pub || '')).map(c => `<tr><td>${esc(c.product || c.title)}</td><td>${esc(c.type)}</td><td>${d(c.pub)}</td><td>${isUrl(c.post) ? out(c.post, 'افتح البوست') : ''}</td></tr>`).join('')}</tbody></table></section>` : ''}
+  ${ads.length ? `<section><h3>الإعلانات</h3><table><thead><tr><th>الحملة</th><th>المدة</th><th>اتصرف</th><th>النتايج</th><th>تكلفة النتيجة</th></tr></thead><tbody>${ads.map(a => `<tr><td>${esc(a.name)}<small>${esc(a.platform)}</small></td><td>${d(a.start)} – ${d(a.end) || 'مستمرة'}</td><td>${num(a.spent)} ${esc(a.cur)}</td><td>${num(a.results)}<small>${esc(a.goal)}</small></td><td>${a.results > 0 && a.spent > 0 ? `${num(a.spent / a.results)} ${esc(a.cur)}` : 'لسه'}</td></tr>`).join('')}</tbody></table><p class="fn">أرقام كل حملة محسوبة من أول يوم فيها.</p></section>` : ''}
+  ${r.next ? `<section><h3>الشهر الجاي</h3><p>${p(r.next)}</p></section>` : ''}
+  <footer><b>Random Agency</b><span dir="ltr">@random_agency_</span></footer></article>`);
+}
+function editRep(b) {
+  const m = flt.month, r = repOf(b.id, m), prev = [...(b.months || [])].sort().filter(x => x < m).at(-1), last = prev ? repOf(b.id, prev).nums || {} : {}, v = (k, i) => r.nums?.[k]?.[i] ?? (i ? last[k]?.[0] ?? '' : ''), inp = (k, n, i) => `<input class="in" type="number" min="0" step="any" inputmode="decimal" id="r${i}_${k}" value="${esc(v(k, i))}" aria-label="${txt(n)}, ${i ? 'Month before' : 'This month'}">`;
+  ask('Report for ' + b.name, `<div class="tinfo"><p class="mut sm" style="margin-top:-10px">The client will read this, so keep it clear and professional, in Arabic. Numbers left empty won’t show.</p><label class="l">Month summary<textarea class="in" id="rSum" maxlength="3000">${esc(r.sum)}</textarea></label><div class="rn"><b>Page numbers</b><span class="mut sm">This month</span><span class="mut sm">Month before</span>${REP.map(([k, n]) => `<span>${txt(n)}</span>${inp(k, n, 0)}${inp(k, n, 1)}`).join('')}</div><label class="l">Next month<textarea class="in" id="rNext" maxlength="3000">${esc(r.next)}</textarea></label></div>`, 'Save', () => {
+    const nums = {}; REP.forEach(([k]) => { const a = $('r0_' + k).value, z = $('r1_' + k).value; if (a !== '') nums[k] = [+a, z === '' ? null : +z]; });
+    return save([{ set: `brands/${b.id}/reports/${m}`, data: { sum: $('rSum').value.trim(), next: $('rNext').value.trim(), nums, by: me.id, at: Date.now() } }], 'Report saved');
+  });
+}
+function printRep() { const t = document.title, b = brands[route().b]; document.title = ar(`تقرير ${b.name} ${flt.month}`); addEventListener('afterprint', () => { document.title = t; }, { once: true }); window.print(); }
+
+
+const inApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const appRow = () => inApp() ? '' : `<div class="r"><span class="m"><b>Flow on your phone</b><small>${window.flowApp ? 'An icon on your screen that opens it straight away' : isIOS ? 'In Safari tap “Share”, then “Add to Home Screen”' : 'In the browser menu choose “Install app” or “Add to Home screen”'}</small></span>${window.flowApp ? `<button class="b" data-act="install">${icon('down')}Install</button>` : ''}</div>`;
+
+
+const route = () => { const [p, b, v] = location.hash.slice(1).split('/'); if (p === 'b' && brands[b] && !brands[b].archived) return { p: 'brand', b, v: ['board', 'table', 'tasks', 'cal', 'ads', 'info', ...(canRep(b) ? ['report'] : [])].includes(v) ? v : 'board' }; if (p === 'tasks') return { p, v: ['out', 'done', 'team'].includes(b) ? b : '' }; return { p: (['team', 'money'].includes(p) && !admin()) || (p === 'ads' && !seesAds()) ? 'home' : { ads: 1, brands: 1, cal: 1, team: 1, money: 1, settings: 1 }[p] ? p : 'home' }; };
 function draw() {
   if (!me) return; const fresh = $('app').hidden; $('login').hidden = true; Scene.show(); $('app').hidden = false; $('demoTag').hidden = !db.demo; since ||= Date.now(); drawBell();
   const r = route(), n = tasks(me.id).length, a = document.activeElement, ds = a?.dataset || {}, key = ['tick', 'task', 'ad', 'adgo', 'open', 'go', 'back', 'lane', 'step', 'pick', 'sort'].find(k => ds[k] != null), val = key && ds[key], fid = $('page').contains(a) && a.id;
   const sc = $('board')?.scrollLeft, nav = (h, i, t, on, x = '') => `<a href="#${h}" ${on ? 'aria-current="page"' : ''}>${icon(i)}<span>${t}</span>${x}</a>`, bub = n ? `<span class="n">${n}</span>` : '';
-  $('side').innerHTML = `<div class="logo"><img src="logo.webp" alt="Random" width="520" height="344" style="height:auto">Flow</div>${nav('home', 'home', 'Home', r.p === 'home')}${nav('tasks', 'tasks', 'Tasks', r.p === 'tasks', bub)}${nav('cal', 'cal', 'Calendar', r.p === 'cal')}${nav('brands', 'brands', 'Brands', r.p === 'brands')}${seesAds() ? nav('ads', 'ads', 'Ads', r.p === 'ads') : ''}${admin() ? nav('team', 'team', 'Team', r.p === 'team') : ''}${nav('settings', 'gear', 'Settings', r.p === 'settings')}
+  $('side').innerHTML = `<div class="logo"><img src="logo.webp" alt="Random" width="520" height="344" style="height:auto">Flow</div>${nav('home', 'home', 'Home', r.p === 'home')}${nav('tasks', 'tasks', 'Tasks', r.p === 'tasks', bub)}${nav('cal', 'cal', 'Calendar', r.p === 'cal')}${nav('brands', 'brands', 'Brands', r.p === 'brands')}${seesAds() ? nav('ads', 'ads', 'Ads', r.p === 'ads') : ''}${admin() ? nav('money', 'money', 'Money', r.p === 'money') + nav('team', 'team', 'Team', r.p === 'team') : ''}${nav('settings', 'gear', 'Settings', r.p === 'settings')}
   ${list().length ? '<h3>Brands</h3>' : ''}${list().map(b => { const l = monthCards(b).filter(late).length; return `<a href="#b/${esc(b.id)}" ${r.b === b.id ? 'aria-current="page"' : ''}>${dot(b.color)}<span>${esc(b.name)}</span>${l ? `<span class="n" title="Late">${l}</span>` : ''}</a>`; }).join('')}
   <div class="me"><button class="fb" data-act="face" aria-label="Change your look" title="Change your look">${av(me.id)}</button><div><b>${esc(me.name)}</b><small>${txt(me.job || (admin() ? 'Manager' : 'Team member'))}</small></div><button class="sbtn" id="out" aria-label="Log out" title="Log out">${icon('out')}</button></div>`;
-  $('bot').innerHTML = nav('home', 'home', 'Home', r.p === 'home') + nav('tasks', 'tasks', 'Tasks', r.p === 'tasks', bub) + nav('brands', 'brands', 'Brands', r.p === 'brands' || r.b) + (!admin() && list().some(b => canAd(b.id)) ? nav('ads', 'ads', 'Ads', r.p === 'ads') : nav('cal', 'cal', 'Calendar', r.p === 'cal')) + nav('settings', 'gear', 'Settings', r.p === 'settings' || r.p === 'team');
-  $('app').dataset.p = r.p; $('page').innerHTML = { home, tasks: tasksPage, brands: brandsPage, cal: calPage, ads: adsPage, team, settings, brand }[r.p](r); Scene.buttons();
+  $('bot').innerHTML = nav('home', 'home', 'Home', r.p === 'home') + nav('tasks', 'tasks', 'Tasks', r.p === 'tasks', bub) + nav('brands', 'brands', 'Brands', r.p === 'brands' || r.b) + (!admin() && list().some(b => canAd(b.id)) ? nav('ads', 'ads', 'Ads', r.p === 'ads') : nav('cal', 'cal', 'Calendar', r.p === 'cal')) + nav('settings', 'gear', 'Settings', r.p === 'settings' || r.p === 'team' || r.p === 'money');
+  $('app').dataset.p = r.p; $('page').innerHTML = { home, tasks: tasksPage, brands: brandsPage, cal: calPage, ads: adsPage, money: moneyPage, team, settings, brand }[r.p](r); Scene.buttons();
   const rk = r.p + r.b + r.v; if (rk !== lastRoute || fresh) { lastRoute = rk; const p = $('page'); p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); clearTimeout(p.t); p.t = setTimeout(() => p.classList.remove('enter'), 800); }
   document.title = (n ? `(${n}) ` : '') + 'Random Flow';
   if (sc && $('board')) $('board').scrollLeft = sc;
@@ -653,8 +721,8 @@ function team() {
 function settings() {
   let th = '', mo = ''; try { th = localStorage.getItem('flow-theme') || ''; mo = localStorage.getItem('flow-motion') || ''; } catch { }
   return head('Settings', esc(db.demo ? 'Demo' : me.id)) + `<div class="stack" style="max-width:760px"><section class="box"><div class="r" style="border:0">${av(me.id, 'l')}<span class="m"><b>Your look</b><small>Your photo, or a cartoon character</small></span><button class="b" data-act="face">Change</button></div><div class="r"><span class="m"><b>Language</b><small>Changes the system only. Your work stays as written</small></span><select class="in" id="lang" style="width:auto" aria-label="Language">${opt(LANGS, LANG)}</select></div><div class="r"><span class="m"><b>Theme</b><small>On this device only</small></span><select class="in" id="theme" style="width:auto" aria-label="Theme">${opt([['', 'Dark'], ['light', 'Light'], ['auto', 'Match device']], th)}</select></div><div class="r"><span class="m"><b>Motion</b><small>Floating shapes and page motion</small></span><select class="in" id="motion" style="width:auto" aria-label="Motion">${opt([['', 'Match device'], ['on', 'On'], ['off', 'Off']], mo)}</select></div><div class="r"><span class="m"><b>Opening music</b><small>${Scene.song() === 'mine' ? 'The first 45 seconds of your file. Saved on this device only' : 'Plays once when the system opens'}</small></span>${Scene.song() === 'mine' ? `<label class="b up">Choose file<input type="file" id="tune" accept="audio/*"></label>` : ''}<button class="b sq" data-music></button><select class="in" id="music" style="width:auto" aria-label="Opening music">${opt([['', 'Random theme'], ['mine', 'From your device'], ['off', 'Off']], Scene.song())}</select></div><div class="r pc"><span class="m"><b>Cursor</b><small>Random hand, or your device’s own</small></span><select class="in" id="cursor" style="width:auto" aria-label="Cursor">${opt([['', 'Random hand'], ['off', 'Device default']], document.documentElement.dataset.cursor === 'off' ? 'off' : '')}</select></div>
-  ${db.demo ? '' : `<div class="r"><span class="m"><b>Password</b><small>We’ll email you a link to set a new one</small></span><button class="b" data-act="reset">Send the link</button></div>`}
-  ${seesAds() ? `<a class="r" href="#ads"><span class="m"><b>Ads</b><small>Campaigns and budgets for all brands</small></span>${icon('next')}</a>` : ''}${admin() ? `<a class="r" href="#team"><span class="m"><b>Team</b><small>Add members or change which brands they see</small></span>${icon('next')}</a><div class="r"><span class="m"><b>Backup</b><small>One file with brands, cards, team, ads and recent tasks, without comments. Download it weekly.</small></span><button class="b" data-act="backup">${icon('down')}Download</button></div>` : ''}
+  ${appRow()}${db.demo ? '' : `<div class="r"><span class="m"><b>Password</b><small>We’ll email you a link to set a new one</small></span><button class="b" data-act="reset">Send the link</button></div>`}
+  ${seesAds() ? `<a class="r" href="#ads"><span class="m"><b>Ads</b><small>Campaigns and budgets for all brands</small></span>${icon('next')}</a>` : ''}${admin() ? `<a class="r" href="#money"><span class="m"><b>Money and renewals</b><small>Who paid, who still owes, and renewal dates</small></span>${icon('next')}</a><a class="r" href="#team"><span class="m"><b>Team</b><small>Add members or change which brands they see</small></span>${icon('next')}</a><div class="r"><span class="m"><b>Backup</b><small>A file with brands, cards, team, ads, money, reports and recent tasks, without comments.</small></span><button class="b" data-act="backup">${icon('down')}Download</button></div>` : ''}
   ${db.demo ? '<div class="r"><span class="m"><b>Demo data</b><small>Resets the examples</small></span><button class="b" data-act="resetDemo">Start over</button></div>' : ''}<div class="r"><span class="m"><b>Log out</b><small>${esc(me.name)}</small></span><button class="b" data-act="out">${icon('out')}Log out</button></div></section></div>`;
 }
 function brand({ b: id, v }) {
@@ -664,10 +732,10 @@ function brand({ b: id, v }) {
   const cs = cardsOf(id).filter(c => c.month === flt.month), steps = (data[id]?.steps || []).filter(s => s.month === flt.month).sort((x, y) => x.end.localeCompare(y.end)), next = steps.find(s => !s.done);
   if (lane < 0 && cs.length) lane = Math.max(0, ST.findIndex((_, i) => cs.some(c => c.stage === i)));
   const l = cs.filter(c => (!flt.batch || c.batch == flt.batch) && (!flt.type || c.type === flt.type) && (!flt.who || c.who === flt.who)), uniq = k => [...new Set(cs.map(c => c[k]).filter(Boolean))], sel = (k, t, o) => `<select class="in" id="f_${k}" aria-label="${t}">${opt(o, flt[k])}</select>`, atClient = cs.filter(c => c.stage === 3).length;
-  const h = head(`<div class="bn"><span class="bl" style="background:${C(b.color)}">${esc([...b.name][0])}</span><div><h1>${esc(b.name)}</h1><p>${next ? `Current step: ${txt(next.title)}, until ${fmt(next.end)}` : 'This month’s steps are done'}</p></div></div>`, '', `${admin() && atClient ? `<button class="b" data-act="clientMsg">${icon('copy')}Client message (${atClient})</button>` : ''}${v === 'tasks' ? sendBtn : v === 'ads' ? '' : `<button class="b p" data-act="newCard">${icon('plus')}New card</button>`}`);
-  const tabs = `<nav class="tabs" aria-label="Brand views">${[['board', 'board', 'Stages'], ['table', 'table', 'Table'], ['tasks', 'tasks', 'Tasks'], ['cal', 'cal', 'Calendar'], ['ads', 'ads', 'Ads'], ['info', 'info', 'Brand and plan']].map(([k, i, t]) => `<a href="#b/${esc(id)}/${k}" ${v === k ? 'aria-current="page"' : ''}>${icon(i)}${t}</a>`).join('')}</nav>`;
-  const bar = ['info', 'tasks', 'ads'].includes(v) ? '' : `<div class="flt">${months.length > 1 ? sel('month', 'Month', months.map(m => [m, 'Month of ' + fmt(m)])) : ''}${sel('batch', 'Batch', [['', 'Both batches'], ['1', 'First batch'], ['2', 'Second batch']])}${sel('type', 'Type', [['', 'All types'], ...uniq('type').map(x => [x, tr(x)])])}${sel('who', 'Owner', [['', 'Whole team'], ...uniq('who').map(x => [x, nameOf(x)])])}${v === 'table' ? `<button class="b sp" data-act="csv">${icon('down')}Export to Excel</button>` : ''}</div>`;
-  return h + tabs + bar + { board: boardV, table: tableV, tasks: () => brandTasks(b), ads: () => adsV([...adsIn(id)], 1, id), cal: x => calV(x, steps, 1), info: () => infoV(b, cs, steps, next) }[v](l);
+  const h = head(`<div class="bn"><span class="bl" style="background:${C(b.color)}">${esc([...b.name][0])}</span><div><h1>${esc(b.name)}</h1><p>${next ? `Current step: ${txt(next.title)}, until ${fmt(next.end)}` : 'This month’s steps are done'}</p></div></div>`, '', `${admin() && atClient ? `<button class="b" data-act="clientMsg">${icon('copy')}Client message (${atClient})</button>` : ''}${v === 'tasks' ? sendBtn : v === 'ads' || v === 'report' ? '' : `<button class="b p" data-act="newCard">${icon('plus')}New card</button>`}`);
+  const tabs = `<nav class="tabs" aria-label="Brand views">${[['board', 'board', 'Stages'], ['table', 'table', 'Table'], ['tasks', 'tasks', 'Tasks'], ['cal', 'cal', 'Calendar'], ['ads', 'ads', 'Ads'], ['info', 'info', 'Brand and plan'], ...(canRep(id) ? [['report', 'doc', 'Report']] : [])].map(([k, i, t]) => `<a href="#b/${esc(id)}/${k}" ${v === k ? 'aria-current="page"' : ''}>${icon(i)}${t}</a>`).join('')}</nav>`;
+  const bar = ['info', 'tasks', 'ads', 'report'].includes(v) ? '' : `<div class="flt">${months.length > 1 ? sel('month', 'Month', months.map(m => [m, 'Month of ' + fmt(m)])) : ''}${sel('batch', 'Batch', [['', 'Both batches'], ['1', 'First batch'], ['2', 'Second batch']])}${sel('type', 'Type', [['', 'All types'], ...uniq('type').map(x => [x, tr(x)])])}${sel('who', 'Owner', [['', 'Whole team'], ...uniq('who').map(x => [x, nameOf(x)])])}${v === 'table' ? `<button class="b sp" data-act="csv">${icon('down')}Export to Excel</button>` : ''}</div>`;
+  return h + tabs + bar + { board: boardV, table: tableV, tasks: () => brandTasks(b), ads: () => adsV([...adsIn(id)], 1, id), cal: x => calV(x, steps, 1), info: () => infoV(b, cs, steps, next), report: () => reportV(b, cs) }[v](l);
 }
 function boardV(l) {
   l.sort((a, b) => (a.pub || '9').localeCompare(b.pub || '9'));
@@ -793,7 +861,7 @@ function login(mode, note = '', good) {
   else if (mode === 'verify') L.innerHTML = `<h1>Verify your email</h1><p>We sent a link to <span dir="ltr">${esc(user.email)}</span>. Open it, then come back here. Can’t find it? Check Spam.</p>${n}<div class="acts" style="margin-top:16px"><button class="b p" id="done">I verified it</button><button class="b" id="again">Send again</button><button class="b g" id="swap">Another account</button></div>`;
   else if (db.demo && mode === 'demo') L.innerHTML = `<h1>Welcome. Who are you today?</h1><p>This is a demo. Pick anyone and see the system through their eyes.</p><div class="who">${db.people().sort((a, b) => (a.role > b.role) - (a.role < b.role)).map(m => `<button data-enter="${esc(m.id)}">${avOf(m.id, m.name, m.v)}<span><b>${esc(m.name)}</b><small>${txt(m.job)}</small></span></button>`).join('')}</div><p class="mut sm" style="margin-top:18px">Your team will sign in with email and password, or with Google.</p><button class="a" data-mode="in">See the sign-in page</button>`;
   else if (mode === 'reset') L.innerHTML = `<h1>New password</h1><p>Enter your email and we’ll send a link to set your password.</p><form id="lf">${n}${mail}<button class="b p">Send the link</button></form><button class="a" data-mode="in">Back to sign in</button>`;
-  else { const up = mode === 'up'; L.innerHTML = `<h1>${up ? 'Welcome, first time here' : 'Let’s get you in'}</h1><p>${up ? 'Create a password for the email your manager added.' : 'Use the email your manager added to the team.'}</p><form id="lf">${n}${mail}${pw('lPass', up ? 'new-password' : 'current-password', up ? 'Choose a password, 8 characters or more' : 'Password')}<div class="lrow">${stay}${up ? '' : '<button type="button" class="a" data-mode="reset">Forgot password</button>'}</div><button class="b p">${up ? 'Create account' : 'Sign in'}</button></form><p class="or" style="margin-block:18px">or</p><button class="b" id="goo" type="button">Continue with Google</button><button class="a" data-mode="${up ? 'in' : 'up'}" style="margin-top:14px">${up ? 'Have an account? Sign in' : 'First time? Create a password'}</button>`; }
+  else { const up = mode === 'up'; L.innerHTML = `<h1>${up ? 'Welcome, first time here' : 'Let’s get you in'}</h1><p>${up ? 'Create a password for the email your manager added.' : 'Use the email your manager added to the team.'}</p><form id="lf">${n}${mail}${pw('lPass', up ? 'new-password' : 'current-password', up ? 'Choose a password, 8 characters or more' : 'Password')}<div class="lrow">${stay}${up ? '' : '<button type="button" class="a" data-mode="reset">Forgot password</button>'}</div><button class="b p">${up ? 'Create account' : 'Sign in'}</button></form><p class="or" style="margin-block:18px">or</p><button class="b" id="goo" type="button">Continue with Google</button>${isIOS && inApp() ? '<p class="mut sm" style="margin-top:10px">If Google doesn’t open here, use your email and password. No password yet? Tap “Forgot password”.</p>' : ''}<button class="a" data-mode="${up ? 'in' : 'up'}" style="margin-top:14px">${up ? 'Have an account? Sign in' : 'First time? Create a password'}</button>`; }
   if (first || L.dataset.m !== mode) { L.dataset.m = mode; L.classList.remove('enter'); void L.offsetWidth; L.classList.add('enter'); }
   if (db?.demo && $('lf')) { L.insertAdjacentHTML('beforeend', '<button class="a" data-mode="demo">Back to the demo</button>'); L.querySelectorAll('.in').forEach(i => i.disabled = true); }
   const f = $('lf'), on = (i, h) => $(i) && ($(i).onclick = h);
@@ -807,7 +875,9 @@ const ACT = {
   face: pickFace,
   allow, send: () => sendForm(route().b ? { b: route().b } : {}), bulkGo, newAd: () => editAd(), newBrand, newMem: () => editMem(), newMonth: () => newMonth(brands[route().b]), editBrand: () => editBrand(brands[route().b]), newCard: () => openCard(null, route().b), clientMsg: () => clientMsg(brands[route().b]), csv, unpick: () => { picked.clear(); draw(); },
   mPrev: () => shift(-1), mNext: () => shift(1), mNow: () => { month = today().slice(0, 7); draw(); }, out: () => db.signOut(), reset: async () => { try { await db.reset(me.id); toast('The link is in your inbox.'); } catch (e) { console.error(e); toast('The email wasn’t sent. Try again.'); } },
-  backup: () => download(`random-flow-${today()}.json`, JSON.stringify({ date: new Date().toISOString(), members, phones, brands: Object.values(brands).map(b => ({ ...b, cards: cardsOf(b.id), steps: data[b.id]?.steps || [], tasks: tasksIn(b.id), ads: adsIn(b.id) })) }, null, 1), 'application/json'),
+  backup: () => download(`random-flow-${today()}.json`, JSON.stringify({ date: new Date().toISOString(), members, phones, brands: Object.values(brands).map(b => ({ ...b, cards: cardsOf(b.id), steps: data[b.id]?.steps || [], tasks: tasksIn(b.id), ads: adsIn(b.id), reports: data[b.id]?.reports || [] })), money }, null, 1), 'application/json'),
+  editRep: () => editRep(brands[route().b]), print: printRep,
+  install: async () => { const p = window.flowApp; if (!p) return; p.prompt(); const r = await p.userChoice; if (r.outcome === 'accepted') window.flowApp = null; draw(); },
   resetDemo: () => ask('Reset the examples?', '<p>Everything you did in the demo will be erased.</p>', 'Reset', () => { localStorage.removeItem('random-flow-demo-5'); location.reload(); })
 };
 const shift = n => { const d = day(month + '-01'); d.setMonth(d.getMonth() + n); month = iso(d).slice(0, 7); draw(); };
@@ -817,7 +887,7 @@ async function act(c, f) {
 document.addEventListener('pointerdown', e => aim = [e.clientX, e.clientY], true);
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!e.target.closest('.find')) $('hits').hidden = true; if (e.target.closest('#bell')) return bell(); if (!e.target.closest('#notes') || e.target.closest('[data-open],[data-go2],[data-task]')) bell(false); if (!b) return; const d = b.dataset; let c;
-  if ((d.open || d.task) && b.closest('#dlg')) $('dlg').close(); if (d.task || d.ad || d.adgo || d.sendto || d.sendc) { $('hits').hidden = true; if (d.task) (c = findT(d.task)) && openTask(c); else if (d.ad) (c = findA(d.ad)) && editAd(c); else if (d.adgo) { const [st, k] = d.adgo.split('|'); (c = findA(k)) && adGo(c, +st); } else if (d.sendto) sendForm({ to: [d.sendto], pre: folksBrand(d.sendto) }); else (c = find(d.sendc)) && act(c, x => sendForm({ b: x.brand, card: x.id, title: x.title, link: x.file || '', kind: x.stage ? (x.type === ar('ريل') ? 'video' : 'design') : 'copy' })); }
+  if ((d.open || d.task) && b.closest('#dlg')) $('dlg').close(); if (d.pay) { const [i, m] = d.pay.split('|'); return payForm(brands[i], m); } if (d.renew) return copy(renewMsg(brands[d.renew]), 'Message copied. Send it to the client.'); if (d.task || d.ad || d.adgo || d.sendto || d.sendc) { $('hits').hidden = true; if (d.task) (c = findT(d.task)) && openTask(c); else if (d.ad) (c = findA(d.ad)) && editAd(c); else if (d.adgo) { const [st, k] = d.adgo.split('|'); (c = findA(k)) && adGo(c, +st); } else if (d.sendto) sendForm({ to: [d.sendto], pre: folksBrand(d.sendto) }); else (c = find(d.sendc)) && act(c, x => sendForm({ b: x.brand, card: x.id, title: x.title, link: x.file || '', kind: x.stage ? (x.type === ar('ريل') ? 'video' : 'design') : 'copy' })); }
   else if (d.close != null) closeCard(); else if (d.act) { $('hits').hidden = true; ACT[d.act]?.(); } else if (d.enter) db.enter(d.enter); else if (d.mode) login(d.mode);
   else if (d.open) { $('hits').hidden = true; (c = find(d.open)) && openCard(c); } else if (d.go) (c = find(d.go)) && act(c, x => move(x, Math.min(5, x.stage + 1))); else if (d.back) (c = find(d.back)) && act(c, back);
   else if (d.lane) { lane = +d.lane; draw(); } else if (d.sort) { sort = [d.sort, sort[0] === d.sort ? -sort[1] : 1]; draw(); } else if (d.tasks) { taskOf = d.tasks; $('hits').hidden = true; $('q').value = ''; location.hash === '#tasks' ? draw() : location.hash = 'tasks'; }
@@ -837,7 +907,7 @@ document.addEventListener('change', e => {
 $('q').oninput = () => {
   const s = $('q').value.trim().toLowerCase(), h = $('hits'); if (!s) return h.hidden = true; const m = x => String(x || '').toLowerCase().includes(s);
   const bs = list().filter(b => m(b.name)), cs = everyCard().filter(c => m(c.title) || m(tr(c.title)) || m(c.product) || m(c.text) || m(c.caption) || m(nameOf(c.who))).slice(0, 12), hit = (at, ic, t, k) => `<button ${at}>${ic}<span style="flex:1">${esc(t)}</span><span class="mut sm">${k}</span></button>`;
-  const pages = [['home', 'home', 'Home'], ['tasks', 'tasks', 'Tasks'], ['cal', 'cal', 'Calendar'], ['brands', 'brands', 'Brands'], ...(seesAds() ? [['ads', 'ads', 'Ads']] : []), ...(admin() ? [['team', 'team', 'Team']] : []), ['settings', 'gear', 'Settings']].filter(x => m(x[2])), acts = [['send', 'Send task'], ...(admin() ? [['newBrand', 'New brand'], ['newMem', 'Add member'], ['backup', 'Backup']] : [])].filter(x => m(x[1])), ts = everyTask().filter(x => m(x.title) || m(tr(x.title)) || m(x.note) || m(nameOf(x.to))).slice(0, 8), ds = everyAd().filter(x => m(x.name)).slice(0, 5);
+  const pages = [['home', 'home', 'Home'], ['tasks', 'tasks', 'Tasks'], ['cal', 'cal', 'Calendar'], ['brands', 'brands', 'Brands'], ...(seesAds() ? [['ads', 'ads', 'Ads']] : []), ...(admin() ? [['money', 'money', 'Money'], ['team', 'team', 'Team']] : []), ['settings', 'gear', 'Settings']].filter(x => m(x[2])), acts = [['send', 'Send task'], ...(admin() ? [['newBrand', 'New brand'], ['newMem', 'Add member'], ['backup', 'Backup']] : [])].filter(x => m(x[1])), ts = everyTask().filter(x => m(x.title) || m(tr(x.title)) || m(x.note) || m(nameOf(x.to))).slice(0, 8), ds = everyAd().filter(x => m(x.name)).slice(0, 5);
   h.hidden = false; h.innerHTML = bs.map(b => hit(`data-go2="b/${esc(b.id)}"`, dot(b.color), b.name, 'Brand')).join('') + pages.map(x => hit(`data-go2="${x[0]}"`, icon(x[1]), x[2], 'Page')).join('') + acts.map(x => hit(`data-act="${x[0]}"`, icon('plus'), x[1], 'Action')).join('') + (admin() ? members.filter(x => m(x.name) || m(x.job)).map(x => hit(`data-tasks="${esc(x.id)}"`, av(x.id, 's'), x.name, 'Tasks')).join('') : '')
     + ts.map(x => hit(`data-task="${at(x)}"`, dot(brands[x.brand].color), tr(x.title), x.done ? 'Done' : 'task')).join('') + ds.map(x => hit(`data-ad="${at(x)}"`, icon('ads'), x.name, 'Ad')).join('') + cs.map(c => `<button data-open="${at(c)}">${dot(brands[c.brand].color)}<span style="flex:1">${txt(c.title)}<span class="mut">, ${esc(brands[c.brand].name)}</span></span>${tag(c.stage)}</button>`).join('') || '<p class="mut">We looked. Nothing found.</p>';
 };

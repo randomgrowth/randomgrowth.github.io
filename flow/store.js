@@ -41,9 +41,10 @@ function demoStore() {
   /* نفس صلاحيات firestore.rules عشان التجربة تبقى حقيقية */
   const allow = (p, v) => {
     const id = me(), u = all['members/' + id]; if (u?.role === 'admin' || (u && p === 'faces/' + id)) return;
-    const [, b, k] = p.match(/^brands\/([^/]+)\/(cards|log|tasks|ads)\//) || [], was = all[p], on = b && u?.brands.includes(b), only = l => [...new Set([...Object.keys(was), ...Object.keys(v)])].every(x => was[x] === v[x] || l.includes(x));
+    const [, b, k] = p.match(/^brands\/([^/]+)\/(cards|log|tasks|ads|reports)\//) || [], was = all[p], on = b && u?.brands.includes(b), only = l => [...new Set([...Object.keys(was), ...Object.keys(v)])].every(x => was[x] === v[x] || l.includes(x));
     const ok = on && { cards: () => v && v.stage <= 2 && !(was?.stage > 2), log: () => v && !was,
       tasks: () => !was ? v.by === id && !v.done : !v ? was.by === id && !was.done : (was.to === id && only(['done', 'doneAt', 'res'])) || (was.by === id && !was.done && only(['due'])),
+      reports: () => v && all['brands/' + b].team?.account === id,
       ads: () => all['brands/' + b].team?.media === id && (!v ? was.st < 2 : v.st < 2 || (was?.st > 1 && v.budget === was.budget && v.cur === was.cur)) }[k]();
     if (!ok) throw Error('permission-denied');
   };
@@ -94,5 +95,9 @@ function demoData() {
   T('demo3', 6, 'طلب إعلان', 'ad', 'do', 'account', 'media', 1); T('demo1', 7, 'تقرير', 'report', 'review', 'media', 'account', 0); T('demo3', 8, 'صور المنتجات', 'other', 'do', 'content', 'design', -3, { x: done(20) }); T('demo1', 9, 'خطة الشهر', 'plan', 'review', 'content', 'manager', -9, { x: done(60, 'ok') });
   const A = (b, i, name, st, budget, spent, results, from, to, upd, goal = 'رسايل') => all[`brands/${b}/ads/a${i}`] = { name, platform: ADP[i % 2], goal, budget, cur: 'جنيه', start: plus(today(), from), end: plus(today(), to), audience: '', link: '', spent, results, notes: '', st, by: 'media@demo', at: Date.now() - i * 9e6, upd: plus(today(), upd) };
   A('demo1', 1, 'حملة تجريبية 1', 3, 3000, 1250, 48, -6, 4, -4); A('demo1', 2, 'حملة تجريبية 2', 1, 2000, 0, 0, 2, 12, 0, 'زيارات'); A('demo3', 3, 'حملة تجريبية 3', 5, 1500, 1480, 37, -20, -8, -8); A('demo3', 4, 'حملة تجريبية 4', 2, 2500, 0, 0, 1, 11, 0, 'مبيعات'); A('demo2', 5, 'حملة تجريبية 5', 0, 1000, 0, 0, 5, 15, 0, 'تفاعل');
+  /* أرقام وهمية للتجربة */
+  const M = (b, total, pays, due) => { const month = all['brands/' + b].months[0]; all[`money/${b}_${month}`] = { brand: b, month, total, cur: 'جنيه', due: plus(today(), due), pays: pays.map(([n, d]) => ({ n, d: plus(today(), d) })), note: '' }; };
+  M('demo1', 1000, [[1000, -13]], -13); M('demo2', 2000, [[1000, -6]], 9);
+  all[`brands/demo3/reports/${all['brands/demo3'].months[0]}`] = { sum: 'ده ملخص تجريبي للشهر.\nبيتكتب فيه اللي حصل واللي اتعلمناه.', next: 'ده نص تجريبي لخطة الشهر الجاي.', nums: { fol: [1200, 1100], reach: [8000, 9000] }, by: 'account@demo', at: Date.now() };
   return all;
 }
