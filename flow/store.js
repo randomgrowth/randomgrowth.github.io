@@ -1,14 +1,22 @@
 /* مكان الحفظ: Firebase للتيم، أو المتصفح لنسخة التجربة. الاتنين بنفس الدوال. */
 async function firebaseStore(cfg) {
-  const [A, U, D] = await Promise.all(['app', 'auth', 'firestore'].map(s => import(`https://www.gstatic.com/firebasejs/13.5.1/firebase-${s}.js`)));
+  const lib = async (s, n = 2) => { try { return await import(`https://www.gstatic.com/firebasejs/13.5.1/firebase-${s}.js`); } catch (e) { if (!n) throw e; await new Promise(r => setTimeout(r, 1500)); return lib(s, n - 1); } }; // نت الموبايل ممكن يقطع لحظة
+  const [A, U, D] = await Promise.all(['app', 'auth', 'firestore'].map(s => lib(s)));
   const app = A.initializeApp(cfg), auth = U.getAuth(app), db = D.getFirestore(app), ref = p => D.doc(db, p);
   auth.languageCode = 'ar';
-  let tell; const map = u => u && { email: (u.email || '').toLowerCase(), name: u.displayName || '', verified: u.emailVerified };
+  let tell, turn = 0; const map = u => u && { email: (u.email || '').toLowerCase(), name: u.displayName || '', verified: u.emailVerified };
   const row = d => { const v = d.data({ serverTimestamps: 'estimate' }); if (v.at?.toMillis) v.at = v.at.toMillis(); return { ...v, id: d.id }; };
   const keep = on => U.setPersistence(auth, on ? U.browserLocalPersistence : U.browserSessionPersistence);
   return {
     demo: false,
-    onUser(cb) { tell = cb; U.onAuthStateChanged(auth, u => cb(map(u))); },
+    onUser(cb) {
+      tell = cb; U.onAuthStateChanged(auth, async u => {
+        const n = ++turn; /* اللي فعّل من اللينك وفتح الصفحة تاني: التصريح القديم لسه مكتوب فيه إنه مش متفعّل، والقواعد بترفضه */
+        if (u?.emailVerified) try { if (!(await u.getIdTokenResult()).claims.email_verified) await u.getIdToken(true); } catch (e) { console.error(e); }
+        if (n === turn) cb(map(u));
+      });
+    },
+    renew: () => auth.currentUser.getIdToken(true),
     async google(on) { await keep(on); const g = new U.GoogleAuthProvider(); g.setCustomParameters({ prompt: 'select_account' }); return U.signInWithPopup(auth, g); },
     async signIn(mail, pass, on) { await keep(on); return U.signInWithEmailAndPassword(auth, mail, pass); },
     async signUp(mail, pass, on) { await keep(on); const r = await U.createUserWithEmailAndPassword(auth, mail, pass); try { await U.sendEmailVerification(r.user); } catch (e) { console.error(e); throw Object.assign(Error('verify-not-sent'), { code: 'verify-not-sent' }); } },

@@ -113,15 +113,23 @@ const skin = (v, u) => u || okPic(v) ? `<img src="${u || v}" alt="">` : Object.h
 
 
 async function firebaseStore(cfg) {
-  const [A, U, D] = await Promise.all(['app', 'auth', 'firestore'].map(s => import(`https://www.gstatic.com/firebasejs/13.5.1/firebase-${s}.js`)));
+  const lib = async (s, n = 2) => { try { return await import(`https://www.gstatic.com/firebasejs/13.5.1/firebase-${s}.js`); } catch (e) { if (!n) throw e; await new Promise(r => setTimeout(r, 1500)); return lib(s, n - 1); } }; 
+  const [A, U, D] = await Promise.all(['app', 'auth', 'firestore'].map(s => lib(s)));
   const app = A.initializeApp(cfg), auth = U.getAuth(app), db = D.getFirestore(app), ref = p => D.doc(db, p);
   auth.languageCode = 'ar';
-  let tell; const map = u => u && { email: (u.email || '').toLowerCase(), name: u.displayName || '', verified: u.emailVerified };
+  let tell, turn = 0; const map = u => u && { email: (u.email || '').toLowerCase(), name: u.displayName || '', verified: u.emailVerified };
   const row = d => { const v = d.data({ serverTimestamps: 'estimate' }); if (v.at?.toMillis) v.at = v.at.toMillis(); return { ...v, id: d.id }; };
   const keep = on => U.setPersistence(auth, on ? U.browserLocalPersistence : U.browserSessionPersistence);
   return {
     demo: false,
-    onUser(cb) { tell = cb; U.onAuthStateChanged(auth, u => cb(map(u))); },
+    onUser(cb) {
+      tell = cb; U.onAuthStateChanged(auth, async u => {
+        const n = ++turn; 
+        if (u?.emailVerified) try { if (!(await u.getIdTokenResult()).claims.email_verified) await u.getIdToken(true); } catch (e) { console.error(e); }
+        if (n === turn) cb(map(u));
+      });
+    },
+    renew: () => auth.currentUser.getIdToken(true),
     async google(on) { await keep(on); const g = new U.GoogleAuthProvider(); g.setCustomParameters({ prompt: 'select_account' }); return U.signInWithPopup(auth, g); },
     async signIn(mail, pass, on) { await keep(on); return U.signInWithEmailAndPassword(auth, mail, pass); },
     async signUp(mail, pass, on) { await keep(on); const r = await U.createUserWithEmailAndPassword(auth, mail, pass); try { await U.sendEmailVerification(r.user); } catch (e) { console.error(e); throw Object.assign(Error('verify-not-sent'), { code: 'verify-not-sent' }); } },
@@ -323,7 +331,7 @@ const Scene = (() => {
 {
 const PAL = ['#0b6b68', '#b4551d', '#1f5fd0', '#a3336b', '#17683a', '#6d3be0', '#9a5b00', '#566074'], C = i => PAL[(i | 0) % 8];
 let phones = {}, money = [], lastRoute = '', aim = [0, 0];
-let db, user = null, me = null, members = [], brands = {}, data = {}, subs = {}, cur = null, timer, tried = false;
+let db, user = null, me = null, members = [], brands = {}, data = {}, subs = {}, cur = null, timer, tried = false, renewed = false;
 let flt = { month: '', batch: '', type: '', who: '' }, lastBrand = '', lane = -1, month = today().slice(0, 7), sort = ['pub', 1], picked = new Set(), taskOf = '';
 const admin = () => me?.role === 'admin', can = c => admin() || c.stage <= 2;
 const mem = e => members.find(m => m.id === e), nameOf = e => mem(e)?.name || (e ? e.split('@')[0] : '');
@@ -372,7 +380,10 @@ const watchMe = () => db.doc('members/' + user.email, async m => {
     me = null; sync({ me: watchMe }); return login('denied');
   }
   const was = me?.role; me = m; if (was && was !== m.role) { brands = {}; data = {}; money = []; phones = {}; } subscribe(); draw();
-}, e => { console.error(e); login('error'); });
+}, async e => {
+  console.error(e); const u = user; if (e.code === 'permission-denied' && !renewed && db.renew) { renewed = true; sync({}); try { await db.renew(); } catch (x) { console.error(x); } if (u === user) subscribe(); return; }
+  login('error', e.code);
+});
 
 
 function toast(t, undo) {
@@ -856,7 +867,7 @@ function login(mode, note = '', good) {
   const pw = (id, ac, t = 'Password') => `<label class="l">${t}<span class="pw" style="display:block"><input class="in" id="${id}" type="password" autocomplete="${ac}" required minlength="${ac === 'new-password' ? 8 : 1}"><button type="button" id="eye" aria-label="Show password" aria-pressed="false">${icon('eye')}</button></span></label>`, mail = `<label class="l">Email<input class="in" id="lMail" type="email" autocomplete="username" required placeholder="name@gmail.com" value="${esc(keepMail)}"></label>`, stay = '<label class="chk"><input type="checkbox" id="lKeep" checked>Keep me signed in</label>';
   const go = async (b, f) => { b.disabled = true; try { await f(); } catch (e) { const k = String(e.code || '').replace('auth/', ''); if (/popup-closed|cancelled-popup/.test(k)) { b.disabled = false; return; } console.error(k || e); if (k === 'verify-not-sent') return login('verify', 'The link wasn’t sent. Tap “Send again”.'); login(mode, ERR[k] || 'Sign-in got stuck. Try again.'); } };
   if (mode === 'load') L.innerHTML = '<p role="status">One sec, warming up…</p>';
-  else if (mode === 'error') L.innerHTML = '<h1>The system won’t open</h1><p>Check your connection and reload the page.</p><button class="b p" id="re">Reload</button>';
+  else if (mode === 'error') L.innerHTML = `<h1>The system won’t open</h1><p>${user ? 'You are signed in, but your data did not load. Reload, and if it keeps happening, sign in again.' : 'Check your connection and reload the page.'}</p>${note ? `<p class="note ltr">${esc(note)}</p>` : ''}<div class="acts" style="margin-top:16px"><button class="b p" id="re">Reload</button>${user ? '<button class="b" id="swap">Sign in again</button>' : ''}</div>`;
   else if (mode === 'denied') L.innerHTML = `<h1>You’re not on the list yet</h1><p>Send this email to your manager to be added. The page will open by itself.</p><p class="note ltr">${esc(user.email)}</p><button class="b" id="swap" style="margin-top:16px">Use another account</button>`;
   else if (mode === 'verify') L.innerHTML = `<h1>Verify your email</h1><p>We sent a link to <span dir="ltr">${esc(user.email)}</span>. Open it, then come back here. Can’t find it? Check Spam.</p>${n}<div class="acts" style="margin-top:16px"><button class="b p" id="done">I verified it</button><button class="b" id="again">Send again</button><button class="b g" id="swap">Another account</button></div>`;
   else if (db.demo && mode === 'demo') L.innerHTML = `<h1>Welcome. Who are you today?</h1><p>This is a demo. Pick anyone and see the system through their eyes.</p><div class="who">${db.people().sort((a, b) => (a.role > b.role) - (a.role < b.role)).map(m => `<button data-enter="${esc(m.id)}">${avOf(m.id, m.name, m.v)}<span><b>${esc(m.name)}</b><small>${txt(m.job)}</small></span></button>`).join('')}</div><p class="mut sm" style="margin-top:18px">Your team will sign in with email and password, or with Google.</p><button class="a" data-mode="in">See the sign-in page</button>`;
@@ -930,8 +941,8 @@ $('cForm').onsubmit = e => { e.preventDefault(); comment(); }; $('dCap').onclick
 addEventListener('hashchange', () => { draw(); scrollTo(0, 0); }); let small = innerWidth <= 860; addEventListener('resize', () => { if (small !== innerWidth <= 860) { small = !small; draw(); } }); setInterval(() => $('dlg').open || draw(), 6e5);
 
 (async () => {
-  Scene.start(); login('load'); try { db = window.FLOW_CONFIG ? await firebaseStore(window.FLOW_CONFIG) : demoStore(); } catch (e) { console.error(e); return login('error'); }
+  Scene.start(); login('load'); try { db = window.FLOW_CONFIG ? await firebaseStore(window.FLOW_CONFIG) : demoStore(); } catch (e) { console.error(e); return login('error', 'firebase-load'); }
   if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', e => { const g = String(e.data?.open || ''); if (g.startsWith('#')) location.hash = g; else if (me && !document.querySelector('dialog[open]')) { const t = g.startsWith('t:') && findT(g.slice(2)), c = !t && find(g); if (t) openTask(t); else if (c) openCard(c); } }); if ('Notification' in window && Notification.permission === 'granted') navigator.serviceWorker.register('sw.js').catch(e => console.error(e)); }
-  db.onUser(u => { if ($('toast').matches(':popover-open')) $('toast').hidePopover(); sync({}); cur?.stop?.(); cur = null; user = u; me = null; members = []; brands = {}; data = {}; phones = {}; setFaces([]); facesIn = false; fired = null; since = 0; $('notes').hidden = true; lastRoute = ''; tried = false; lastBrand = ''; taskOf = ''; picked.clear(); if (!u) login(db.demo ? 'demo' : 'in'); else if (!u.verified) login('verify'); else { login('load'); subscribe(); } });
+  db.onUser(u => { if ($('toast').matches(':popover-open')) $('toast').hidePopover(); sync({}); cur?.stop?.(); cur = null; user = u; me = null; members = []; brands = {}; data = {}; phones = {}; setFaces([]); facesIn = false; fired = null; since = 0; $('notes').hidden = true; lastRoute = ''; tried = renewed = false; lastBrand = ''; taskOf = ''; picked.clear(); if (!u) login(db.demo ? 'demo' : 'in'); else if (!u.verified) login('verify'); else { login('load'); subscribe(); } });
 })();
 }

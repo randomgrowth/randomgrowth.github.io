@@ -1,7 +1,7 @@
 {
 const PAL = ['#0b6b68', '#b4551d', '#1f5fd0', '#a3336b', '#17683a', '#6d3be0', '#9a5b00', '#566074'], C = i => PAL[(i | 0) % 8];
 let phones = {}, money = [], lastRoute = '', aim = [0, 0];
-let db, user = null, me = null, members = [], brands = {}, data = {}, subs = {}, cur = null, timer, tried = false;
+let db, user = null, me = null, members = [], brands = {}, data = {}, subs = {}, cur = null, timer, tried = false, renewed = false;
 let flt = { month: '', batch: '', type: '', who: '' }, lastBrand = '', lane = -1, month = today().slice(0, 7), sort = ['pub', 1], picked = new Set(), taskOf = '';
 const admin = () => me?.role === 'admin', can = c => admin() || c.stage <= 2;
 const mem = e => members.find(m => m.id === e), nameOf = e => mem(e)?.name || (e ? e.split('@')[0] : '');
@@ -50,7 +50,10 @@ const watchMe = () => db.doc('members/' + user.email, async m => {
     me = null; sync({ me: watchMe }); return login('denied');
   }
   const was = me?.role; me = m; if (was && was !== m.role) { brands = {}; data = {}; money = []; phones = {}; } subscribe(); draw();
-}, e => { console.error(e); login('error'); });
+}, async e => {
+  console.error(e); const u = user; if (e.code === 'permission-denied' && !renewed && db.renew) { renewed = true; sync({}); try { await db.renew(); } catch (x) { console.error(x); } if (u === user) subscribe(); return; }
+  login('error', e.code);
+});
 
 /* ---------- الحفظ والرسايل ---------- */
 function toast(t, undo) {
@@ -534,7 +537,7 @@ function login(mode, note = '', good) {
   const pw = (id, ac, t = 'الباسورد') => `<label class="l">${t}<span class="pw" style="display:block"><input class="in" id="${id}" type="password" autocomplete="${ac}" required minlength="${ac === 'new-password' ? 8 : 1}"><button type="button" id="eye" aria-label="اظهر الباسورد" aria-pressed="false">${icon('eye')}</button></span></label>`, mail = `<label class="l">الإيميل<input class="in" id="lMail" type="email" autocomplete="username" required placeholder="name@gmail.com" value="${esc(keepMail)}"></label>`, stay = '<label class="chk"><input type="checkbox" id="lKeep" checked>خليني داخل</label>';
   const go = async (b, f) => { b.disabled = true; try { await f(); } catch (e) { const k = String(e.code || '').replace('auth/', ''); if (/popup-closed|cancelled-popup/.test(k)) { b.disabled = false; return; } console.error(k || e); if (k === 'verify-not-sent') return login('verify', 'اللينك ما اتبعتش. دوس «ابعته تاني».'); login(mode, ERR[k] || 'الدخول علّق. جرّب تاني.'); } };
   if (mode === 'load') L.innerHTML = '<p role="status">ثانية، السيستم بيسخّن…</p>';
-  else if (mode === 'error') L.innerHTML = '<h1>السيستم مش راضي يفتح</h1><p>اتأكد من النت، وافتح الصفحة تاني.</p><button class="b p" id="re">افتح تاني</button>';
+  else if (mode === 'error') L.innerHTML = `<h1>السيستم مش راضي يفتح</h1><p>${user ? 'دخولك تمام، بس بياناتك ما حمّلتش. افتح تاني، ولو فضلت كده ادخل من جديد.' : 'اتأكد من النت، وافتح الصفحة تاني.'}</p>${note ? `<p class="note ltr">${esc(note)}</p>` : ''}<div class="acts" style="margin-top:16px"><button class="b p" id="re">افتح تاني</button>${user ? '<button class="b" id="swap">ادخل من جديد</button>' : ''}</div>`;
   else if (mode === 'denied') L.innerHTML = `<h1>لسه مش على القايمة</h1><p>ابعت الإيميل ده للمدير يضيفك، والصفحة هتفتح لوحدها.</p><p class="note ltr">${esc(user.email)}</p><button class="b" id="swap" style="margin-top:16px">ادخل بحساب تاني</button>`;
   else if (mode === 'verify') L.innerHTML = `<h1>فعّل الإيميل</h1><p>بعتنا لينك على <span dir="ltr">${esc(user.email)}</span>. افتحه وارجع هنا. لو مش لاقيه، بص في الـ Spam.</p>${n}<div class="acts" style="margin-top:16px"><button class="b p" id="done">فعّلته</button><button class="b" id="again">ابعته تاني</button><button class="b g" id="swap">حساب تاني</button></div>`;
   else if (db.demo && mode === 'demo') L.innerHTML = `<h1>نورت، هتدخل بمين؟</h1><p>دي نسخة تجربة. اختار أي حد وشوف السيستم من مكانه.</p><div class="who">${db.people().sort((a, b) => (a.role > b.role) - (a.role < b.role)).map(m => `<button data-enter="${esc(m.id)}">${avOf(m.id, m.name, m.v)}<span><b>${esc(m.name)}</b><small>${txt(m.job)}</small></span></button>`).join('')}</div><p class="mut sm" style="margin-top:18px">للتيم الدخول هيبقى بإيميل وباسورد، أو بحساب جوجل.</p><button class="a" data-mode="in">شوف شكل صفحة الدخول</button>`;
@@ -608,8 +611,8 @@ $('cForm').onsubmit = e => { e.preventDefault(); comment(); }; $('dCap').onclick
 addEventListener('hashchange', () => { draw(); scrollTo(0, 0); }); let small = innerWidth <= 860; addEventListener('resize', () => { if (small !== innerWidth <= 860) { small = !small; draw(); } }); setInterval(() => $('dlg').open || draw(), 6e5);
 
 (async () => {
-  Scene.start(); login('load'); try { db = window.FLOW_CONFIG ? await firebaseStore(window.FLOW_CONFIG) : demoStore(); } catch (e) { console.error(e); return login('error'); }
+  Scene.start(); login('load'); try { db = window.FLOW_CONFIG ? await firebaseStore(window.FLOW_CONFIG) : demoStore(); } catch (e) { console.error(e); return login('error', 'firebase-load'); }
   if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', e => { const g = String(e.data?.open || ''); if (g.startsWith('#')) location.hash = g; else if (me && !document.querySelector('dialog[open]')) { const t = g.startsWith('t:') && findT(g.slice(2)), c = !t && find(g); if (t) openTask(t); else if (c) openCard(c); } }); if ('Notification' in window && Notification.permission === 'granted') navigator.serviceWorker.register('sw.js').catch(e => console.error(e)); }
-  db.onUser(u => { if ($('toast').matches(':popover-open')) $('toast').hidePopover(); sync({}); cur?.stop?.(); cur = null; user = u; me = null; members = []; brands = {}; data = {}; phones = {}; setFaces([]); facesIn = false; fired = null; since = 0; $('notes').hidden = true; lastRoute = ''; tried = false; lastBrand = ''; taskOf = ''; picked.clear(); if (!u) login(db.demo ? 'demo' : 'in'); else if (!u.verified) login('verify'); else { login('load'); subscribe(); } });
+  db.onUser(u => { if ($('toast').matches(':popover-open')) $('toast').hidePopover(); sync({}); cur?.stop?.(); cur = null; user = u; me = null; members = []; brands = {}; data = {}; phones = {}; setFaces([]); facesIn = false; fired = null; since = 0; $('notes').hidden = true; lastRoute = ''; tried = renewed = false; lastBrand = ''; taskOf = ''; picked.clear(); if (!u) login(db.demo ? 'demo' : 'in'); else if (!u.verified) login('verify'); else { login('load'); subscribe(); } });
 })();
 }
