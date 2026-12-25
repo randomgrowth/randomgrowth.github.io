@@ -519,7 +519,7 @@ function editMem(m) {
   if ($('mDel')) $('mDel').onclick = async () => { if (armed($('mDel'), 'متأكد؟ شيله') && await save([{ del: 'members/' + m.id }, ...(faces[m.id] ? [{ del: 'faces/' + m.id }] : []), ...(phones[m.id] ? [{ del: 'phones/' + m.id }] : [])], 'العضو اتشال')) $('dlg').close(); };
 }
 function pickFace() {
-  let v = faces[me.id]?.v || '', u = faces[me.id]?.u; const L = Object.keys(FACES).filter(k => k !== 'dr' || admin());
+  let v = faces[me.id]?.v || '', u = faces[me.id]?.u; const L = Object.keys(FACES).filter(k => k === 'dr' ? admin() : k !== 'widow' || k === v) /* widow محجوزة: بتظهر للي متسجلة عنده بس */;
   ask('اختار شكلك', `<div class="fme"><div id="fBig"></div><div><b>${esc(me.name)}</b><p class="mut sm">ده اللي التيم هيشوفه جنب شغلك.</p><div class="acts"><label class="b up">${icon('plus')}ارفع صورتك<input type="file" id="fFile" accept="image/*"></label><button type="button" class="b g" id="fNone">الحرف كفاية</button></div></div></div><div class="fgrid" id="fGrid">${L.map(k => `<label title="${esc(FACES[k][0])}"><input type="radio" name="face" value="${k}" ${k === v ? 'checked' : ''} aria-label="${esc(FACES[k][0])}"><span style="background:${FACES[k][1]}">${faceSvg(k)}</span></label>`).join('')}</div>`, 'اعتمد الشكل ده', () => save([v ? { set: 'faces/' + me.id, data: { v } } : { del: 'faces/' + me.id }], 'شكلك اتغيّر، إيه الحلاوة دي'));
   const show = () => $('fBig').innerHTML = avOf(me.id, me.name, v, u, 'xl'), off = () => document.querySelectorAll('[name=face]:checked').forEach(x => x.checked = false); show();
   $('fGrid').onchange = e => { v = e.target.value; u = ''; show(); }; $('fNone').onclick = () => { v = u = ''; off(); show(); };
