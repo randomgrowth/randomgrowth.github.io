@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="street">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png"><title>Random Growth Agency</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Bowlby+One&family=Tajawal:wght@400;500;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap">
 <style>
 /* Layout: one dark brand world — stacked bands, each with its own inner gutter; Arabic-first with an English switch.
    Motion layer: hero phone mockup, crossing marquee tapes, scroll reveals, spotlight cards — all off under reduced motion. */
@@ -408,7 +408,271 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
   .cursor-glow { display: none; }
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"فيه عقد طويل؟","acceptedAnswer":{"@type":"Answer","text":"لأ. الاشتراك شهري، وتقدر توقف في أي وقت برسالة قبل بداية الشهر الجاي بـ 14 يوم."}},{"@type":"Question","name":"ميزانية الإعلانات جوه سعر الباقة؟","acceptedAnswer":{"@type":"Answer","text":"لأ. ميزانية الإعلانات بتدفعها لميتا مباشرة من حسابك، وإنت اللي بتحدد قيمتها. إحنا بنعمل الحملات وبنديرها ونقيس نتيجتها."}},{"@type":"Question","name":"بتضمنوا مبيعات أو عدد متابعين؟","acceptedAnswer":{"@type":"Answer","text":"لأ، ومحدش يقدر يضمن ده بصراحة. اللي بنلتزم بيه: الشغل المتفق عليه في مواعيده، وتقرير بالأرقام فيه عدد الرسايل والطلبات وتكلفة كل واحدة."}},{"@type":"Question","name":"بنبدأ إزاي؟","acceptedAnswer":{"@type":"Answer","text":"تبعت حساب صفحتك ويوصلك تحليل مجاني فيه 3 تعديلات خلال 48 ساعة. لو عجبك، تختار الباقة وتدفع الشهر، وخطة الشهر توصلك خلال 3 أيام وتوافق عليها قبل أي تنفيذ."}},{"@type":"Question","name":"الدفع إزاي؟","acceptedAnswer":{"@type":"Answer","text":"الدفع مقدم قبل بداية كل شهر. ولو الدفعة اتأخرت أكتر من 5 أيام، الشغل بيقف لحد ما توصل."}},{"@type":"Question","name":"مين بيعمل التصوير؟","acceptedAnswer":{"@type":"Answer","text":"لو عندك صور وفيديوهات، بنشتغل بيها. ولو محتاج تصوير في المكان: نص يوم من 4,000 جنيه، ويوم كامل من 7,000 جنيه، والسفر برا القاهرة والجيزة بيتحسب لوحده."}},{"@type":"Question","name":"التعديلات عاملة إزاي؟","acceptedAnswer":{"@type":"Answer","text":"كل تصميم ليه جولة تعديل. وبنحتاج ردك خلال 48 ساعة عشان النشر يفضل في ميعاده."}},{"@type":"Question","name":"التصميمات بتبقى ملك مين؟","acceptedAnswer":{"@type":"Answer","text":"ملكك بعد دفع الشهر بتاعها. وصلاحيات صفحتك بتتلغي أول ما الشغل يخلص."}},{"@type":"Question","name":"بتشتغلوا مع حد برا القاهرة؟","acceptedAnswer":{"@type":"Answer","text":"أيوه. إدارة الصفحات والإعلانات أونلاين لأي مكان في مصر، والتصوير بس هو اللي عليه مصاريف سفر."}},{"@type":"Question","name":"بتردوا إمتى؟","acceptedAnswer":{"@type":"Answer","text":"من الأحد للخميس، من 10 الصبح لـ 6 المسا."}}]}</script>
+<style>
+/* Street sticker wall: flat colour blocks, thick ink outlines, hard shadows, draggable stickers */
+:root { --ink: #110D1C; --pink: #FF5FA8; --sky: #45C4FF; --taxi: #FFD02E; --lilac: #D9C7FF; --bw: 3px;
+  --bg: #110D1C; --band: #110D1C; color-scheme: light; }
+body { background: var(--ink); }
+body::after { opacity: .09; }
+.cursor-glow, .blob, .grid-bg, .hero::after, .btn-lime::after, .card::before, .plan.hot::after, .pkg-price::after { display: none; }
+html[data-lang="en"] .h-display, html[data-lang="en"] .price { font-family: 'Bowlby One', var(--font-en); font-weight: 400; letter-spacing: -.01em; }
+
+/* section colours */
+.on-light { --fg: var(--ink); --muted: #453d5c; --panel: #fff; --line: var(--ink); color: var(--fg); }
+.on-dark { --fg: #fff; --muted: #cfc6e6; --panel: #fff; --line: #fff; color: var(--fg); }
+main > section { padding-block: 92px; }
+.c-purple { background: var(--purple); } .c-white { background: #fff; } .c-lime { background: var(--lime); } .c-ink { background: var(--ink); } .c-lilac { background: var(--lilac); }
+.c-purple { --muted: #fff; }
+.dots { background-image: radial-gradient(rgba(17,13,28,.2) 1.6px, transparent 2px); background-size: 16px 16px; }
+
+/* type */
+.h2 { font-size: clamp(36px, 6.2vw, 68px); line-height: 1.2; }
+html[data-lang="en"] .h2 { font-size: clamp(25px, 4.3vw, 48px); line-height: 1.22; }
+.h2 .lime, .h2 .glow-text { display: inline-block; padding: .04em .28em .02em; margin-block: .06em; background: var(--lime); color: var(--ink); border: var(--bw) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); rotate: -1.6deg; border-radius: 10px; -webkit-background-clip: border-box; background-clip: border-box; animation: none; }
+.c-ink .h2 .lime { box-shadow: 6px 6px 0 var(--purple); }
+.c-lime .h2 .lime, .c-lime .h2 .glow-text { background: var(--purple); color: #fff; }
+.kicker { font-size: 14px; font-weight: 800; letter-spacing: 0; color: #fff; background: var(--ink); padding: 8px 14px 6px; border-radius: 999px; rotate: -2deg; margin-bottom: 18px; font-family: var(--font-body-ar); }
+html[data-lang="en"] .kicker { font-family: var(--font-en); font-size: 12.5px; padding-block: 7px; }
+.c-ink .kicker { background: var(--pink); color: var(--ink); }
+.kicker::before { display: none; }
+.lead { font-size: 19px; font-weight: 500; }
+
+/* header */
+.top { background: var(--ink); backdrop-filter: none; border-bottom: 0; }
+.progress { height: 5px; background: var(--lime); z-index: 30; }
+.seg { border: 2px solid #fff; } .seg button { color: #fff; } .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+
+/* buttons */
+.btn { border-radius: 14px; font-size: 17px; padding: 17px 24px 14px; border: var(--bw) solid var(--ink); }
+html[data-lang="en"] .btn { padding-block: 15px; font-size: 15.5px; }
+.btn-lime, .btn-lime:hover { box-shadow: 5px 5px 0 var(--ink); }
+.btn-lime:hover, .btn-ghost:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+.btn-lime:active, .btn-ghost:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-ghost, .btn-ghost:hover { background: #fff; color: var(--ink); border-color: var(--ink); }
+.btn-ghost { box-shadow: 5px 5px 0 var(--ink); }
+.c-ink .btn-lime, .c-ink .btn-ghost, footer .btn-ghost { box-shadow: 5px 5px 0 var(--purple); }
+.btn-sm { font-size: 14px; padding: 10px 14px 8px; border-radius: 11px; } html[data-lang="en"] .btn-sm { padding-block: 9px; font-size: 13px; }
+.top .btn-lime { box-shadow: none; border-color: var(--lime); }
+.c-lime .btn-lime { background: var(--purple); color: #fff; }
+
+/* hero */
+.hero { padding-block: 56px 96px; overflow: hidden; }
+.hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 24px; min-height: min(690px, 78vh); }
+.h1 { font-size: clamp(54px, 9vw, 116px); line-height: 1.08; color: #fff; text-shadow: 0 7px 0 var(--ink); -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; }
+html[data-lang="en"] .h1 { font-size: clamp(40px, 5.3vw, 70px); line-height: 1.14; -webkit-text-stroke-width: 7px; }
+.ln { overflow: visible; padding-block: .02em; }
+.h1 .glow-text { background: var(--lime); -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); text-shadow: none; -webkit-text-stroke: 0; border: 4px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); padding: .06em .2em 0; margin-top: .1em; border-radius: 16px; rotate: -2.2deg; font-size: .8em; line-height: 1.12; animation: none; }
+.js .ln > span { transform: scale(1.5) rotate(-5deg); opacity: 0; transition: transform .5s cubic-bezier(.2,1.5,.4,1), opacity .15s; }
+.js .loaded .ln > span { transform: none; opacity: 1; } .js .loaded .ln:nth-child(2) > span { transition-delay: .3s; }
+.hero .lead { font-size: 21px; font-weight: 700; line-height: 1.55; margin-top: 26px; max-width: 30em; }
+.hero .kicker { background: #fff; color: var(--ink); border: var(--bw) solid var(--ink); }
+.chips { display: none; }
+
+/* phone + sticker stage */
+.stage { max-width: none; height: 640px; padding: 0; z-index: 2; }
+.phone { position: absolute; top: 4px; left: 50%; width: 270px; margin-left: -135px; border-radius: 44px; background: var(--ink); box-shadow: 12px 12px 0 rgba(17,13,28,.55), 0 0 0 3px #fff; animation: none; rotate: 4deg; transition: rotate .7s var(--ease); }
+.tidy .phone { rotate: 0deg; }
+.screen { background: #fff; color: var(--ink); border-radius: 35px; padding-top: 34px; }
+.screen::before { background: var(--ink); }
+.avatar::before { background: var(--purple); animation: none; } .avatar span { background: var(--lime); color: var(--ink); border-color: #fff; }
+.p-bio { color: var(--ink); font-size: 11.5px; font-weight: 700; min-height: 36px; }
+.caret { background: var(--purple); }
+.p-btns span { background: #ece6fb; } .p-btns span:first-child { border: 1.5px solid var(--ink); }
+.hl { display: none; }
+.tiles { gap: 5px; margin-top: 10px; border-radius: 0; overflow: visible; }
+.tiles::after { display: none; }
+.tiles i, .tiles i:nth-child(n) { background: #f4f0ff; border: 2px dashed #b9a8e6; border-radius: 9px; transition: background .35s, border-color .35s; }
+.tiles i.r::after { display: none; }
+.tidy .tiles i { border-style: solid; border-color: var(--ink); }
+.tidy .tiles i:nth-child(3n+1) { background: var(--purple); } .tidy .tiles i:nth-child(3n+2) { background: var(--ink); } .tidy .tiles i:nth-child(3n) { background: var(--lime); }
+.tidy .tiles i:nth-child(5) { background: var(--pink); }
+.stk { position: absolute; z-index: 4; left: 50%; top: 0; cursor: grab; touch-action: none; user-select: none; transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--rot)) scale(var(--s, 1)); transition: transform .7s cubic-bezier(.3,1.45,.45,1); transition-delay: calc(var(--n) * 35ms); filter: drop-shadow(3px 5px 0 rgba(17,13,28,.35)); }
+.stk.drag { transition: none; cursor: grabbing; z-index: 9; }
+.stk svg { display: block; overflow: visible; }
+.stk text { font-family: var(--font-display-ar); text-anchor: middle; }
+html[data-lang="en"] .stk text.d { font-family: 'Bowlby One', var(--font-en); }
+.stk:hover svg { animation: wig .4s ease-in-out infinite alternate; }
+@keyframes wig { from { rotate: -3deg; } to { rotate: 3deg; } }
+.fix { position: absolute; z-index: 8; bottom: 0; left: 50%; translate: -50% 0; white-space: nowrap; font: 400 25px/1 var(--font-display-ar); padding: 17px 26px 13px; border-radius: 16px; background: var(--taxi); color: var(--ink); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); cursor: pointer; rotate: -2deg; transition: transform .2s var(--ease), box-shadow .2s var(--ease); animation: nudge 2.6s ease-in-out infinite; }
+html[data-lang="en"] .fix { font: 400 18px/1 'Bowlby One', var(--font-en); padding-block: 17px; }
+.fix:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); } .fix:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+@keyframes nudge { 0%, 80%, 100% { rotate: -2deg; } 85%, 95% { rotate: -5deg; } 90% { rotate: 2deg; } }
+.tidy .fix { background: #fff; animation: none; }
+.fix .f2, .tidy .fix .f1 { display: none; } .tidy .fix .f2 { display: inline; }
+.toast { display: none; background: #fff; color: var(--ink); border: var(--bw) solid var(--ink); box-shadow: 4px 4px 0 var(--ink); backdrop-filter: none; z-index: 6; font-size: 13.5px; }
+.tidy .toast { display: flex; }
+.toast.t1 { top: -3%; inset-inline-start: -4%; animation-delay: .6s; } .toast.t2 { inset-inline-end: -4%; animation-delay: 3.6s; } .toast.t3 { bottom: 24%; inset-inline-start: -2%; animation-delay: 6.6s; }
+
+/* tapes + taxi strip */
+.tapes { background: linear-gradient(var(--purple) 50%, var(--ink) 50%); padding-block: 40px; }
+.tape { border-block: 4px solid var(--ink); font: 400 clamp(20px, 3vw, 32px)/1 'Bowlby One', var(--font-en); padding-block: 14px 13px; }
+.tape.a { box-shadow: none; } .tape.b { background: var(--pink); color: var(--ink); }
+.track i { opacity: 1; }
+.taxi { height: 44px; border-block: 5px solid var(--ink); background: conic-gradient(var(--ink) 25%, #fff 0 50%, var(--ink) 0 75%, #fff 0) 0 0 / 34px 34px; }
+
+/* clients */
+.clients h2 { font: 400 clamp(28px, 4vw, 42px)/1.2 var(--font-display-ar); margin: 0; } html[data-lang="en"] .clients h2 { font-family: 'Bowlby One', var(--font-en); font-size: clamp(22px, 3vw, 32px); }
+.logo-track img { opacity: 1; }
+
+/* cards */
+.card, .steps li, .plan, .strat, .faq-item, .plans-foot { background: var(--panel); color: var(--ink); --muted: #453d5c; --fg: var(--ink); border: var(--bw) solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.c-ink .plan, .c-ink .plans-foot, .c-ink .card { box-shadow: 7px 7px 0 var(--purple); }
+.card:hover, .steps li:hover, .plan:hover, .strat:hover { border-color: var(--ink); box-shadow: 10px 10px 0 var(--ink); }
+.c-ink .plan:hover { border-color: var(--ink); box-shadow: 11px 11px 0 var(--pink); }
+.card, .steps li { border-radius: 20px; }
+.card h3, .steps h3 { font: 400 25px/1.25 var(--font-display-ar); } html[data-lang="en"] .card h3, html[data-lang="en"] .steps h3 { font: 800 18px/1.3 var(--font-en); }
+.card p, .steps p, .x-list, .ok-list { font-size: 16.5px; font-weight: 500; }
+.grid2 { gap: 26px; margin-top: 40px; }
+.grid2 .card { padding: 30px 28px; } .grid2 .card:first-child { background: #e9e4f2; rotate: -1.2deg; } .grid2 .card.hot { background: var(--lime); rotate: 1deg; }
+.mark { width: 27px; height: 27px; border: 2px solid var(--ink); } .mark.x { background: var(--pink); color: var(--ink); } .mark.ok { background: var(--lime); box-shadow: none; } .hot .mark.ok { background: #fff; }
+
+/* before / after */
+.ba { border: 4px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); background: #fff; margin-top: 40px; }
+.ba-pane { min-height: 270px; padding: 34px 30px; } .ba-before { filter: none; background: #fff; }
+.ba-after { background: var(--purple); color: #fff; }
+.ba-label { letter-spacing: 0; font: 400 20px/1 var(--font-display-ar); align-self: flex-start; padding: 8px 14px 5px; border: var(--bw) solid var(--ink); border-radius: 10px; background: var(--pink); } .ba-before .ba-label { color: var(--ink); } .ba-after .ba-label { background: var(--lime); color: var(--ink); }
+.bio { font-size: 21px; font-weight: 700; }
+.handle { width: 5px; background: var(--ink); box-shadow: none; } .handle::after { width: 56px; height: 56px; background: var(--taxi); border: 4px solid var(--ink); box-shadow: none; font-size: 22px; }
+.note { font-size: 15px; font-weight: 600; margin-top: 20px; }
+
+/* packages */
+.plans { gap: 24px; margin-top: 44px; }
+.plan { border-radius: 22px; } .plan:nth-child(1) { background: var(--lilac); rotate: -1deg; } .plan:nth-child(3) { background: var(--sky); rotate: 1deg; }
+.plan.hot { background: var(--lime); border: var(--bw) solid var(--ink); z-index: 2; }
+.plan-name { font: 400 32px/1 var(--font-display-ar); color: var(--ink); } html[data-lang="en"] .plan-name { font: 400 24px/1.1 'Bowlby One', var(--font-en); }
+.plan .price, .price .plus { color: var(--ink); } .plan .price { font-family: 'Bowlby One', var(--font-en); font-weight: 400; letter-spacing: 0; }
+.plan .per, .plan.hot .per, .plan-fee, .plan.hot .plan-fee { color: var(--ink); font-weight: 700; } .plan-fee b, .plan.hot .plan-fee b { color: var(--ink); font-weight: 900; }
+.plan .mark.ok { background: #fff; }
+.c-ink .plan .btn { box-shadow: 4px 4px 0 var(--ink); } .plan.hot .btn-lime { background: var(--ink); color: #fff; box-shadow: none !important; }
+.plans-foot { margin-top: 30px; } .plans-foot h3 { font: 400 23px/1.2 var(--font-display-ar); color: var(--ink); } html[data-lang="en"] .plans-foot h3 { font: 800 17px/1.3 var(--font-en); }
+
+/* steps */
+.steps { gap: 20px; margin-top: 44px; } .steps li:nth-child(odd) { rotate: -1.6deg; } .steps li:nth-child(even) { rotate: 1.4deg; translate: 0 14px; }
+.steps li::after { display: none; }
+.steps li::before { font: 400 62px/1 'Bowlby One', var(--font-en); color: var(--lime); -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; } .steps li:hover::before { color: var(--pink); }
+
+/* services */
+.svc { gap: 22px; margin-top: 44px; } .svc .card { padding: 24px; } .svc .card h3 { font-size: 25px; } html[data-lang="en"] .svc .card h3 { font-size: 18px; } .svc .card p { font-size: 16px; }
+.svc .card:nth-child(1), .svc .card:nth-child(5) { background: var(--lilac); } .svc .card:nth-child(2), .svc .card:nth-child(6) { background: var(--lime); } .svc .card:nth-child(3) { background: var(--sky); } .svc .card:nth-child(4) { background: var(--pink); --muted: var(--ink); }
+.ico, .svc .card:hover .ico { background: #fff; color: var(--ink); border: var(--bw) solid var(--ink); } .ico { width: 54px; height: 54px; } .ico svg { width: 26px; height: 26px; }
+
+/* gallery: prints pasted on a wall */
+.tabs { gap: 10px; } .tabs button { font-size: 16px; font-weight: 800; padding: 12px 17px 9px; color: #fff; border: 2px solid #fff; border-radius: 12px; } html[data-lang="en"] .tabs button { font-size: 14px; padding-block: 11px; }
+.tabs button:hover { background: #fff; color: var(--ink); } .tabs button[aria-pressed="true"] { rotate: -2deg; }
+.works { gap: 22px; margin-top: 26px; }
+.work, .work:hover { border: 0; border-radius: 6px; background: #fff; color: var(--ink); padding: 9px 9px 0; }
+.work { box-shadow: 0 0 0 3px var(--ink), 6px 8px 0 0 var(--purple); }
+.work:nth-child(4n+1) { rotate: -1.3deg; } .work:nth-child(4n+2) { rotate: .9deg; } .work:nth-child(4n+3) { rotate: -.6deg; } .work:nth-child(4n) { rotate: 1.4deg; }
+.work:hover { rotate: 0deg; box-shadow: 0 0 0 3px var(--ink), 9px 12px 0 0 var(--pink); z-index: 2; }
+.work-f { border-radius: 2px; } .work-b { border: 0; padding: 11px 4px 10px; font-size: 14px; } .work-b b { font-weight: 700; } .work-b svg, .work:hover .work-b svg { color: var(--ink); }
+
+/* strategy */
+.sgroup > h3 { font: 400 32px/1.2 var(--font-display-ar); } html[data-lang="en"] .sgroup > h3 { font: 400 22px/1.2 'Bowlby One', var(--font-en); }
+.sgroup > h3 i { font: 400 16px/1 'Bowlby One', var(--font-en); border: var(--bw) solid var(--ink); padding: 6px 11px; }
+.sgroup { margin-top: 48px; } .sgrid { gap: 28px; } .sgrid2 { gap: 0 28px; }
+.strat { border-radius: 18px; } .strat-f { border-bottom: var(--bw) solid var(--ink); } .strat-t strong { font-size: 22px; font-weight: 800; } .strat-t em { font-size: 16px; font-weight: 500; }
+.strat-n { background: var(--purple); color: #fff; font-size: 13.5px; } .strat-t li { border: 2px solid var(--ink); font-size: 14px; font-weight: 700; }
+
+/* audit form */
+#audit-form { background: #fff; border: 4px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); border-radius: 20px; rotate: 1deg; }
+#audit-form label { font-weight: 800; font-size: 16px; } #audit-form input { background: #fff; color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 12px; font-size: 17px; } #audit-form input::placeholder { color: #6b6382; }
+.faq-item, .faq-item[open] { border: var(--bw) solid var(--ink); } .faq-item[open] { background: var(--lime); } .faq-item summary { font-size: 19px; } .faq-item p { font-size: 17px; font-weight: 500; color: var(--ink); }
+.faq { gap: 16px; } .pm { background: var(--ink); } .faq-more { font-size: 18px; } .faq-more a { color: var(--purple-deep); }
+
+/* footer + loose stickers */
+footer { background: var(--ink); --fg: #fff; --muted: #cfc6e6; border: 0; }
+.big-slogan { font-family: 'Bowlby One', var(--font-en) !important; font-weight: 400 !important; letter-spacing: -.02em; line-height: 1.06; } .big-slogan .glow-text { background: none; color: var(--lime); -webkit-text-fill-color: var(--lime); animation: none; }
+.deco { position: absolute; z-index: 3; pointer-events: none; rotate: calc(var(--rot) + var(--sp, 0) * 1deg); filter: drop-shadow(3px 5px 0 rgba(17,13,28,.35)); } .deco svg { display: block; overflow: visible; } .deco text { font-family: var(--font-display-ar); text-anchor: middle; }
+:focus-visible { outline-color: var(--pink); }
+
+@media (max-width: 1240px) { .deco { display: none; } }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; min-height: 0; } .stage { height: 660px; } .plan, .plan:nth-child(n) { rotate: none; } }
+@media (max-width: 640px) {
+  main > section { padding-block: 66px; } .hero { padding-block: 40px 70px; } .h1 { font-size: clamp(56px, 18vw, 84px); -webkit-text-stroke-width: 7px; } .h1 .glow-text { font-size: .68em; }
+  html[data-lang="en"] .h1 { font-size: clamp(38px, 11.6vw, 54px); }
+  .hero .lead { font-size: 18.5px; } .hero-cta .btn { flex: 1 1 100%; }
+  .works { gap: 16px; } .work, .work:hover { padding: 7px 7px 0; } .work-b { font-size: 12.5px; padding-block: 9px; } .tabs button { font-size: 15px; padding: 10px 13px 7px; }
+  .taxi { height: 34px; background-size: 24px 24px; } .steps li:nth-child(n) { rotate: none; translate: none; } .grid2 { gap: 22px; } .grid2 .card:nth-child(n) { rotate: none; } #audit-form { rotate: none; }
+  .toast.t1, .toast.t3 { inset-inline-start: 0; } .toast.t2 { inset-inline-end: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .stk { transition: none !important; } .js .ln > span { opacity: 1 !important; transform: none !important; } }
+.ba-after { align-items: flex-end; } .ba-after .ba-label { align-self: flex-end; } .ba-after .bio { text-align: end; }
+/* polish */
+html[dir="ltr"].js .in .ok-list li, html[dir="ltr"].js .ok-list.in li { transform: none; }
+.grid2 .card.hot { border-color: var(--ink); }
+.steps li::before { -webkit-text-stroke: 0; color: var(--lime); text-shadow: 3px 0 var(--ink), -3px 0 var(--ink), 0 3px var(--ink), 0 -3px var(--ink), 2px 2px var(--ink), -2px 2px var(--ink), 2px -2px var(--ink), -2px -2px var(--ink), 6px 6px var(--ink); }
+.c-lime .lead, .c-lime .note { color: var(--ink); font-weight: 700; }
+.works + * { margin-top: 26px; }
+br.m { display: none; }
+@media (max-width: 640px) {
+  br.m { display: inline; }
+  .h2 .lime:has(br) { display: block; width: fit-content; }
+  .top .btn-wa-text { display: inline; } .top .btn-sm { padding-inline: 11px; } .top .btn-sm > [aria-hidden] { display: none; }
+  .ba-pane { padding: 22px 18px; min-height: 290px; } .bio { font-size: 16.5px; line-height: 1.6; max-width: calc(50% - 8px); }
+  .handle::after { top: auto; bottom: 14px; transform: translate(-50%, 0); width: 48px; height: 48px; }
+}
+html[data-lang="en"] #strategy .deco { top: 178px !important; }
+@media (max-width: 640px) { html[data-lang="en"] .clients h2 { font-size: 19.5px; } }
+/* slap the random post */
+.slap { position: relative; height: 700px; margin-top: 40px; border: 4px solid var(--ink); border-radius: 24px; box-shadow: 9px 9px 0 var(--ink); overflow: hidden; isolation: isolate; direction: ltr; background: var(--pink); color: var(--ink); user-select: none; -webkit-user-select: none; }
+.slap::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 50%; width: 1700px; aspect-ratio: 1; margin: -850px; background: repeating-conic-gradient(#ff5fa8 0 10deg, #ff83bc 0 20deg); animation: ray 60s linear infinite; }
+.slap[data-hp="3"]::before { background: repeating-conic-gradient(#45c4ff 0 10deg, #7bd6ff 0 20deg); }
+@keyframes ray { to { rotate: 360deg; } }
+.slap [data-l="ar"] { direction: rtl; unicode-bidi: isolate; }
+.slap .hp { position: absolute; z-index: 5; top: 22px; left: 50%; translate: -50% 0; width: min(520px, calc(100% - 32px)); display: flex; align-items: center; gap: 12px; background: #fff; border: 4px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 9px 14px 8px; }
+html[dir="rtl"] .slap .hp { flex-direction: row-reverse; }
+.hp span, .hp em { font: 400 20px/1 var(--font-display-ar); white-space: nowrap; } .hp em { font: 400 16px/1 'Bowlby One', var(--font-en); min-width: 54px; text-align: center; }
+html[data-lang="en"] .hp span { font: 400 14px/1 'Bowlby One', var(--font-en); }
+.hp i { flex: 1; height: 20px; border: 3px solid var(--ink); border-radius: 7px; background: #e9e4f4; overflow: hidden; display: flex; } html[dir="rtl"] .hp i { justify-content: flex-end; }
+.hp u { display: block; width: 100%; background: #ff1f3d; transition: width .45s cubic-bezier(.3,1.4,.5,1); }
+.slap .say { position: absolute; z-index: 5; left: 40px; top: 128px; width: 290px; margin: 0; background: #fff; border: 4px solid var(--ink); border-radius: 22px; padding: 20px 20px 15px; font: 400 31px/1.2 var(--font-display-ar); text-align: center; box-shadow: 5px 5px 0 var(--ink); }
+html[data-lang="en"] .slap .say { font: 400 20px/1.35 'Bowlby One', var(--font-en); padding-block: 18px; }
+.slap .say::before, .slap .say::after { content: ""; position: absolute; right: -36px; top: calc(50% - 16px); width: 36px; height: 34px; background: var(--ink); clip-path: polygon(0 0, 100% 62%, 0 100%); } .slap .say::after { right: -24px; top: calc(50% - 10px); width: 28px; height: 22px; background: #fff; }
+.slap .post { position: absolute; left: 50%; top: 106px; width: 340px; height: 380px; margin-left: -170px; transform-origin: 50% 100%; }
+.post .card { position: absolute; inset: 0; border: 5px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 7px 8px 0 rgba(17,13,28,.45); }
+.post .limbs, .post .face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bad { cursor: pointer; z-index: 2; rotate: -3deg; animation: sway 1.5s ease-in-out infinite alternate; } @keyframes sway { from { transform: skewX(-2.5deg); } to { transform: skewX(2.5deg) scaleY(1.015); } }
+.bad .card { background: repeating-conic-gradient(from 0deg at 50% 50%, #ffe600 0 12deg, #ff9d00 0 24deg); }
+.bad .card > i { position: absolute; font-style: normal; white-space: nowrap; color: #000; }
+.bad .m1 { left: 50%; top: 22px; translate: -50% 0; transform: scaleY(1.3) rotate(-3deg); font: 900 37px/1.1 Impact, Tahoma, sans-serif; background: linear-gradient(#f00, #03f 55%, #00a000); -webkit-background-clip: text; background-clip: text; color: transparent !important; filter: drop-shadow(2px 2px 0 #fff) drop-shadow(1px 3px 0 #0008); }
+html[data-lang="en"] .bad .m1 { font-size: 39px; }
+.bad .m5 { right: 12px; bottom: 44px; font: 700 27px/1.2 'Comic Sans MS', Tahoma, cursive; background: #ff00d4; color: #ff0 !important; border: 5px ridge #0ff; padding: 3px 12px; rotate: 5deg; } html[data-lang="en"] .bad .m5 { font-size: 20px; }
+.bad .m7 { left: 12px; bottom: 34px; font: 900 23px/1 Tahoma, sans-serif; color: #fff !important; background: #e00000; border-radius: 50%; padding: 20px 13px; rotate: -14deg; } html[data-lang="en"] .bad .m7 { font-size: 18px; }
+.bad .m6 { left: 0; right: 0; bottom: 0; text-align: center; font: 700 16px/1.2 Tahoma, sans-serif; background: #fff; color: #d00000 !important; padding: 4px; }
+.face .f, .bad .up { opacity: 0; } .slap[data-hp="0"] .f0, .slap[data-hp="1"] .f1, .slap[data-hp="2"] .f2, .slap[data-hp="1"] .up, .slap[data-hp="2"] .up { opacity: 1; }
+.slap[data-hp="1"] .hip, .slap[data-hp="2"] .hip { opacity: 0; }
+.slap[data-hp="1"] .bad { rotate: 5deg; } .slap[data-hp="2"] .bad { rotate: -8deg; animation-duration: .18s; }
+.tear { animation: tear .7s ease-in infinite; } @keyframes tear { from { transform: translateY(-8px); } to { transform: translateY(22px); } }
+.good { z-index: 1; opacity: 0; visibility: hidden; } .slap[data-hp="3"] .good { opacity: 1; visibility: visible; rotate: 2deg; } .slap[data-hp="3"] .bad { visibility: hidden; animation: none; }
+.good .card { background: var(--purple) radial-gradient(rgba(17,13,28,.2) 1.6px, transparent 2px) 0 0 / 16px 16px; color: #fff; text-align: center; }
+.good .gift { position: absolute; left: 50%; top: 16px; width: 170px; margin-left: -85px; overflow: visible; filter: drop-shadow(5px 6px 0 rgba(17,13,28,.4)); }
+.good b { position: absolute; inset: 194px 0 auto; font: 400 47px/1.2 var(--font-display-ar); } html[data-lang="en"] .good b { font: 400 25px/1.45 'Bowlby One', var(--font-en); inset: 206px 0 auto; }
+.good b em { font-style: normal; color: var(--lime); }
+.good small { position: absolute; inset: 326px 0 auto; font-size: 17px; font-weight: 700; } html[data-lang="en"] .good small { font-size: 15px; }
+.slap .hand { position: absolute; z-index: 4; left: calc(50% + 235px); top: 190px; width: 215px; pointer-events: none; filter: drop-shadow(6px 8px 0 rgba(17,13,28,.4)); rotate: 14deg; transform-origin: 50% 90%; animation: ready 1s ease-in-out infinite alternate; }
+.hand svg { display: block; width: 100%; overflow: visible; } @keyframes ready { from { rotate: 8deg; } to { rotate: 24deg; } }
+.slap[data-hp="3"] .hand { translate: 420px 0; transition: translate .5s .1s; }
+.pow { position: absolute; z-index: 6; left: 50%; top: 270px; width: 330px; margin: -165px; opacity: 0; pointer-events: none; } .pow svg { display: block; overflow: visible; }
+.pow b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 66px/1 var(--font-display-ar); color: #ff1f3d; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; } html[data-lang="en"] .pow b { font: 400 43px/1 'Bowlby One', var(--font-en); }
+.slap .acts { position: absolute; z-index: 7; left: 16px; right: 16px; bottom: 28px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.slap .hit, .slap .too { font: 400 31px/1 var(--font-display-ar); padding: 20px 34px 15px; border: 4px solid var(--ink); border-radius: 16px; background: var(--taxi); color: var(--ink); box-shadow: 6px 6px 0 var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; transition: transform .12s, box-shadow .12s; }
+html[data-lang="en"] .slap .hit, html[data-lang="en"] .slap .too { font: 400 20px/1 'Bowlby One', var(--font-en); padding-block: 20px; }
+.slap .hit:hover, .slap .too:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); } .slap .hit:active, .slap .too:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+.slap .hit:focus-visible, .slap .too:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+.slap .too { display: none; background: var(--lime); } .slap[data-hp="3"] .too { display: block; order: -1; } .slap[data-hp="3"] .hit { background: #fff; }
+.shard, .bit { position: absolute; pointer-events: none; } .shard { inset: 0; z-index: 3; } .bit { z-index: 5; left: 50%; top: 300px; width: 54px; margin: -27px; }
+@media (max-width: 1000px) { .slap .hand { left: calc(50% + 150px); top: 270px; } .slap .say { left: 50%; translate: -50% 0; top: 92px; width: min(440px, calc(100% - 32px)); padding: 12px 16px 8px; font-size: 26px; } .slap .say::before { right: auto; left: calc(50% - 16px); top: 100%; width: 32px; height: 26px; clip-path: polygon(0 0, 100% 0, 60% 100%); } .slap .say::after { right: auto; left: calc(50% - 10px); top: calc(100% - 1px); width: 21px; height: 18px; clip-path: polygon(0 0, 100% 0, 60% 100%); } .slap .post { top: 176px; scale: .8; transform-origin: 50% 0; } .slap { height: 700px; } }
+@media (max-width: 640px) {
+  .slap { height: 660px; } .slap .hp { top: 14px; padding: 7px 10px 6px; gap: 9px; box-shadow: 3px 3px 0 var(--ink); } .hp span { font-size: 17px; } html[data-lang="en"] .hp span { font-size: 11px; } .hp em { font-size: 13px; min-width: 42px; } .hp i { height: 17px; }
+  .slap .say { top: 74px; font-size: 23px; } html[data-lang="en"] .slap .say { font-size: 15px; padding-block: 12px; }
+  .slap .post { top: 154px; scale: .76; } .slap .hand { width: 128px; left: auto; right: -12px; top: 402px; } .pow { width: 250px; margin: -125px; top: 290px; } .pow b { font-size: 50px; -webkit-text-stroke-width: 7px; } html[data-lang="en"] .pow b { font-size: 32px; }
+  .slap .acts { bottom: 20px; gap: 10px; } .slap .hit { font-size: 27px; padding: 17px 28px 12px; } .slap .too { font-size: 23px; padding: 16px 20px 11px; } html[data-lang="en"] .slap .hit { font-size: 17px; padding-block: 17px; } html[data-lang="en"] .slap .too { font-size: 14.5px; padding: 16px 16px; }
+  .slap[data-hp="3"] .post { top: 136px; } .slap[data-hp="3"] .hit { font-size: 18px; padding: 11px 18px 8px; box-shadow: 4px 4px 0 var(--ink); } html[data-lang="en"] .slap[data-hp="3"] .hit { font-size: 12.5px; padding-block: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .slap::before, .bad, .tear, .slap .hand { animation: none !important; } }
+@media (max-width: 640px) { .slap[data-hp="1"] .bad { rotate: 3deg; } .slap[data-hp="2"] .bad { rotate: -4deg; } .slap[data-hp="3"] .post { top: 146px; } .slap .acts { bottom: 16px; } }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"فيه عقد طويل؟","acceptedAnswer":{"@type":"Answer","text":"لأ، ده اشتراك مش جواز. شهري، وتقدر توقف في أي وقت برسالة قبل بداية الشهر الجاي بـ 14 يوم."}},{"@type":"Question","name":"ميزانية الإعلانات جوه سعر الباقة؟","acceptedAnswer":{"@type":"Answer","text":"لأ. ميزانية الإعلانات بتدفعها لميتا مباشرة من حسابك، وإنت اللي بتحدد قيمتها. إحنا بنعمل الحملات وبنديرها ونقيس نتيجتها، وفلوس الإعلانات مبتعديش علينا أصلًا."}},{"@type":"Question","name":"بتضمنوا مبيعات أو عدد متابعين؟","acceptedAnswer":{"@type":"Answer","text":"لأ، واللي يقولك «أضمنلك» اجري منه. اللي بنلتزم بيه: الشغل المتفق عليه في مواعيده، وتقرير بالأرقام فيه عدد الرسايل والطلبات وتكلفة كل واحدة."}},{"@type":"Question","name":"بنبدأ إزاي؟","acceptedAnswer":{"@type":"Answer","text":"تبعت حساب صفحتك وتشرب حاجة، ويوصلك تحليل مجاني فيه 3 تعديلات خلال 48 ساعة. لو عجبك، تختار الباقة وتدفع الشهر، وخطة الشهر توصلك خلال 3 أيام وتوافق عليها قبل أي تنفيذ."}},{"@type":"Question","name":"الدفع إزاي؟","acceptedAnswer":{"@type":"Answer","text":"الدفع مقدم قبل بداية كل شهر. ولو الدفعة اتأخرت أكتر من 5 أيام، الشغل بياخد بريك لحد ما توصل."}},{"@type":"Question","name":"مين بيعمل التصوير؟","acceptedAnswer":{"@type":"Answer","text":"لو عندك صور وفيديوهات، حلو، بنشتغل بيها. بس متكونش مهزوزة. ولو محتاج تصوير في المكان: نص يوم من 4,000 جنيه، ويوم كامل من 7,000 جنيه، والسفر برا القاهرة والجيزة بيتحسب لوحده."}},{"@type":"Question","name":"التعديلات عاملة إزاي؟","acceptedAnswer":{"@type":"Answer","text":"كل تصميم ليه جولة تعديل، فاجمع ملاحظاتك كلها مرة واحدة زي الأبطال. وبنحتاج ردك خلال 48 ساعة عشان النشر يفضل في ميعاده."}},{"@type":"Question","name":"التصميمات بتبقى ملك مين؟","acceptedAnswer":{"@type":"Answer","text":"ملكك إنت، بعد دفع الشهر بتاعها. وصلاحيات صفحتك بتتلغي أول ما الشغل يخلص، من غير دراما."}},{"@type":"Question","name":"بتشتغلوا مع حد برا القاهرة؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، الإنترنت وصل كل حتة. إدارة الصفحات والإعلانات أونلاين لأي مكان في مصر، والتصوير بس هو اللي عليه مصاريف سفر."}},{"@type":"Question","name":"بتردوا إمتى؟","acceptedAnswer":{"@type":"Answer","text":"من الأحد للخميس، من 10 الصبح لـ 6 المسا. بعد كده بنحاول يبقى عندنا حياة."}}]}</script>
 </head>
 <body>
 
@@ -429,32 +693,28 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
 </header>
 
 <main>
-  <section class="hero" id="hero">
+  <section class="hero c-purple on-dark dots" id="hero">
     <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
     <div class="grid-bg"></div>
     <div class="wrap hero-grid">
       <div>
         <p class="kicker hero-fade">Random Growth Agency</p>
         <h1 class="h-display h1">
-          <span data-l="ar"><span class="ln"><span>مش وكالة.</span></span><span class="ln"><span class="glow-text">فريق التسويق بتاعك.</span></span></span>
-          <span data-l="en"><span class="ln"><span>Not an agency.</span></span><span class="ln"><span class="glow-text">Your marketing team.</span></span></span>
+          <span data-l="ar"><span class="ln"><span>مش وكالة.</span></span><span class="ln"><span class="glow-text">فريق التسويق<br>بتاعك.</span></span></span>
+          <span data-l="en"><span class="ln"><span>Not an agency.</span></span><span class="ln"><span class="glow-text">Your marketing<br>team.</span></span></span>
         </h1>
         <p class="lead hero-fade d1">
-          <span data-l="ar">محتوى، ريلز، تصميم وإدارة حسابات، يمسكها فريق واحد عشان صفحتك تجيب عملاء، مش لايكات بس.</span>
-          <span data-l="en">Content, Reels, design and account management, run by one team so your page brings customers, not just likes.</span>
+          <span data-l="ar">محتوى وريلز وتصميم وإعلانات، والكومنتات بتترد عليها قبل ما تخلّل. عايزين صفحتك تجيب عملاء، مش لايك من خالتك.</span>
+          <span data-l="en">Content, Reels, design, ads, and comments answered before they expire. We want your page to bring customers, not one loyal like from your aunt.</span>
         </p>
         <div class="hero-cta hero-fade d2">
-          <a class="btn btn-lime" href="#audit"><span data-l="ar">اطلب تحليل مجاني لصفحتك</span><span data-l="en">Get a free page audit</span></a>
-          <a class="btn btn-ghost" href="#package"><span data-l="ar">شوف الباقات</span><span data-l="en">See the packages</span></a>
+          <a class="btn btn-lime" href="#audit"><span data-l="ar">حلّلوا صفحتي ببلاش</span><span data-l="en">Audit my page, free</span></a>
+          <a class="btn btn-ghost" href="#package"><span data-l="ar">وروني الباقات</span><span data-l="en">Show me the packages</span></a>
         </div>
         <div class="chips hero-fade d3"><span class="chip">Egypt</span><span class="chip">Meta Ads</span><span class="chip">Reels</span></div>
       </div>
 
       <div class="stage hero-fade d4">
-        <a class="badge" href="#audit" aria-label="Free audit">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#circ" textLength="290">STOP RANDOM ✦ START GROWTH ✦ FREE AUDIT ✦</textPath></text></svg>
-          <span aria-hidden="true">↓</span>
-        </a>
         <div class="phone" id="phone" aria-hidden="true">
           <div class="screen">
             <div class="p-head">
@@ -467,9 +727,11 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
             <div class="tiles"><i style="--i:0" class="r"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4" class="r"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8" class="r"></i></div>
           </div>
         </div>
-        <div class="toast t1" aria-hidden="true"><b>💬</b><span><span data-l="ar">رسالة جديدة: «عايز أطلب»</span><span data-l="en">New DM: “I’d like to order”</span></span></div>
-        <div class="toast t2" aria-hidden="true"><b>🛒</b><span><span data-l="ar">طلب جديد من الواتساب</span><span data-l="en">New order via WhatsApp</span></span></div>
-        <div class="toast t3" aria-hidden="true"><b>♥</b><span><span data-l="ar">الريل بيوصل لناس جديدة</span><span data-l="en">Your Reel is reaching new people</span></span></div>
+        <div class="stk" aria-hidden="true"><svg width="134" height="134" viewBox="0 0 134 134" aria-hidden="true"><polygon points="131.0,67.0 115.3,79.9 122.4,99.0 102.4,102.4 99.0,122.4 79.9,115.3 67.0,131.0 54.1,115.3 35.0,122.4 31.6,102.4 11.6,99.0 18.7,79.9 3.0,67.0 18.7,54.1 11.6,35.0 31.6,31.6 35.0,11.6 54.1,18.7 67.0,3.0 79.9,18.7 99.0,11.6 102.4,31.6 122.4,35.0 115.3,54.1" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><polygon points="131.0,67.0 115.3,79.9 122.4,99.0 102.4,102.4 99.0,122.4 79.9,115.3 67.0,131.0 54.1,115.3 35.0,122.4 31.6,102.4 11.6,99.0 18.7,79.9 3.0,67.0 18.7,54.1 11.6,35.0 31.6,31.6 35.0,11.6 54.1,18.7 67.0,3.0 79.9,18.7 99.0,11.6 102.4,31.6 122.4,35.0 115.3,54.1" fill="#8DFE00" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><text class="d" x="67" y="80" font-size="38" fill="#110D1C"  data-l="ar">بكام؟</text><text class="d" x="67" y="78" font-size="20" fill="#110D1C"  data-l="en">PRICE?</text></svg></div><div class="stk" aria-hidden="true"><svg width="158" height="104" viewBox="0 0 158 104" aria-hidden="true"><path d="M20 6h118a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H62L38 100V80H20A14 14 0 0 1 6 66V20A14 14 0 0 1 20 6z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M20 6h118a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H62L38 100V80H20A14 14 0 0 1 6 66V20A14 14 0 0 1 20 6z" fill="#FF5FA8" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><text class="d" x="79" y="54" font-size="27" fill="#110D1C"  data-l="ar">تم الرد خاص</text><text class="d" x="79" y="52" font-size="19" fill="#110D1C"  data-l="en">CHECK DM</text></svg></div><div class="stk" aria-hidden="true"><svg width="156" height="108" viewBox="0 0 156 108" aria-hidden="true"><rect x="6" y="6" width="144" height="96" rx="12" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="6" y="6" width="144" height="96" rx="12" fill="#8B53FE" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="38" width="132" height="50" fill="#fff"/><text x="78" y="29" font-size="16" fill="#fff" style="font-family:'Bowlby One',sans-serif">HELLO, I AM</text><text class="d" x="78" y="72" font-size="23" fill="#110D1C"  data-l="ar">بوست وخلاص</text><text class="d" x="78" y="70" font-size="15" fill="#110D1C"  data-l="en">JUST A POST</text></svg></div><div class="stk" aria-hidden="true"><svg width="166" height="94" viewBox="0 0 166 94" aria-hidden="true"><rect x="6" y="6" width="154" height="82" rx="11" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="6" y="6" width="154" height="82" rx="11" fill="#fff" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><path d="M8 17a9 9 0 0 1 9-9h132a9 9 0 0 1 9 9v17H8z" fill="#45C4FF"/><path d="M8 34h150" stroke="#110D1C" stroke-width="4"/><text x="44" y="27" font-size="16" fill="#110D1C" style="font-family:'Bowlby One',sans-serif">EGYPT</text><text x="126" y="28" font-size="20" fill="#110D1C">مصر</text><text x="83" y="74" font-size="38" fill="#110D1C" style="letter-spacing:9px;word-spacing:4px">ر ن د</text></svg></div><div class="stk" aria-hidden="true"><svg width="130" height="116" viewBox="0 0 130 116" aria-hidden="true"><path d="M65 108C10 70 2 46 8 28C16 6 48 4 65 28C82 4 114 6 122 28C128 46 120 70 65 108z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M65 108C10 70 2 46 8 28C16 6 48 4 65 28C82 4 114 6 122 28C128 46 120 70 65 108z" fill="#FF5FA8" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><text class="d" x="65" y="62" font-size="28" fill="#110D1C"  data-l="ar">3 لايكات</text><text class="d" x="65" y="60" font-size="19" fill="#110D1C"  data-l="en">3 LIKES</text></svg></div><div class="stk" aria-hidden="true"><svg width="168" height="68" viewBox="0 0 168 68" aria-hidden="true"><rect x="6" y="6" width="156" height="56" rx="28" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="6" y="6" width="156" height="56" rx="28" fill="#110D1C" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><text class="d" x="84" y="43" font-size="26" fill="#8DFE00"  data-l="ar">Boost وخلاص</text><text class="d" x="84" y="41" font-size="16" fill="#8DFE00"  data-l="en">JUST BOOST IT</text></svg></div><div class="stk" aria-hidden="true"><svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="49" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><circle cx="56" cy="56" r="49" fill="#FFD02E" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><g stroke="#110D1C" stroke-width="7" stroke-linecap="round" fill="none"><path d="M32 36l12 12M44 36L32 48M68 36l12 12M80 36L68 48M30 68c10 18 42 18 52 0"/></g><path d="M52 81h18v10a9 9 0 0 1-18 0z" fill="#FF5FA8" stroke="#110D1C" stroke-width="4"/></svg></div><div class="stk" aria-hidden="true"><svg width="118" height="118" viewBox="0 0 118 118" aria-hidden="true"><path d="M14 84L62 36L40 14H108V82L86 60L38 108z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M14 84L62 36L40 14H108V82L86 60L38 108z" fill="#8DFE00" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/></svg></div><div class="stk" aria-hidden="true"><svg width="140" height="96" viewBox="0 0 140 96" aria-hidden="true"><path d="M6 48C32 10 108 10 134 48C108 86 32 86 6 48z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M6 48C32 10 108 10 134 48C108 86 32 86 6 48z" fill="#fff" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><circle cx="70" cy="48" r="27" fill="#45C4FF" stroke="#110D1C" stroke-width="4"/><circle cx="70" cy="48" r="12" fill="#110D1C"/><circle cx="78" cy="39" r="6" fill="#fff"/></svg></div>
+        <button type="button" class="fix" id="fix" aria-pressed="false"><span class="f1"><span data-l="ar">لمّ العشوائية دي!</span><span data-l="en">STOP RANDOM!</span></span><span class="f2"><span data-l="ar">بعترها تاني 😈</span><span data-l="en">MESS IT UP 😈</span></span></button>
+        <div class="toast t1" aria-hidden="true"><b>💬</b><span><span data-l="ar">رسالة جديدة: «عايز أطلب حالًا»</span><span data-l="en">New DM: “take my money”</span></span></div>
+        <div class="toast t2" aria-hidden="true"><b>🛒</b><span><span data-l="ar">طلب جديد. بالراحة علينا</span><span data-l="en">New order. Easy, easy</span></span></div>
+        <div class="toast t3" aria-hidden="true"><b>♥</b><span><span data-l="ar">الريل راح لناس متعرفهاش</span><span data-l="en">Your Reel is out making friends</span></span></div>
       </div>
     </div>
   </section>
@@ -479,63 +741,65 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     <div class="tape a"><div class="track" id="trackA"></div></div>
   </div>
 
-  <section class="clients" id="clients" aria-label="Clients">
+  <section class="clients c-ink on-dark" id="clients" aria-label="Clients">
     <div class="wrap">
       <p class="kicker rv"><span data-l="ar">عملاؤنا</span><span data-l="en">Our clients</span></p>
-      <h2 class="rv"><span data-l="ar">براندات اشتغلنا معاها</span><span data-l="en">Brands we've worked with</span></h2>
+      <h2 class="rv"><span data-l="ar">براندات قالت لنا «يلا بينا»</span><span data-l="en">Brands that said “let's go”</span></h2>
     </div>
     <div class="logos" dir="ltr"><div class="logo-track"><img src="clients/gaia.webp?v=20261214" alt="GAIA Clinic"><img class="sq" src="clients/abo-saad.webp?v=20261214" alt="Abo Saad Coffee"><img src="clients/padel-square.webp?v=20261214" alt="Padel Square"><img src="clients/w5-vogue.webp?v=20261214" alt="W5 Vogue"><img src="clients/innova.webp?v=20261214" alt="Innova"><img class="sq" src="clients/eds.webp?v=20261214" alt="EDS"><img class="sq" src="clients/takete.webp?v=20261214" alt="Takete Sushi"><img src="clients/summerland.webp?v=20261214" alt="Summer Land Medical Center"><img src="clients/looka.webp?v=20261214" alt="LOOKA Sweets"><img class="sq" src="clients/oudvibe.webp?v=20261214" alt="OudVibe"><img src="clients/fit-matrix.webp?v=20261214" alt="The Fit Matrix"><img src="clients/le-marche.webp?v=20261214" alt="Le Marché"><img src="clients/bariq.webp?v=20261214" alt="Bariq"><img src="clients/kidora.webp?v=20261214" alt="Kidora"><img class="sq" src="clients/moh-sami.webp?v=20261214" alt="Moh Sami Real Estate"><img src="clients/castana.webp?v=20261214" alt="Castana"><img class="sq" src="clients/style-assaf.webp?v=20261214" alt="Style Assaf"><img src="clients/sky-mark.webp?v=20261214" alt="SKY Padel"><img src="clients/alunox.webp?v=20261214" alt="ALUNOX"><img class="sq" src="clients/oud-drops.webp?v=20261214" alt="Oud Drops"><img src="clients/naz.webp?v=20261214" alt="NAZ Management"><img class="sq" src="clients/mobi-home.webp?v=20261214" alt="Mobi Home"><img src="clients/sari-safi.webp?v=20261214" alt="Sari Safi"><img src="clients/cartel.webp?v=20261214" alt="Cartel Interiors"></div><div class="logo-track" aria-hidden="true"><img src="clients/gaia.webp?v=20261214" alt=""><img class="sq" src="clients/abo-saad.webp?v=20261214" alt=""><img src="clients/padel-square.webp?v=20261214" alt=""><img src="clients/w5-vogue.webp?v=20261214" alt=""><img src="clients/innova.webp?v=20261214" alt=""><img class="sq" src="clients/eds.webp?v=20261214" alt=""><img class="sq" src="clients/takete.webp?v=20261214" alt=""><img src="clients/summerland.webp?v=20261214" alt=""><img src="clients/looka.webp?v=20261214" alt=""><img class="sq" src="clients/oudvibe.webp?v=20261214" alt=""><img src="clients/fit-matrix.webp?v=20261214" alt=""><img src="clients/le-marche.webp?v=20261214" alt=""><img src="clients/bariq.webp?v=20261214" alt=""><img src="clients/kidora.webp?v=20261214" alt=""><img class="sq" src="clients/moh-sami.webp?v=20261214" alt=""><img src="clients/castana.webp?v=20261214" alt=""><img class="sq" src="clients/style-assaf.webp?v=20261214" alt=""><img src="clients/sky-mark.webp?v=20261214" alt=""><img src="clients/alunox.webp?v=20261214" alt=""><img class="sq" src="clients/oud-drops.webp?v=20261214" alt=""><img src="clients/naz.webp?v=20261214" alt=""><img class="sq" src="clients/mobi-home.webp?v=20261214" alt=""><img src="clients/sari-safi.webp?v=20261214" alt=""><img src="clients/cartel.webp?v=20261214" alt=""></div></div>
   </section>
 
-  <section class="band">
+  <div class="taxi" aria-hidden="true"></div>
+  <section class="band c-white on-light">
     <div class="wrap">
-      <p class="kicker rv"><span data-l="ar">المشكلة والحل</span><span data-l="en">Problem &amp; solution</span></p>
-      <h2 class="h-display h2 rv"><span data-l="ar">بتنزّل كل يوم… <span class="lime">والعملاء فين؟</span></span><span data-l="en">Posting every day… <span class="lime">where are the customers?</span></span></h2>
+      <p class="kicker rv"><span data-l="ar">نتكلم بصراحة؟</span><span data-l="en">Real talk</span></p>
+      <h2 class="h-display h2 rv"><span data-l="ar">بتنزّل كل يوم… <span class="lime">والعملاء عاملين Seen؟</span></span><span data-l="en">Posting every day… <span class="lime">and left <br class="m">on read?</span></span></h2>
       <div class="grid2">
         <div class="card rv tilt">
-          <h3><span data-l="ar">اللي بيحصل غالبًا</span><span data-l="en">What usually happens</span></h3>
+          <h3><span data-l="ar">اللي بيحصل في الطبيعي</span><span data-l="en">The usual chaos</span></h3>
           <ul class="x-list">
-            <li><span class="mark x">✕</span><span><span data-l="ar">محتوى من غير هدف واضح</span><span data-l="en">Content with no clear goal</span></span></li>
-            <li><span class="mark x">✕</span><span><span data-l="ar">بايو وهايلايتس ما بتقولش تطلب إزاي</span><span data-l="en">A bio and highlights that don't say how to order</span></span></li>
-            <li><span class="mark x">✕</span><span><span data-l="ar">حد بيسلّم الشغل ويختفي</span><span data-l="en">Someone delivers posts and disappears</span></span></li>
+            <li><span class="mark x">✕</span><span><span data-l="ar">بوست «صباح الخير» من غير أي سبب</span><span data-l="en">A “good morning” post, for no reason at all</span></span></li>
+            <li><span class="mark x">✕</span><span><span data-l="ar">بايو كله إيموجي، وطريقة الطلب لغز</span><span data-l="en">A bio full of emojis, and ordering is a riddle</span></span></li>
+            <li><span class="mark x">✕</span><span><span data-l="ar">حد بيسلّم الشغل ويعمل Ghosting</span><span data-l="en">Someone delivers the posts, then ghosts you</span></span></li>
           </ul>
         </div>
         <div class="card hot rv tilt">
-          <h3><span data-l="ar">اللي بنعمله</span><span data-l="en">What we do instead</span></h3>
+          <h3><span data-l="ar">اللي بيحصل عندنا</span><span data-l="en">What we do instead</span></h3>
           <ul class="ok-list">
-            <li><span class="mark ok">✓</span><span><span data-l="ar">نفهم البيزنس والعميل بتاعك الأول</span><span data-l="en">Understand your business and customer first</span></span></li>
-            <li><span class="mark ok">✓</span><span><span data-l="ar">صفحة واضحة: بتبيع إيه، وتطلب إزاي</span><span data-l="en">A clear page: what you sell and how to order</span></span></li>
-            <li><span class="mark ok">✓</span><span><span data-l="ar">نشتغل كأننا جزء من فريقك، كل شهر</span><span data-l="en">Work as part of your team, every month</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar">نفهم شغلك وعميلك قبل ما نصمم بيكسل واحد</span><span data-l="en">Learn your business and customer before touching a pixel</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar">صفحة تقول بتبيع إيه وتطلب إزاي، من غير كلمة سر</span><span data-l="en">A page that says what you sell and how to order, no password needed</span></span></li>
+            <li><span class="mark ok">✓</span><span><span data-l="ar">معاك كل شهر، كأننا قاعدين على المكتب اللي جنبك</span><span data-l="en">With you every month, like we sit at the next desk</span></span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="c-lime on-light dots">
     <div class="wrap">
-      <p class="kicker rv"><span data-l="ar">جرّب بنفسك</span><span data-l="en">Try it</span></p>
-      <h2 class="h-display h2 rv"><span data-l="ar">اسحب وشوف الفرق</span><span data-l="en">Drag to see the difference</span></h2>
-      <div class="ba rv" id="ba" style="--cut:50%">
-        <div class="ba-pane ba-before">
-          <span class="ba-label"><span data-l="ar">قبل</span><span data-l="en">Before</span></span>
-          <div class="bio">Welcome to our page ❤️<br>Best quality &amp; best prices 🔥<br>DM for more info</div>
-        </div>
-        <div class="ba-pane ba-after">
-          <span class="ba-label"><span data-l="ar">بعد</span><span data-l="en">After</span></span>
-          <div class="bio"><span data-l="ar">متجر هدايا · القاهرة 🎁<br>تغليف · توصيل · طلبات خاصة<br>اطلب من الواتساب 👇</span><span data-l="en">Gift shop · Cairo 🎁<br>Wrapping · Delivery · Custom orders<br>Order on WhatsApp 👇</span></div>
-        </div>
-        <div class="handle" aria-hidden="true"></div>
-        <input type="range" id="ba-range" min="0" max="100" value="50" aria-label="Before and after slider">
+      <p class="kicker rv"><span data-l="ar">فِش غِلّك</span><span data-l="en">Rage room</span></p>
+      <h2 class="h-display h2 rv"><span data-l="ar">البوست ده <span class="lime">عايز قلمين.</span></span><span data-l="en">This post <span class="lime">needs a slap.</span></span></h2>
+      <div class="slap rv" id="slap" data-hp="0">
+        <div class="hp"><span><span data-l="ar">مستوى العشوائية</span><span data-l="en">RANDOM LEVEL</span></span><i><u></u></i><em>100%</em></div>
+        <p class="say" aria-live="polite"></p>
+        <div class="post bad"><svg class="limbs" viewBox="0 0 340 380" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M112 370v74M228 370v74" stroke="#110D1C" stroke-width="13"/><path d="M122 462H66c0-22 18-30 56-30zM218 462h56c0-22-18-30-56-30z" fill="#e00000" stroke="#110D1C" stroke-width="6"/><g class="hip"><path d="M10 210C-52 214-56 292 4 296M330 210C392 214 396 292 336 296" stroke="#110D1C" stroke-width="13"/></g><g class="up"><path d="M10 250C-30 250-42 210-38 168M330 250C370 250 382 210 378 168" stroke="#110D1C" stroke-width="13"/><circle cx="-38" cy="156" r="19" fill="#fff" stroke="#110D1C" stroke-width="6"/><circle cx="378" cy="156" r="19" fill="#fff" stroke="#110D1C" stroke-width="6"/></g></svg><div class="card"><i class="m1"><span data-l="ar">عرررض خااااص!!!</span><span data-l="en">SPECIAL OFFER!!!</span></i><svg class="face" viewBox="0 0 340 380" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g class="f f0"><ellipse cx="122" cy="170" rx="41" ry="45" fill="#fff" stroke="#110D1C" stroke-width="7"/><circle cx="134" cy="184" r="13" fill="#110D1C"/><ellipse cx="218" cy="170" rx="41" ry="45" fill="#fff" stroke="#110D1C" stroke-width="7"/><circle cx="230" cy="184" r="13" fill="#110D1C"/><path d="M81 172a41 45 0 0 1 82 0z" fill="#ff9d00" stroke="#110D1C" stroke-width="7" stroke-linejoin="round"/><path d="M177 172a41 45 0 0 1 82 0z" fill="#ff9d00" stroke="#110D1C" stroke-width="7" stroke-linejoin="round"/><path d="M126 238c30 26 74 20 92-10M214 220l10 8" stroke="#110D1C" stroke-width="8"/></g>
+<g class="f f1"><g transform="translate(206 176) rotate(18) scale(.36)" stroke="#e0002a" fill="#e0002a" stroke-linecap="round" stroke-linejoin="round" stroke-width="40" opacity=".78"><path d="M98 176L58 92M118 166L104 48M146 164L158 46M170 176L206 84M92 214L34 168"/><path d="M98 190h74v58H98z"/></g><ellipse cx="122" cy="170" rx="41" ry="45" fill="#fff" stroke="#110D1C" stroke-width="7"/><circle cx="122" cy="170" r="8" fill="#110D1C"/><ellipse cx="218" cy="170" rx="41" ry="45" fill="#fff" stroke="#110D1C" stroke-width="7"/><circle cx="218" cy="170" r="8" fill="#110D1C"/><path d="M88 112l40-14M252 112l-40-14" stroke="#110D1C" stroke-width="9"/><ellipse cx="170" cy="246" rx="22" ry="27" fill="#110D1C"/><path d="M156 262c8-8 20-8 28 0" stroke="#FF5FA8" stroke-width="8"/></g>
+<g class="f f2"><g transform="translate(206 176) rotate(18) scale(.36)" stroke="#e0002a" fill="#e0002a" stroke-linecap="round" stroke-linejoin="round" stroke-width="40" opacity=".78"><path d="M98 176L58 92M118 166L104 48M146 164L158 46M170 176L206 84M92 214L34 168"/><path d="M98 190h74v58H98z"/></g><ellipse cx="122" cy="170" rx="47" ry="48" fill="#8B53FE" stroke="#110D1C" stroke-width="7"/><path d="M98 160l44 14-44 14" stroke="#110D1C" stroke-width="9"/><ellipse cx="218" cy="170" rx="41" ry="45" fill="#fff" stroke="#110D1C" stroke-width="7"/><circle cx="214" cy="160" r="13" fill="#110D1C"/><path d="M242 112l-42 16M100 112l40 6" stroke="#110D1C" stroke-width="9"/><path d="M122 250c12-16 20 8 32-4s20 10 32-2 18 8 30-4" stroke="#110D1C" stroke-width="8"/><path class="tear" d="M204 214c-12 20-14 34 0 36 14-2 12-16 0-36zM234 212c-12 20-14 34 0 36 14-2 12-16 0-36z" fill="#45C4FF" stroke="#110D1C" stroke-width="5"/><g transform="rotate(-24 262 92)"><rect x="226" y="78" width="74" height="28" rx="13" fill="#ffd9b0" stroke="#110D1C" stroke-width="5"/><path d="M250 78v28M276 78v28" stroke="#110D1C" stroke-width="4"/></g></g></svg><i class="m5"><span data-l="ar">السعر خاص</span><span data-l="en">DM FOR PRICE</span></i><i class="m7"><span data-l="ar">الحق!!</span><span data-l="en">HURRY!!</span></i><i class="m6"><span data-l="ar">لفترة محدودة (من 2019)</span><span data-l="en">limited time (since 2019)</span></i></div></div>
+        <div class="post good"><svg class="limbs" viewBox="0 0 340 380" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M112 370v74M228 370v74" stroke="#110D1C" stroke-width="13"/><path d="M122 462H66c0-22 18-30 56-30zM218 462h56c0-22-18-30-56-30z" fill="#8DFE00" stroke="#110D1C" stroke-width="6"/><path d="M10 220C-52 224-56 302 4 306M330 250C370 250 384 206 378 160" stroke="#110D1C" stroke-width="13"/><path d="M370 142l-12-34M386 142l10-34" stroke="#110D1C" stroke-width="20"/><path d="M370 142l-12-34M386 142l10-34" stroke="#fff" stroke-width="10"/><circle cx="378" cy="152" r="19" fill="#fff" stroke="#110D1C" stroke-width="6"/></svg><div class="card"><svg class="gift" viewBox="0 0 200 190" aria-hidden="true"><g stroke="#110D1C" stroke-width="6" stroke-linejoin="round"><path d="M100 52C70 2 26 14 34 38c5 16 40 16 66 14zM100 52c30-50 74-38 66-14-5 16-40 16-66 14z" fill="#FF5FA8"/><rect x="24" y="84" width="152" height="98" rx="8" fill="#8DFE00"/><rect x="12" y="52" width="176" height="38" rx="8" fill="#fff"/><path d="M84 52h32v130H84z" fill="#FF5FA8"/></g><path d="M74 158c14 14 40 14 54-2" fill="none" stroke="#110D1C" stroke-width="8" stroke-linecap="round"/><g class="shades" fill="#110D1C"><path d="M18 98h164v12h-8v12h-8v12h-8v8h-34v-8h-8v-12h-8v-12H92v12h-8v12h-8v8H42v-8h-8v-12h-8v-12h-8z"/><path d="M42 110h10v8h10v8H52v-8H42zM124 110h10v8h10v8h-10v-8h-10z" fill="#fff"/></g></svg><b><span data-l="ar">الحب عليك.<br><em>واللفّة علينا.</em></span><span data-l="en">You bring the love.<br><em>We wrap it.</em></span></b><small><span data-l="ar">هدايا ملفوفة وجاهزة · القاهرة</span><span data-l="en">Ready-wrapped gifts · Cairo</span></small></div></div>
+        <div class="pow" aria-hidden="true"><svg viewBox="0 0 300 300"><polygon points="150.1,4.0 173.5,54.9 218.0,20.8 215.0,76.7 270.2,67.2 241.7,115.3 294.9,132.5 247.3,161.9 286.5,201.9 230.6,205.7 246.7,259.4 195.5,236.8 184.8,291.8 149.9,248.0 114.9,291.7 104.4,236.7 53.1,259.2 69.3,205.6 13.4,201.7 52.7,161.7 5.1,132.3 58.4,115.2 29.9,67.0 85.1,76.6 82.3,20.7 126.6,54.8" fill="#FFD02E" stroke="#110D1C" stroke-width="8" stroke-linejoin="round"/></svg><b></b></div>
+        <div class="hand"><svg viewBox="0 0 240 330" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g stroke="#110D1C" stroke-width="54"><path d="M98 176L58 92M118 166L104 48M146 164L158 46M170 176L206 84M92 214L34 168"/><path d="M98 190h74v58H98z"/></g><g stroke="#fff" fill="#fff" stroke-width="42"><path d="M98 176L58 92M118 166L104 48M146 164L158 46M170 176L206 84M92 214L34 168"/><path d="M98 190h74v58H98z"/></g><g stroke="#110D1C" stroke-width="5"><path d="M104 196c18 12 44 12 62 0M96 232c22-2 34-12 38-26"/></g></g><rect x="70" y="268" width="130" height="46" rx="12" fill="#8DFE00" stroke="#110D1C" stroke-width="6"/><path d="M92 268v46M178 268v46" stroke="#110D1C" stroke-width="5"/></svg></div>
+        <div class="acts"><button type="button" class="hit"></button><a class="too" href="#audit"><span data-l="ar">صفحتي عايزة قلمين برضه</span><span data-l="en">My page needs one too</span></a></div>
       </div>
-      <p class="note"><span data-l="ar">مثال توضيحي لبايو متجر.</span><span data-l="en">Illustrative example of a shop bio.</span></p>
+      <p class="note"><span data-l="ar">بوست تخيّلي لمتجر هدايا. محدش اتأذى غير الإيموجي.</span><span data-l="en">A made-up gift shop post. Only emojis were harmed.</span></p>
     </div>
   </section>
 
-  <section class="band" id="package">
+  <section class="band c-ink on-dark" id="package">
     <div class="wrap">
       <p class="kicker rv"><span data-l="ar">الباقات الشهرية</span><span data-l="en">Monthly packages</span></p>
-      <h2 class="h-display h2 rv"><span data-l="ar">3 باقات، <span class="lime">وكلها فيها إعلانات وإدارة صفحات.</span></span><span data-l="en">Three packages. <span class="lime">Ads and page management in every one.</span></span></h2>
+      <h2 class="h-display h2 rv"><span data-l="ar">3 باقات، <span class="lime">وهنا بس مفيش هزار.</span></span><span data-l="en">Three packages. <span class="lime">No jokes <br class="m">in this part.</span></span></h2>
+      <p class="lead rv"><span data-l="ar">كلها فيها إعلانات وإدارة صفحات. الهزار هيرجع بعد الأسعار على طول.</span><span data-l="en">Ads and page management in every one. The jokes come back right after the prices.</span></p>
       <div class="plans stagger">
         <article class="plan rv tilt">
           <p class="plan-name"><span data-l="ar">البداية</span><span data-l="en">Starter</span></p>
@@ -547,7 +811,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
             <li><span class="mark ok">✓</span><span><span data-l="ar"><b>حملة إعلانية</b> واحدة في الشهر</span><span data-l="en"><b>1 ad campaign</b> a month</span></span></li>
             <li><span class="mark ok">✓</span><span><span data-l="ar">تقرير شهري</span><span data-l="en">Monthly report</span></span></li>
           </ul>
-          <a class="btn btn-ghost plan-cta" href="https://wa.me/201041972524?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9" target="_blank" rel="noopener"><span data-l="ar">اطلب الباقة</span><span data-l="en">Get this package</span></a>
+          <a class="btn btn-ghost plan-cta" href="https://wa.me/201041972524?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9" target="_blank" rel="noopener"><span data-l="ar">يلا، عايزها</span><span data-l="en">I want this one</span></a>
         </article>
         <article class="plan hot rv tilt">
           <p class="plan-name"><span data-l="ar">النمو</span><span data-l="en">Growth</span></p>
@@ -559,7 +823,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
             <li><span class="mark ok">✓</span><span><span data-l="ar"><b>لحد 3 حملات</b> إعلانية مع اختبار A/B</span><span data-l="en"><b>Up to 3 campaigns</b> with A/B tests</span></span></li>
             <li><span class="mark ok">✓</span><span><span data-l="ar">تقرير كل أسبوعين</span><span data-l="en">Report every two weeks</span></span></li>
           </ul>
-          <a class="btn btn-lime plan-cta" href="https://wa.me/201041972524?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%86%D9%85%D9%88" target="_blank" rel="noopener"><span data-l="ar">اطلب الباقة</span><span data-l="en">Get this package</span></a>
+          <a class="btn btn-lime plan-cta" href="https://wa.me/201041972524?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%86%D9%85%D9%88" target="_blank" rel="noopener"><span data-l="ar">يلا، عايزها</span><span data-l="en">I want this one</span></a>
         </article>
         <article class="plan rv tilt">
           <p class="plan-name"><span data-l="ar">الكاملة</span><span data-l="en">Full</span></p>
@@ -571,7 +835,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
             <li><span class="mark ok">✓</span><span><span data-l="ar"><b>لحد 5 حملات</b> مع ريتارجيت وبيكسل</span><span data-l="en"><b>Up to 5 campaigns</b> with retargeting and pixel</span></span></li>
             <li><span class="mark ok">✓</span><span><span data-l="ar">تقرير أسبوعي ومكالمة شهرية</span><span data-l="en">Weekly report and a monthly call</span></span></li>
           </ul>
-          <a class="btn btn-ghost plan-cta" href="https://wa.me/201041972524?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener"><span data-l="ar">اطلب الباقة</span><span data-l="en">Get this package</span></a>
+          <a class="btn btn-ghost plan-cta" href="https://wa.me/201041972524?text=%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener"><span data-l="ar">يلا، عايزها</span><span data-l="en">I want this one</span></a>
         </article>
       </div>
       <div class="plans-foot rv">
@@ -593,43 +857,45 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     </div>
   </section>
 
-  <section>
+  <section class="c-purple on-dark dots">
     <div class="wrap">
       <p class="kicker rv"><span data-l="ar">إزاي بنشتغل</span><span data-l="en">How we work</span></p>
-      <h2 class="h-display h2 rv"><span data-l="ar">أربع خطوات، <span class="lime">من غير لف ودوران.</span></span><span data-l="en">Four steps. <span class="lime">No guesswork.</span></span></h2>
+      <h2 class="h-display h2 rv"><span data-l="ar">أربع خطوات، <span class="lime">ومفيش خطوة «هنشوف».</span></span><span data-l="en">Four steps. <span class="lime">Zero “we'll see”.</span></span></h2>
       <ol class="steps stagger">
-        <li class="rv tilt"><h3><span data-l="ar">تحليل مجاني</span><span data-l="en">Free audit</span></h3><p><span data-l="ar">نبص على صفحتك ونبعتلك 3 تعديلات واضحة خلال 48 ساعة.</span><span data-l="en">We study your page and send 3 clear fixes within 48 hours.</span></p></li>
-        <li class="rv tilt"><h3><span data-l="ar">خطة الشهر</span><span data-l="en">Monthly plan</span></h3><p><span data-l="ar">أفكار البوستات والريلز ومواعيد النشر، وتوافق عليها قبل التنفيذ.</span><span data-l="en">Post and Reel ideas plus a schedule, approved by you first.</span></p></li>
-        <li class="rv tilt"><h3><span data-l="ar">التنفيذ</span><span data-l="en">Production</span></h3><p><span data-l="ar">تصميم ومونتاج ونشر في المواعيد، مع جولة تعديل لكل بوست.</span><span data-l="en">Design, editing and publishing on time, with one revision round per post.</span></p></li>
-        <li class="rv tilt"><h3><span data-l="ar">تقرير الشهر</span><span data-l="en">Monthly report</span></h3><p><span data-l="ar">إيه اللي اشتغل، وإيه اللي هنغيّره الشهر الجاي.</span><span data-l="en">What worked, and what we change next month.</span></p></li>
+        <li class="rv tilt"><h3><span data-l="ar">تحليل مجاني</span><span data-l="en">Free audit</span></h3><p><span data-l="ar">نبص على صفحتك بصراحة ومن غير تجريح، ونبعتلك 3 تعديلات واضحة خلال 48 ساعة.</span><span data-l="en">We judge your page, politely, and send 3 clear fixes within 48 hours.</span></p></li>
+        <li class="rv tilt"><h3><span data-l="ar">خطة الشهر</span><span data-l="en">Monthly plan</span></h3><p><span data-l="ar">أفكار البوستات والريلز ومواعيد النشر. إنت توافق الأول، وبعدها نتحرك.</span><span data-l="en">Post and Reel ideas plus a schedule. You say yes first, then we move.</span></p></li>
+        <li class="rv tilt"><h3><span data-l="ar">التنفيذ</span><span data-l="en">Production</span></h3><p><span data-l="ar">تصميم ومونتاج ونشر في المواعيد، وجولة تعديل لكل بوست. آه، حتى «كبّر اللوجو».</span><span data-l="en">Design, editing and publishing on time, with one revision round per post. Yes, even “make the logo bigger”.</span></p></li>
+        <li class="rv tilt"><h3><span data-l="ar">تقرير الشهر</span><span data-l="en">Monthly report</span></h3><p><span data-l="ar">إيه اللي كسّر الدنيا، وإيه اللي هنغيّره الشهر الجاي. بالأرقام، مش بالإحساس.</span><span data-l="en">What slayed, what flopped, and what we change next month. Numbers, not vibes.</span></p></li>
       </ol>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band c-white on-light">
+    <div class="deco" style="top:84px;inset-inline-end:max(16px,calc(50% - 510px));--rot:-12deg" aria-hidden="true"><svg width="151" height="151" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="49" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><circle cx="56" cy="56" r="49" fill="#FFD02E" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><g stroke="#110D1C" stroke-width="7" stroke-linecap="round" fill="none"><path d="M32 36l12 12M44 36L32 48M68 36l12 12M80 36L68 48M30 68c10 18 42 18 52 0"/></g><path d="M52 81h18v10a9 9 0 0 1-18 0z" fill="#FF5FA8" stroke="#110D1C" stroke-width="4"/></svg></div>
     <div class="wrap">
       <p class="kicker rv"><span data-l="ar">الخدمات</span><span data-l="en">Services</span></p>
-      <h2 class="h-display h2 rv"><span data-l="ar">ولما تكبر، <span class="lime">إحنا موجودين.</span></span><span data-l="en">And when you grow, <span class="lime">we grow with you.</span></span></h2>
+      <h2 class="h-display h2 rv"><span data-l="ar">ولما تكبر، <span class="lime">متنساش أصحابك.</span></span><span data-l="en">And when you blow up, <span class="lime">remember us.</span></span></h2>
       <div class="svc stagger">
-        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div><h3><span data-l="ar">إدارة السوشيال</span><span data-l="en">Social media management</span></h3><p><span data-l="ar">خطة ونشر ومتابعة.</span><span data-l="en">Planning, publishing, follow-up.</span></p></div>
-        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="M17 10l5-3v10l-5-3"/></svg></div><h3><span data-l="ar">محتوى وريلز</span><span data-l="en">Content &amp; Reels</span></h3><p><span data-l="ar">بوستات وكاروسيل وفيديو قصير.</span><span data-l="en">Posts, carousels and short video.</span></p></div>
-        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3><span data-l="ar">إعلانات ممولة</span><span data-l="en">Paid ads</span></h3><p><span data-l="ar">حملات Meta بتتقاس بالنتيجة.</span><span data-l="en">Meta campaigns measured by results.</span></p></div>
-        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 .6-5.3 4.6L18.4 21 12 17.3 5.6 21l1.7-6.8L2 9.6 9 9z"/></svg></div><h3><span data-l="ar">هوية بصرية</span><span data-l="en">Branding</span></h3><p><span data-l="ar">لوجو وألوان وقوالب.</span><span data-l="en">Logo, colors and templates.</span></p></div>
-        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3><span data-l="ar">استراتيجية تسويق</span><span data-l="en">Marketing strategy</span></h3><p><span data-l="ar">خطة مبنية على تحليل سوقك.</span><span data-l="en">A plan built on your market.</span></p></div>
-        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20"/><path d="M6 6.5h.01M9 6.5h.01"/></svg></div><h3><span data-l="ar">صفحات ومواقع</span><span data-l="en">Websites</span></h3><p><span data-l="ar">صفحات بسيطة تحوّل الزيارة لطلب.</span><span data-l="en">Simple pages that turn visits into orders.</span></p></div>
+        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div><h3><span data-l="ar">إدارة السوشيال</span><span data-l="en">Social media management</span></h3><p><span data-l="ar">خطة ونشر ومتابعة، وموبايلك يرتاح شوية.</span><span data-l="en">Planning, publishing, follow-up. Your phone gets a break.</span></p></div>
+        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="M17 10l5-3v10l-5-3"/></svg></div><h3><span data-l="ar">محتوى وريلز</span><span data-l="en">Content &amp; Reels</span></h3><p><span data-l="ar">بوستات وكاروسيل وفيديو قصير، معمولين عشان يوقّفوا السكرول.</span><span data-l="en">Posts, carousels and short video, made to stop the scroll.</span></p></div>
+        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3><span data-l="ar">إعلانات ممولة</span><span data-l="en">Paid ads</span></h3><p><span data-l="ar">حملات Meta بتتقاس بالنتيجة، مش بـ «دوس Boost وخلاص».</span><span data-l="en">Meta campaigns measured by results, not “just hit Boost”.</span></p></div>
+        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 .6-5.3 4.6L18.4 21 12 17.3 5.6 21l1.7-6.8L2 9.6 9 9z"/></svg></div><h3><span data-l="ar">هوية بصرية</span><span data-l="en">Branding</span></h3><p><span data-l="ar">لوجو وألوان وقوالب. وابن عمك اللي «بيعرف فوتوشوب» يرتاح.</span><span data-l="en">Logo, colors and templates. Your cousin who “knows Photoshop” can rest.</span></p></div>
+        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3><span data-l="ar">استراتيجية تسويق</span><span data-l="en">Marketing strategy</span></h3><p><span data-l="ar">خطة مبنية على تحليل سوقك، مش على «أنا حاسس إن».</span><span data-l="en">A plan built on your market, not on “I have a feeling”.</span></p></div>
+        <div class="card rv tilt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20"/><path d="M6 6.5h.01M9 6.5h.01"/></svg></div><h3><span data-l="ar">صفحات ومواقع</span><span data-l="en">Websites</span></h3><p><span data-l="ar">صفحات بسيطة، معمولة عشان «بتفرج بس» تبقى طلب.</span><span data-l="en">Simple pages, built to turn “just looking” into an order.</span></p></div>
       </div>
     </div>
   </section>
 
-  <section id="work">
+  <div class="taxi" aria-hidden="true"></div>
+  <section id="work" class="c-ink on-dark">
     <div class="wrap">
       <p class="kicker rv"><span data-l="ar">شغلنا</span><span data-l="en">Our work</span></p>
-      <h2 class="h-display h2 rv"><span data-l="ar">من شغل الفريق</span><span data-l="en">Selected work</span></h2>
-      <p class="lead rv"><span data-l="ar">شغل حقيقي عملناه لأكتر من 25 براند في 8 قطاعات. اختار مجالك.</span><span data-l="en">Real work for 25+ brands across 8 industries. Pick yours.</span></p>
+      <h2 class="h-display h2 rv"><span data-l="ar">الكلام سهل. <span class="lime">أهو الشغل.</span></span><span data-l="en">Talk is cheap. <span class="lime">Here’s the work.</span></span></h2>
+      <p class="lead rv"><span data-l="ar">شغل حقيقي عملناه لأكتر من 25 براند في 8 قطاعات. اختار مجالك واتفرج، مفيش دخولية.</span><span data-l="en">Real work for 25+ brands across 8 industries. Pick yours, looking is free.</span></p>
       <div class="tabs rv" role="group" aria-label="Industry"><button type="button" data-sec="clinics" aria-pressed="true"><span data-l="ar">عيادات</span><span data-l="en">Clinics</span></button><button type="button" data-sec="food" aria-pressed="false"><span data-l="ar">مطاعم وكافيهات</span><span data-l="en">Food</span></button><button type="button" data-sec="realestate" aria-pressed="false"><span data-l="ar">عقارات</span><span data-l="en">Real estate</span></button><button type="button" data-sec="fashion" aria-pressed="false"><span data-l="ar">عطور وأزياء</span><span data-l="en">Fashion</span></button><button type="button" data-sec="sports" aria-pressed="false"><span data-l="ar">رياضة</span><span data-l="en">Sports</span></button><button type="button" data-sec="interiors" aria-pressed="false"><span data-l="ar">أثاث وديكور</span><span data-l="en">Interiors</span></button><button type="button" data-sec="products" aria-pressed="false"><span data-l="ar">منتجات</span><span data-l="en">Products</span></button><button type="button" data-sec="companies" aria-pressed="false"><span data-l="ar">شركات</span><span data-l="en">Companies</span></button><button type="button" data-sec="branding" aria-pressed="false"><span data-l="ar">هوية بصرية</span><span data-l="en">Branding</span></button></div>
       <p class="brands-line" id="brands-line"></p>
       <div class="works" id="works"></div>
-      <button type="button" class="btn btn-ghost more-btn" id="more-btn" hidden><span data-l="ar">اعرض كل الشغل</span><span data-l="en">Show all</span></button>
+      <button type="button" class="btn btn-ghost more-btn" id="more-btn" hidden><span data-l="ar">وروني كله</span><span data-l="en">Show me everything</span></button>
       <div class="work-cta rv">
         <a class="btn btn-lime" id="sec-pdf" href="portfolio/random-clinics.pdf" target="_blank" rel="noopener"><span data-l="ar">حمّل نماذج المجال ده (PDF)</span><span data-l="en">Download these samples (PDF)</span></a>
         <a class="btn btn-ghost" id="behance-link" href="https://www.behance.net/abdullrrashwan" target="_blank" rel="noopener">Behance</a>
@@ -641,11 +907,12 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     </div>
   </section>
 
-  <section class="band" id="strategy">
+  <section class="band c-lilac on-light" id="strategy">
+    <div class="deco" style="top:96px;inset-inline-end:max(16px,calc(50% - 520px));--rot:10deg" aria-hidden="true"><svg width="224" height="154" viewBox="0 0 140 96" aria-hidden="true"><path d="M6 48C32 10 108 10 134 48C108 86 32 86 6 48z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M6 48C32 10 108 10 134 48C108 86 32 86 6 48z" fill="#fff" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><circle cx="70" cy="48" r="27" fill="#45C4FF" stroke="#110D1C" stroke-width="4"/><circle cx="70" cy="48" r="12" fill="#110D1C"/><circle cx="78" cy="39" r="6" fill="#fff"/></svg></div>
     <div class="wrap">
       <p class="kicker rv"><span data-l="ar">استراتيجي وتخطيط</span><span data-l="en">Strategy &amp; planning</span></p>
-      <h2 class="h-display h2 rv"><span data-l="ar">الشغل اللي <span class="lime">قبل التصميم</span></span><span data-l="en">The work <span class="lime">before the design</span></span></h2>
-      <p class="lead rv"><span data-l="ar">استراتيجيات وتقارير وخطط محتوى من شغل الفريق. دوس على أي مشروع وشوفه كامل.</span><span data-l="en">Strategies, reports and content plans by the team. Open any project to see all of it.</span></p>
+      <h2 class="h-display h2 rv"><span data-l="ar">الشغل اللي <span class="lime">قبل «نزّل بوست»</span></span><span data-l="en">The work <span class="lime">before “just post it”</span></span></h2>
+      <p class="lead rv"><span data-l="ar">هنا بنفكر قبل ما نصمم. آه، فيه ناس بتعمل كده. دوس على أي مشروع وشوفه كامل.</span><span data-l="en">This is where we think before we design. Yes, some people do that. Open any project to see all of it.</span></p>
       <div class="sgroup rv">
         <h3><span data-l="ar">استراتيجيات تسويق</span><span data-l="en">Marketing strategies</span> <i>4</i></h3>
         <div class="sgrid">
@@ -688,13 +955,13 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     </div>
   </section>
 
-  <section class="band audit-sec" id="audit">
+  <section class="band audit-sec c-lime on-light dots" id="audit">
     <div class="blob b1"></div><div class="blob b2"></div>
     <div class="wrap audit">
       <div class="rv">
         <p class="kicker"><span data-l="ar">تحليل مجاني</span><span data-l="en">Free audit</span></p>
-        <h2 class="h-display h2"><span data-l="ar">3 تعديلات. 48 ساعة. <span class="glow-text">ببلاش.</span></span><span data-l="en">3 fixes. 48 hours. <span class="glow-text">Free.</span></span></h2>
-        <p class="lead"><span data-l="ar">اكتب اسمك وحساب صفحتك، ونجهز لك رسالة واتساب جاهزة تبعتها لنا بضغطة.</span><span data-l="en">Add your name and page, and we'll prepare a WhatsApp message you can send us in one tap.</span></p>
+        <h2 class="h-display h2"><span data-l="ar">3 تعديلات. 48 ساعة. <span class="glow-text">ببلاش.</span></span><span data-l="en">3 fixes. 48 hours. <span class="glow-text">Free.</span></span></h2>
+        <p class="lead"><span data-l="ar">اكتب اسمك وحساب صفحتك، ونجهز لك رسالة واتساب تبعتها لنا بضغطة. وعد: مش هنكسر بخاطر الصفحة.</span><span data-l="en">Add your name and page, and we'll prepare a WhatsApp message you can send in one tap. We promise to be nice. Mostly.</span></p>
       </div>
       <form id="audit-form" class="rv" novalidate>
         <label for="f-name"><span data-l="ar">الاسم</span><span data-l="en">Name</span><input id="f-name" name="name" autocomplete="name" required></label>
@@ -708,28 +975,30 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     </div>
   </section>
 
-  <section class="faq-sec" id="faq">
+  <section class="faq-sec c-white on-light" id="faq">
+    <div class="deco" style="top:110px;inset-inline-end:max(16px,calc(50% - 530px));--rot:-10deg" aria-hidden="true"><svg width="201" height="201" viewBox="0 0 134 134" aria-hidden="true"><polygon points="131.0,67.0 115.3,79.9 122.4,99.0 102.4,102.4 99.0,122.4 79.9,115.3 67.0,131.0 54.1,115.3 35.0,122.4 31.6,102.4 11.6,99.0 18.7,79.9 3.0,67.0 18.7,54.1 11.6,35.0 31.6,31.6 35.0,11.6 54.1,18.7 67.0,3.0 79.9,18.7 99.0,11.6 102.4,31.6 122.4,35.0 115.3,54.1" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><polygon points="131.0,67.0 115.3,79.9 122.4,99.0 102.4,102.4 99.0,122.4 79.9,115.3 67.0,131.0 54.1,115.3 35.0,122.4 31.6,102.4 11.6,99.0 18.7,79.9 3.0,67.0 18.7,54.1 11.6,35.0 31.6,31.6 35.0,11.6 54.1,18.7 67.0,3.0 79.9,18.7 99.0,11.6 102.4,31.6 122.4,35.0 115.3,54.1" fill="#8DFE00" stroke="#110D1C" stroke-width="4" stroke-linejoin="round"/><text class="d" x="67" y="80" font-size="38" fill="#110D1C"  data-l="ar">بكام؟</text><text class="d" x="67" y="78" font-size="20" fill="#110D1C"  data-l="en">PRICE?</text></svg></div>
     <div class="wrap">
-      <p class="kicker rv"><span data-l="ar">أسئلة شائعة</span><span data-l="en">FAQ</span></p>
-      <h2 class="h-display h2 rv"><span data-l="ar">قبل ما <span class="lime">تسأل</span></span><span data-l="en">Before you <span class="lime">ask</span></span></h2>
+      <p class="kicker rv"><span data-l="ar">اسأل براحتك</span><span data-l="en">Ask away</span></p>
+      <h2 class="h-display h2 rv"><span data-l="ar">أسئلة <span class="lime">كله بيسألها</span></span><span data-l="en">Everybody <span class="lime">asks these</span></span></h2>
       <div class="faq">
-        <details class="faq-item rv" open><summary><span data-l="ar">فيه عقد طويل؟</span><span data-l="en">Is there a long contract?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لأ. الاشتراك شهري، وتقدر توقف في أي وقت برسالة قبل بداية الشهر الجاي بـ 14 يوم.</span><span data-l="en">No. It’s monthly, and you can stop any time with a message 14 days before the next month starts.</span></p></details>
-        <details class="faq-item rv"><summary><span data-l="ar">ميزانية الإعلانات جوه سعر الباقة؟</span><span data-l="en">Is the ad budget included in the package?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لأ. ميزانية الإعلانات بتدفعها لميتا مباشرة من حسابك، وإنت اللي بتحدد قيمتها. إحنا بنعمل الحملات وبنديرها ونقيس نتيجتها.</span><span data-l="en">No. You pay the ad budget to Meta directly from your own account, and you decide how much. We build, run and measure the campaigns.</span></p></details>
-        <details class="faq-item rv"><summary><span data-l="ar">بتضمنوا مبيعات أو عدد متابعين؟</span><span data-l="en">Do you guarantee sales or followers?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لأ، ومحدش يقدر يضمن ده بصراحة. اللي بنلتزم بيه: الشغل المتفق عليه في مواعيده، وتقرير بالأرقام فيه عدد الرسايل والطلبات وتكلفة كل واحدة.</span><span data-l="en">No, and honestly nobody can. What we commit to: the agreed work on time, and a report with real numbers: messages, orders and the cost of each.</span></p></details>
-        <details class="faq-item rv"><summary><span data-l="ar">بنبدأ إزاي؟</span><span data-l="en">How do we start?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">تبعت حساب صفحتك ويوصلك تحليل مجاني فيه 3 تعديلات خلال 48 ساعة. لو عجبك، تختار الباقة وتدفع الشهر، وخطة الشهر توصلك خلال 3 أيام وتوافق عليها قبل أي تنفيذ.</span><span data-l="en">Send your page and get a free audit with 3 fixes within 48 hours. If you like it, pick a package and pay the month. The monthly plan reaches you within 3 days, and you approve it before anything goes live.</span></p></details>
-        <details class="faq-item rv"><summary><span data-l="ar">الدفع إزاي؟</span><span data-l="en">How does payment work?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">الدفع مقدم قبل بداية كل شهر. ولو الدفعة اتأخرت أكتر من 5 أيام، الشغل بيقف لحد ما توصل.</span><span data-l="en">You pay before each month starts. If a payment is more than 5 days late, work pauses until it arrives.</span></p></details>
-        <details class="faq-item rv"><summary><span data-l="ar">مين بيعمل التصوير؟</span><span data-l="en">Who handles photos and videos?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لو عندك صور وفيديوهات، بنشتغل بيها. ولو محتاج تصوير في المكان: نص يوم من 4,000 جنيه، ويوم كامل من 7,000 جنيه، والسفر برا القاهرة والجيزة بيتحسب لوحده.</span><span data-l="en">If you have photos and videos, we work with them. For an on-site shoot: half day from EGP 4,000, full day from EGP 7,000. Travel outside Cairo and Giza is extra.</span></p></details>
-        <details class="faq-item rv"><summary><span data-l="ar">التعديلات عاملة إزاي؟</span><span data-l="en">How do revisions work?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">كل تصميم ليه جولة تعديل. وبنحتاج ردك خلال 48 ساعة عشان النشر يفضل في ميعاده.</span><span data-l="en">Every design gets one revision round. We need your reply within 48 hours so posts stay on schedule.</span></p></details>
-        <details class="faq-item rv"><summary><span data-l="ar">التصميمات بتبقى ملك مين؟</span><span data-l="en">Who owns the designs?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">ملكك بعد دفع الشهر بتاعها. وصلاحيات صفحتك بتتلغي أول ما الشغل يخلص.</span><span data-l="en">You do, once that month is paid. Our access to your page is removed when we stop working together.</span></p></details>
-        <details class="faq-item rv"><summary><span data-l="ar">بتشتغلوا مع حد برا القاهرة؟</span><span data-l="en">Do you work outside Cairo?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">أيوه. إدارة الصفحات والإعلانات أونلاين لأي مكان في مصر، والتصوير بس هو اللي عليه مصاريف سفر.</span><span data-l="en">Yes. Page management and ads run online anywhere in Egypt; only shoots carry travel costs.</span></p></details>
-        <details class="faq-item rv"><summary><span data-l="ar">بتردوا إمتى؟</span><span data-l="en">When do you reply?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">من الأحد للخميس، من 10 الصبح لـ 6 المسا.</span><span data-l="en">Sunday to Thursday, 10 am to 6 pm.</span></p></details>
+        <details class="faq-item rv" open><summary><span data-l="ar">فيه عقد طويل؟</span><span data-l="en">Is there a long contract?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لأ، ده اشتراك مش جواز. شهري، وتقدر توقف في أي وقت برسالة قبل بداية الشهر الجاي بـ 14 يوم.</span><span data-l="en">No, it’s a subscription, not a marriage. It’s monthly, and you can stop any time with a message 14 days before the next month starts.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">ميزانية الإعلانات جوه سعر الباقة؟</span><span data-l="en">Is the ad budget included in the package?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لأ. ميزانية الإعلانات بتدفعها لميتا مباشرة من حسابك، وإنت اللي بتحدد قيمتها. إحنا بنعمل الحملات وبنديرها ونقيس نتيجتها، وفلوس الإعلانات مبتعديش علينا أصلًا.</span><span data-l="en">No. You pay the ad budget to Meta directly from your own account, and you decide how much. We build, run and measure the campaigns, and that money never passes through us.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">بتضمنوا مبيعات أو عدد متابعين؟</span><span data-l="en">Do you guarantee sales or followers?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لأ، واللي يقولك «أضمنلك» اجري منه. اللي بنلتزم بيه: الشغل المتفق عليه في مواعيده، وتقرير بالأرقام فيه عدد الرسايل والطلبات وتكلفة كل واحدة.</span><span data-l="en">No, and if someone says “guaranteed”, run. What we commit to: the agreed work on time, and a report with real numbers: messages, orders and the cost of each.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">بنبدأ إزاي؟</span><span data-l="en">How do we start?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">تبعت حساب صفحتك وتشرب حاجة، ويوصلك تحليل مجاني فيه 3 تعديلات خلال 48 ساعة. لو عجبك، تختار الباقة وتدفع الشهر، وخطة الشهر توصلك خلال 3 أيام وتوافق عليها قبل أي تنفيذ.</span><span data-l="en">Send your page, grab a coffee, and get a free audit with 3 fixes within 48 hours. If you like it, pick a package and pay the month. The monthly plan reaches you within 3 days, and you approve it before anything goes live.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">الدفع إزاي؟</span><span data-l="en">How does payment work?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">الدفع مقدم قبل بداية كل شهر. ولو الدفعة اتأخرت أكتر من 5 أيام، الشغل بياخد بريك لحد ما توصل.</span><span data-l="en">You pay before each month starts. If a payment is more than 5 days late, work takes a break until it arrives.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">مين بيعمل التصوير؟</span><span data-l="en">Who handles photos and videos?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">لو عندك صور وفيديوهات، حلو، بنشتغل بيها. بس متكونش مهزوزة. ولو محتاج تصوير في المكان: نص يوم من 4,000 جنيه، ويوم كامل من 7,000 جنيه، والسفر برا القاهرة والجيزة بيتحسب لوحده.</span><span data-l="en">If you have photos and videos, great, we work with them. Just not the blurry ones. For an on-site shoot: half day from EGP 4,000, full day from EGP 7,000. Travel outside Cairo and Giza is extra.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">التعديلات عاملة إزاي؟</span><span data-l="en">How do revisions work?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">كل تصميم ليه جولة تعديل، فاجمع ملاحظاتك كلها مرة واحدة زي الأبطال. وبنحتاج ردك خلال 48 ساعة عشان النشر يفضل في ميعاده.</span><span data-l="en">Every design gets one revision round, so send all your notes at once like a champ. We need your reply within 48 hours so posts stay on schedule.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">التصميمات بتبقى ملك مين؟</span><span data-l="en">Who owns the designs?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">ملكك إنت، بعد دفع الشهر بتاعها. وصلاحيات صفحتك بتتلغي أول ما الشغل يخلص، من غير دراما.</span><span data-l="en">You do, once that month is paid. Our access to your page is removed when we stop working together. No drama.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">بتشتغلوا مع حد برا القاهرة؟</span><span data-l="en">Do you work outside Cairo?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">أيوه، الإنترنت وصل كل حتة. إدارة الصفحات والإعلانات أونلاين لأي مكان في مصر، والتصوير بس هو اللي عليه مصاريف سفر.</span><span data-l="en">Yes, the internet goes everywhere. Page management and ads run online anywhere in Egypt; only shoots carry travel costs.</span></p></details>
+        <details class="faq-item rv"><summary><span data-l="ar">بتردوا إمتى؟</span><span data-l="en">When do you reply?</span><span class="pm" aria-hidden="true"></span></summary><p><span data-l="ar">من الأحد للخميس، من 10 الصبح لـ 6 المسا. بعد كده بنحاول يبقى عندنا حياة.</span><span data-l="en">Sunday to Thursday, 10 am to 6 pm. After that we try to have a life.</span></p></details>
       </div>
-      <p class="faq-more rv"><span data-l="ar">لسه عندك سؤال؟</span><span data-l="en">Still have a question?</span> <a href="https://wa.me/201041972524" target="_blank" rel="noopener"><span data-l="ar">كلمنا على واتساب ↗</span><span data-l="en">Message us on WhatsApp ↗</span></a></p>
+      <p class="faq-more rv"><span data-l="ar">لسه فيه حاجة محيّراك؟</span><span data-l="en">Still confused?</span> <a href="https://wa.me/201041972524" target="_blank" rel="noopener"><span data-l="ar">كلمنا على واتساب ↗</span><span data-l="en">Message us on WhatsApp ↗</span></a></p>
     </div>
   </section>
 </main>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Work preview"><button type="button" class="lb-x" id="lb-x" aria-label="Close">✕</button><button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button><img id="lb-img" alt=""><button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button><p class="lb-cap" id="lb-cap"></p></div>
 
+<div class="taxi" aria-hidden="true"></div>
 <footer>
   <div class="wrap">
     <p class="big-slogan rv">Stop Random.<br><span class="glow-text">Start Growth.</span></p>
@@ -741,7 +1010,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
         <button class="btn btn-ghost btn-sm" type="button" data-copy="mail"><span data-l="ar">نسخ الإيميل</span><span data-l="en">Copy email</span></button>
         <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/random_agency_/" target="_blank" rel="noopener">Instagram ↗</a>
       </div>
-      <span class="muted-sm">© Random Growth Agency</span>
+      <span class="muted-sm">© Random Growth Agency · <span data-l="ar">اتعمل بقهوة كتير وصفر «بوست وخلاص»</span><span data-l="en">Made with too much coffee and zero “just post it”</span></span>
     </div>
   </div>
 </footer>
@@ -792,7 +1061,7 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
 
   // marquee tapes
   const WORDS_A = ['Social Media', 'Reels', 'Content', 'Branding', 'Paid Ads', 'Strategy', 'Websites'];
-  const WORDS_B = ['Stop Random', 'Start Growth', 'Made in Egypt'];
+  const WORDS_B = ['Stop Random', 'Start Growth', 'No More Just A Post', 'Numbers Not Vibes', 'Made in Egypt'];
   function fillTrack(id, words) {
     const t = document.getElementById(id);
     for (let r = 0; r < 4; r++) words.forEach(w => { const s = document.createElement('span'); s.textContent = w; t.appendChild(s); const i = document.createElement('i'); i.textContent = '✦'; t.appendChild(i); });
@@ -815,32 +1084,12 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     })(t0);
   }
 
-  // before/after demo sweep when it first appears
-  const ba = document.getElementById('ba');
-  const range = document.getElementById('ba-range');
-  let touched = false;
-  range.addEventListener('input', () => { touched = true; ba.style.setProperty('--cut', range.value + '%'); });
-  function demoSweep() {
-    if (calm || touched) return;
-    const keys = [50, 22, 78, 50];
-    const t0 = performance.now(), seg = 700;
-    (function tick(t) {
-      if (touched) return;
-      const k = Math.min(keys.length - 1.0001, (t - t0) / seg);
-      const i = Math.floor(k), f = k - i, e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
-      const v = keys[i] + (keys[i + 1] - keys[i]) * e;
-      ba.style.setProperty('--cut', v + '%'); range.value = v;
-      if ((t - t0) / seg < keys.length - 1) requestAnimationFrame(tick);
-    })(t0);
-  }
-
   // scroll reveal
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
     const el = en.target;
     el.classList.add('in');
     el.querySelectorAll('[data-count]').forEach(countUp);
-    if (el === ba) setTimeout(demoSweep, 500);
     io.unobserve(el);
   }), { threshold: .15, rootMargin: '0px 0px -6% 0px' }) : null;
   document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
@@ -927,20 +1176,112 @@ footer .wrap > .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: ce
     const ig = document.getElementById('f-ig').value.trim();
     const ar = root.getAttribute('data-lang') === 'ar';
     const msgEl = document.getElementById('out-msg');
-    if (!name || !ig) { msgEl.textContent = ar ? 'اكتب الاسم وحساب الإنستجرام الأول.' : 'Please add your name and Instagram account first.'; document.getElementById('out').classList.add('show'); document.getElementById('out-link').hidden = true; return; }
+    if (!name || !ig) { msgEl.textContent = ar ? 'استنى بس، اكتب الاسم وحساب الإنستجرام الأول.' : 'Hold on, we need your name and Instagram account first.'; document.getElementById('out').classList.add('show'); document.getElementById('out-link').hidden = true; return; }
     const text = ar ? `السلام عليكم، أنا ${name}. حابب تحليل مجاني لصفحتي ${ig} 🙌` : `Hi, I'm ${name}. I'd like a free audit of my page ${ig} 🙌`;
     document.getElementById('out-link').href = 'https://wa.me/201041972524?text=' + encodeURIComponent(text);
     document.getElementById('out-link').hidden = false;
-    msgEl.textContent = (ar ? 'رسالتك جاهزة: ' : 'Your message is ready: ') + text;
+    msgEl.textContent = (ar ? 'تمام يا نجم، رسالتك جاهزة: ' : 'Nice. Your message is ready: ') + text;
     document.getElementById('out').classList.add('show');
   });
 
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
     const el = document.getElementById(b.dataset.copy);
-    const done = () => { const t = b.innerHTML; b.textContent = root.getAttribute('data-lang') === 'ar' ? 'اتنسخ ✓' : 'Copied ✓'; setTimeout(() => { b.innerHTML = t; }, 1500); };
+    const done = () => { const t = b.innerHTML; b.textContent = root.getAttribute('data-lang') === 'ar' ? 'في جيبك ✓' : 'Got it ✓'; setTimeout(() => { b.innerHTML = t; }, 1500); };
     const select = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent.trim()).then(done, select); else select();
   }));
+})();
+</script>
+<script>
+(function () {
+  const stage = document.querySelector('.stage'), tiles = [...stage.querySelectorAll('.tiles i')], stks = [...stage.querySelectorAll('.stk')], fix = document.getElementById('fix');
+  // messy positions: x is a share of half the stage width, y a share of its height
+  const M = [[-.86,.1,-14],[.78,.05,11],[-.95,.37,8],[.86,.35,-9],[-.76,.62,-7],[.8,.6,13],[-.33,.8,10],[.4,.79,-12],[.12,.4,6]];
+  const pos = M.map(m => m.slice()); let tidy = false;
+  function place() {
+    const s = stage.getBoundingClientRect(), small = innerWidth < 640, half = Math.min(s.width / 2, 300) - (small ? 44 : 20);
+    stks.forEach((k, i) => {
+      k.style.setProperty('--n', i);
+      if (tidy) {
+        const f = stage.querySelector('.phone'); let e = tiles[i], x = e.offsetWidth / 2, y = e.offsetHeight / 2;
+        while (e && e !== stage) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+        k.style.setProperty('--x', (x - s.width / 2) + 'px'); k.style.setProperty('--y', y + 'px'); k.style.setProperty('--rot', '0deg');
+        k.style.setProperty('--s', Math.min((tiles[i].offsetWidth - 10) / k.offsetWidth, (tiles[i].offsetHeight - 12) / k.offsetHeight));
+      } else {
+        k.style.setProperty('--x', pos[i][0] * half + 'px'); k.style.setProperty('--y', pos[i][1] * s.height + 'px'); k.style.setProperty('--rot', pos[i][2] + 'deg'); k.style.setProperty('--s', small ? .74 : 1);
+      }
+    });
+  }
+  fix.addEventListener('click', () => { tidy = !tidy; stage.classList.toggle('tidy', tidy); fix.setAttribute('aria-pressed', tidy); if (!tidy) M.forEach((m, i) => { pos[i] = m.slice(); }); place(); });
+  stks.forEach((k, i) => {
+    let d = null;
+    k.addEventListener('pointerdown', e => { if (tidy) return; d = [e.clientX, e.clientY, parseFloat(k.style.getPropertyValue('--x')), parseFloat(k.style.getPropertyValue('--y'))]; k.setPointerCapture(e.pointerId); k.classList.add('drag'); });
+    k.addEventListener('pointermove', e => { if (!d) return; k.style.setProperty('--x', d[2] + e.clientX - d[0] + 'px'); k.style.setProperty('--y', d[3] + e.clientY - d[1] + 'px'); });
+    const up = () => { d = null; k.classList.remove('drag'); }; k.addEventListener('pointerup', up); k.addEventListener('pointercancel', up);
+  });
+  let w = 0; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; place(); } }); w = innerWidth; place();
+  addEventListener('load', place); if (document.fonts) document.fonts.ready.then(place);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const ds = document.querySelectorAll('.deco'); addEventListener('scroll', () => ds.forEach(d => d.style.setProperty('--sp', (d.parentNode.getBoundingClientRect().top / 22).toFixed(1))), { passive: true }); }
+})();
+(function () {
+  const S = document.getElementById('slap'), $ = q => S.querySelector(q), bad = $('.bad'), good = $('.good'), hand = $('.hand'), pow = $('.pow'), btn = $('.hit'), say = $('.say');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = { // [arabic, english]
+    say: [['إيه؟ عاجبك كده؟ أنا بنزل كل يوم!', 'What? I get posted every single day!'], ['آي!! طب أزوّد إيموجي؟', 'OW!! What if I add more emojis?'], ['خلاص خلاص! هتصمّم والله!', 'OK OK! I’ll get designed, I swear!'], ['احم. أنا كده بقيت ابن ناس.', 'Ahem. I’m a respectable post now.']],
+    btn: [['إديله قلم! 👋', 'SLAP IT! 👋'], ['كمان واحد!', 'ONE MORE!'], ['القاضية! 💥', 'FINISH IT! 💥'], ['رجّعه، لسه ما شبعتش', 'Bring it back, I’m not done']],
+    pow: [['طاااخ!', 'SLAP!'], ['طرااااخ!', 'WHACK!'], ['بووووم!', 'BOOM!']], hp: [100, 60, 15, 0]
+  };
+  const two = ([a, e]) => `<span data-l="ar">${a}</span><span data-l="en">${e}</span>`;
+  let n = 0, busy = false;
+  function show() {
+    S.dataset.hp = n; say.innerHTML = two(T.say[n]); btn.innerHTML = two(T.btn[n]);
+    $('.hp u').style.width = T.hp[n] + '%'; $('.hp em').textContent = T.hp[n] + '%';
+    if (!calm) say.animate([{ scale: .7 }, { scale: 1.08 }, { scale: 1 }], { duration: 320, easing: 'ease-out' });
+  }
+  function shatter() {
+    const X = [0, 31, 68, 100], Y = [0, 27, 52, 78, 100], j = (r, c) => [X[c] + (c % 3 ? (r * 37 % 17) - 8 : 0), Y[r] + (r % 4 ? (c * 29 % 15) - 7 : 0)];
+    const src = bad.querySelector('.card'), box = document.createElement('div'); box.className = 'post'; box.style.zIndex = 3; box.setAttribute('aria-hidden', 'true');
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+      const k = document.createElement('div'), p = src.cloneNode(true); k.className = 'shard bad'; k.style.cssText = 'animation:none;rotate:none;visibility:visible';
+      k.style.clipPath = `polygon(${[j(r, c), j(r, c + 1), j(r + 1, c + 1), j(r + 1, c)].map(q => q[0] + '% ' + q[1] + '%').join(',')})`;
+      p.querySelectorAll('.f0,.f1').forEach(e => e.remove()); p.querySelector('.f2').style.opacity = 1; k.append(p); box.append(k);
+      const dx = (c - 1) * 330 + (r % 2 ? 90 : -90), dy = (r - 1.5) * 170;
+      k.animate([{ transform: 'none' }, { transform: `translate(${dx * .7}px,${dy - 90}px) rotate(${(c - 1) * 160 + r * 50}deg)`, offset: .45 }, { transform: `translate(${dx * 1.15}px,${dy + 760}px) rotate(${(c - 1) * 420 + r * 120}deg)` }], { duration: 1150 + r * 60, easing: 'cubic-bezier(.2,.7,.6,1)', fill: 'forwards' });
+    }
+    S.append(box); setTimeout(() => box.remove(), 1500);
+    const col = ['#8DFE00', '#FFD02E', '#fff', '#FF5FA8', '#8B53FE'];
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement('div'), a = i / 18 * 6.28; b.className = 'bit';
+      b.innerHTML = `<svg viewBox="-56 -56 112 112"><path d="M0-50C7-14 14-7 50 0C14 7 7 14 0 50C-7 14-14 7-50 0C-14-7-7-14 0-50z" fill="${col[i % 5]}" stroke="#110D1C" stroke-width="7" stroke-linejoin="round"/></svg>`; S.append(b);
+      const d = Math.min(S.clientWidth * .46, 480), x = Math.cos(a) * d * (i % 2 ? 1 : .7), y = Math.sin(a) * 280;
+      b.animate([{ transform: 'scale(0)' }, { transform: `translate(${x}px,${y}px) rotate(${i * 40}deg) scale(${i % 3 ? 1 : 1.5})`, offset: .5 }, { transform: `translate(${x * 1.05}px,${y + 60}px) rotate(${i * 60}deg) scale(0)` }], { duration: 1400, easing: 'ease-out' }).onfinish = () => b.remove();
+    }
+  }
+  function impact() {
+    const k = n; n++; show();
+    if (calm) return;
+    if (navigator.vibrate) navigator.vibrate(k === 2 ? [60, 40, 120] : 45);
+    $('.pow b').innerHTML = two(T.pow[k]);
+    pow.animate([{ opacity: 1, transform: 'scale(.2) rotate(-25deg)' }, { opacity: 1, transform: 'scale(1.12) rotate(-6deg)', offset: .22 }, { opacity: 1, transform: 'scale(1) rotate(-8deg)', offset: .7 }, { opacity: 0, transform: 'scale(1.25) rotate(-8deg)' }], { duration: 850 });
+    const q = k === 2 ? 14 : 8; S.animate([[q, -q], [-q, q * .6], [q * .6, q], [-q * .5, -q * .5], [0, 0]].map(p => ({ transform: `translate(${p[0]}px,${p[1]}px)` })), { duration: 340 });
+    if (k < 2) { const s = k ? 1 : -1; bad.animate([{ transform: 'none' }, { transform: `translateX(${s * 46}px) rotate(${s * 17}deg) skewX(${s * -16}deg) scaleX(.84)`, offset: .2 }, { transform: `translateX(${s * -16}px) rotate(${s * -8}deg)`, offset: .55 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' }); }
+    else { shatter(); good.animate([{ transform: 'scale(0) rotate(-40deg)' }, { transform: 'scale(1.14) rotate(5deg)', offset: .6 }, { transform: 'none' }], { duration: 700, delay: 160, fill: 'backwards', easing: 'ease-out' }); $('.shades').animate([{ transform: 'translateY(-330px)' }, { transform: 'translateY(-330px)', offset: .3 }, { transform: 'translateY(6px)', offset: .9 }, { transform: 'none' }], { duration: 1700, fill: 'backwards' }); }
+  }
+  function hit() {
+    if (busy) return;
+    if (n === 3) { n = 0; show(); if (!calm) bad.animate([{ transform: 'translateY(-560px)' }, { transform: 'translateY(0) scale(1.12,.86)', offset: .7 }, { transform: 'none' }], { duration: 520, easing: 'ease-in' }); return; }
+    if (calm) return impact();
+    busy = true;
+    const h = hand.getBoundingClientRect(), p = bad.getBoundingClientRect(), dx = p.left + p.width / 2 - (h.left + h.width / 2), dy = p.top + p.height * .42 - (h.top + h.height * .45), w = p.width;
+    const K = [
+      [`translate(${w * .22}px,-30px) rotate(38deg)`, `translate(${dx + w * .16}px,${dy}px) rotate(-34deg)`, `translate(${dx - w * .5}px,${dy + 20}px) rotate(-62deg)`],
+      [`translate(${dx - w * .95}px,${dy - 20}px) scaleX(-1) rotate(38deg)`, `translate(${dx - w * .16}px,${dy}px) scaleX(-1) rotate(-34deg)`, `translate(${dx + w * .5}px,${dy + 20}px) scaleX(-1) rotate(-62deg)`],
+      [`translate(${dx}px,${dy - 330}px) rotate(20deg) scale(1.25)`, `translate(${dx}px,${dy}px) rotate(-14deg) scale(1.45)`, `translate(${dx}px,${dy + 30}px) rotate(-14deg) scale(1.4)`]][n];
+    const D = n ? 820 : 640, at = n ? .5 : .4;
+    hand.animate([{ transform: 'none', easing: 'ease-out' }, { transform: K[0], offset: at - .14, easing: 'cubic-bezier(.7,0,1,.6)' }, { transform: K[1], offset: at }, { transform: K[2], offset: at + .16, easing: 'ease-in-out' }, { transform: 'none' }], { duration: D });
+    setTimeout(impact, D * at); setTimeout(() => { busy = false; }, D + 40);
+  }
+  btn.addEventListener('click', hit); bad.addEventListener('click', hit); show();
 })();
 </script>
 </body>
